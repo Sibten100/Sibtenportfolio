@@ -25,7 +25,7 @@ window.SITE = {
   email: "sibten100@gmail.com",    // leave "" to hide
   phone: "",                       // e.g. "+91 98765 43210" (leave "" to hide)
   resume: "",                      // e.g. "images/Sibten-Resume.pdf" (leave "" to hide)
-  analytics: "",                   // Google Analytics 4 Measurement ID, e.g. "G-ABC123XYZ" (leave "" for none)
+  analytics: "G-4VYR097XWG",                // Google Analytics 4 Measurement ID, e.g. "G-ABC123XYZ" (leave "" for none)
   links: [
     { label: "Behance", url: "https://www.behance.net/sibtenb" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/sibten-bhorgamdawala-2b62772a9/" }
