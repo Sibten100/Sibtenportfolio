@@ -75,7 +75,7 @@ const card = (p, i) => `
   <a class="card rv" href="project.html?p=${encodeURIComponent(p.slug)}" data-cat="${esc(p.cat)}">
     <div class="shelf" style="--bgc:${tint(i)}">${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy">` : mock(p)}</div>
     <div class="card-body">
-      <div class="card-top"><h3>${esc(p.title)}</h3><span class="cat">${esc(p.cat)}</span></div>
+      <div class="card-top"><span class="cat">${esc(p.cat)}</span><h3>${esc(p.title)}</h3></div>
       <p>${esc(p.text)}</p>
       <div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
       <span class="more">View project →</span>
@@ -120,7 +120,8 @@ if (page === "project") {
       <div class="p-pic" style="--bgc:${tint(i)}">${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}">` : mock(p, true)}</div>`);
     const secs = p.sections && p.sections.length ? p.sections : [{ h: "Overview", text: p.text }];
     fill("#pBody", secs.map(s => `<section class="p-sec rv"><h2>${esc(s.h)}</h2><div>${String(s.text).split(/\n+/).map(t => `<p>${esc(t)}</p>`).join("")}</div></section>`).join(""));
-    fill("#pGallery", (p.gallery || []).map(g => `<figure class="rv"><img src="${esc(g.src || g)}" alt="${esc(g.alt || p.title)}" loading="lazy">${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join(""));
+    const gal = fill("#pGallery", (p.gallery || []).filter(g => (g.src || g) !== p.cover).map((g, k) => `<figure class="rv"><a href="${esc(g.src || g)}" target="_blank" rel="noopener"><img src="${esc(g.src || g)}" alt="${esc(g.alt || `${p.title}, image ${k + 2}`)}" loading="lazy"></a>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join(""));
+    if (gal) gal.classList.add("c" + (p.cols || 2));
     if (p.behance) fill("#pLink", `<a class="btn" href="${esc(p.behance)}" target="_blank" rel="noopener">See the full project on Behance ↗</a>`);
     fill("#pNext", `<a href="project.html?p=${encodeURIComponent(next.slug)}"><span>Next project</span><strong>${esc(next.title)} →</strong></a>`);
   }

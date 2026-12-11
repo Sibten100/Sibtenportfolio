@@ -315,7 +315,11 @@ a.card{text-decoration:none;color:inherit}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
 .gallery:empty{display:none}
 .gallery figure{margin:0;border-radius:18px;overflow:hidden;border:1.5px solid var(--line);background:var(--card)}
-.gallery figure:first-child{grid-column:1/-1}
+.gallery.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery.c2 figure:first-child{grid-column:1/-1}
+.gallery img{width:100%;height:auto;transition:transform .5s}
+.gallery a{display:block;overflow:hidden}
+.gallery a:hover img{transform:scale(1.03)}
 .gallery figcaption{padding:10px 14px;font-size:14px;color:var(--soft)}
 .p-link{margin-top:28px}
 .p-link:empty{display:none}
@@ -325,7 +329,7 @@ a.card{text-decoration:none;color:inherit}
 .p-next strong{font:800 clamp(30px,5vw,64px)/1 var(--disp);letter-spacing:-.03em;transition:color .2s}
 .p-next a:hover strong{color:var(--y)}
 @media(max-width:900px){.p-hero{grid-template-columns:minmax(0,1fr)}.p-text,.p-pic{justify-self:stretch;max-width:none}.p-pic{min-height:340px}.p-sec{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.gallery{grid-template-columns:minmax(0,1fr)}.mbox.big{--w:150px;--h:210px;--d:80px}.mbox.big div{font-size:20px}}
+@media(max-width:600px){.gallery,.gallery.c3{grid-template-columns:minmax(0,1fr)}.mbox.big{--w:150px;--h:210px;--d:80px}.mbox.big div{font-size:20px}}
 /* about: 4C dieline */
 .fourc h3{margin-bottom:16px}
 .dieline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--m);border-radius:4px;position:relative;margin-top:30px}
@@ -354,3 +358,14 @@ a.card{text-decoration:none;color:inherit}
 .foot-links a{text-decoration:none;font-weight:500;min-height:32px;display:inline-flex;align-items:center}
 .foot-links a:hover{color:var(--y)}
 .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:20px}
+
+.shelf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .shelf img{transform:scale(1.05)}
+.shelf:has(img)::after{display:none}
+@media(max-width:900px){.gallery.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card-top{flex-direction:column;align-items:flex-start;gap:8px}
+.card-top .cat{flex:none}
+.p-pic:has(img){min-height:0;display:block}
+.p-pic img{height:auto;max-height:620px;object-fit:cover}
+.p-text h1{font-size:clamp(40px,5vw,72px)}
