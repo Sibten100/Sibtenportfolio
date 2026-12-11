@@ -4,7 +4,7 @@ Portfolio site for Sibten Bhorgamdawala. Plain HTML, CSS and JavaScript, hosted 
 
 ## Pages
 - `index.html` home · `work.html` all projects · `project.html?p=<slug>` one page per project
-- `about.html` · `experience.html` · `contact.html`
+- `about.html` · `contact.html`
 - A Marketing page link appears automatically once `campaigns` in `content.js` has entries.
 
 ## Editing

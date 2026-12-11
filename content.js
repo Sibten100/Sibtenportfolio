@@ -246,13 +246,6 @@ window.SITE = {
     { name: "Adobe Illustrator & Photoshop", color: "#B8574A" },
     { name: "Pitch decks", color: "#8C6A9E" },
     { name: "Emailers & interactive HTML", color: "#D97B5F" }
-  ],
-
-  experience: [
-    { when: "Now", what: "Graphic designer", where: "WOW Skin Science, Bangalore", text: "Packaging for general and modern trade, Amazon listing images and Meta ad creative." },
-    { when: "Earlier", what: "Designer", where: "De Mandarin", text: "" },
-    { when: "Earlier", what: "Designer", where: "Vogue Institute of Art and Design", text: "" }
-  ],
-  education: []
+  ]
 };
 })();

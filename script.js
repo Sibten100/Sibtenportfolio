@@ -14,7 +14,7 @@ document.documentElement.classList.add("js");
 {
   const links = [["work", "work.html", "Work"]];
   if (hasCamps) links.push(["marketing", "marketing.html", "Marketing"]);
-  links.push(["about", "about.html", "About"], ["experience", "experience.html", "Experience"]);
+  links.push(["about", "about.html", "About"]);
   const cur = page === "project" ? "work" : page;
   fill("#nav", `
     <a class="logo" href="index.html" aria-label="${esc(S.studio || S.fullName || S.name)}, home"><img src="assets/logo.svg" alt="" width="190" height="40"></a>
@@ -31,7 +31,7 @@ document.documentElement.classList.add("js");
     <div class="foot-top">
       <img src="assets/logo-white.svg" alt="${esc(S.studio || S.fullName || S.name)}" class="foot-logo" width="190" height="41">
       <div class="foot-links">
-        <a href="work.html">Work</a>${hasCamps ? '<a href="marketing.html">Marketing</a>' : ""}<a href="about.html">About</a><a href="experience.html">Experience</a><a href="contact.html">Contact</a>
+        <a href="work.html">Work</a>${hasCamps ? '<a href="marketing.html">Marketing</a>' : ""}<a href="about.html">About</a><a href="contact.html">Contact</a>
       </div>
       <div class="foot-links">${social}</div>
     </div>
@@ -163,11 +163,6 @@ fill("#campaigns", (S.campaigns || []).map(c => {
 fill("#aboutText", (S.about || []).map(p => `<p>${esc(p)}</p>`).join(""));
 fill("#process", (S.process || []).map(p => `<li><b>${esc(p.step)}.</b> ${esc(p.text)}</li>`).join(""));
 fill("#skills", (S.skills || []).map((s, i) => `<div class="sw rv"><i style="--sw:${esc(s.color)}"></i><div><b>SBT ${101 + i * 7} C</b><span>${esc(s.name)}</span></div></div>`).join(""));
-
-/* ---------- experience ---------- */
-const tl = list => (list || []).map(x => `<li class="rv"><span class="when">${esc(x.when)}</span><div><h3>${esc(x.what)}</h3><span class="where">${esc(x.where)}</span>${x.text ? `<p>${esc(x.text)}</p>` : ""}</div></li>`).join("");
-fill("#exp", tl(S.experience));
-if (fill("#edu", tl(S.education)) && !(S.education || []).length) { $("#eduCol").remove(); $(".cols").classList.add("one"); }
 
 /* ---------- contact ---------- */
 if ($("#social")) {
