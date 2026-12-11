@@ -9,6 +9,7 @@ const page = document.body.dataset.page || "home";
 const projects = S.projects || [];
 const hasCamps = (S.campaigns || []).length > 0;
 document.documentElement.classList.add("js");
+if (/\/index\.html$/.test(location.pathname)) history.replaceState(null, "", location.pathname.replace(/index\.html$/, "") + location.search + location.hash);
 
 /* ---------- header + footer (shared on every page) ---------- */
 {
@@ -17,7 +18,7 @@ document.documentElement.classList.add("js");
   links.push(["about", "about.html", "About"]);
   const cur = page === "project" ? "work" : page;
   fill("#nav", `
-    <a class="logo" href="index.html" aria-label="${esc(S.studio || S.fullName || S.name)}, home"><img src="assets/logo.svg" alt="" width="190" height="40"></a>
+    <a class="logo" href="/" aria-label="${esc(S.studio || S.fullName || S.name)}, home"><img src="assets/logo.svg" alt="" width="190" height="40"></a>
     <nav class="links" aria-label="Pages">
       ${links.map(([k, h, l]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ""}>${l}</a>`).join("")}
       <a href="contact.html" class="pill"${cur === "contact" ? ' aria-current="page"' : ""}>Contact</a>
