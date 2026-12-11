@@ -25,6 +25,7 @@ window.SITE = {
   email: "sibten100@gmail.com",    // leave "" to hide
   phone: "",                       // e.g. "+91 98765 43210" (leave "" to hide)
   resume: "",                      // e.g. "images/Sibten-Resume.pdf" (leave "" to hide)
+  analytics: "",                   // Google Analytics 4 Measurement ID, e.g. "G-ABC123XYZ" (leave "" for none)
   links: [
     { label: "Behance", url: "https://www.behance.net/sibtenb" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/sibten-bhorgamdawala-2b62772a9/" }
@@ -38,6 +39,20 @@ window.SITE = {
     { step: "Research", text: "The product, the shopper and the shelf it will sit on." },
     { step: "Refer", text: "What the category already does, and where there's room to be different." },
     { step: "Resolution", text: "One clear design, finished down to the dieline and print file." }
+  ],
+
+  // "What the studio does" on the home page. cat must match a project category (links to that filter on Work).
+  services: [
+    { name: "Packaging design", cat: "Packaging", text: "Cartons, labels, bottles and tubes that win the shelf and still read as a thumbnail online.", items: ["Monocartons & labels", "Range systems", "Dielines & print-ready files"] },
+    { name: "Brand identity", cat: "Brand identity", text: "Logos and visual systems for new brands, or a sharper look for existing ones.", items: ["Logos & marks", "Colour & type systems", "Stationery & print"] },
+    { name: "E-commerce images", cat: "E-commerce", text: "Amazon and marketplace listing images that explain the product in a scroll.", items: ["Amazon PDP image sets", "Infographics", "Copy for every frame"] },
+    { name: "Ad creative", cat: "Ad creative", text: "Scroll-stopping static ads for Meta, built from an idea and designed to sell.", items: ["Meta static ads", "Concepts & copy", "Variants for testing"] },
+    { name: "Emailers & interactive", cat: "Emailers", text: "Themed CRM emails and playable landing pages, designed and hand-coded in HTML.", items: ["Campaign & flow emails", "Interactive pages", "HTML build"] }
+  ],
+  steps: [
+    { h: "Send a brief", text: "Email what you're making, who it's for and when you need it." },
+    { h: "Scope & quote", text: "I'll reply with questions, a plan and a quote." },
+    { h: "Design & deliver", text: "Concepts, refinements, then final files ready for print or upload." }
   ],
 
   // The five cards floating in the home hero (project slugs, back to front)

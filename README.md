@@ -25,3 +25,10 @@ Before adding a new emailer, switch its links off so the portfolio never sends v
 - keep the small "links switched off" script just before `</body>` (copy it from an existing file).
 
 The preview frame is also sandboxed (`sandbox="allow-scripts"`), so it cannot open new tabs or leave the page.
+
+## Services, sharing and stats
+
+- **Services** on the home page come from `services` and `steps` in `content.js`. A service's `cat` must match a project category; its "See the work" link opens Work filtered to it (e.g. `/work#Emailers`).
+- **Share image** for WhatsApp/LinkedIn/X is `assets/og.jpg` (1200×630).
+- **Google** reads `sitemap.xml` and `robots.txt`. Add new project slugs to `sitemap.xml`. The raw emailer files are kept out of search; their project pages are not.
+- **Visitor stats:** paste a Google Analytics 4 Measurement ID into `analytics` in `content.js`. Email clicks and "Copy email" are tracked as events.

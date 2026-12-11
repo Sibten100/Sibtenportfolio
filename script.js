@@ -9,6 +9,14 @@ const page = document.body.dataset.page || "home";
 const projects = S.projects || [];
 const hasCamps = (S.campaigns || []).length > 0;
 document.documentElement.classList.add("js");
+
+/* ---------- Google Analytics (only when an ID is set in content.js) ---------- */
+const track = (name, params) => { if (window.gtag) gtag("event", name, params || {}); };
+if (/^G-[A-Z0-9]+$/.test(S.analytics || "")) {
+  const g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + S.analytics; document.head.appendChild(g);
+  window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date()); gtag("config", S.analytics);
+}
 if (/\.html$/.test(location.pathname) && location.protocol === "https:") history.replaceState(null, "", location.pathname.replace(/(index)?\.html$/, "") + location.search + location.hash);
 
 /* ---------- header + footer (shared on every page) ---------- */
@@ -18,7 +26,7 @@ if (/\.html$/.test(location.pathname) && location.protocol === "https:") history
   links.push(["about", "/about", "About"]);
   const cur = page === "project" ? "work" : page;
   fill("#nav", `
-    <a class="logo" href="/" aria-label="${esc(S.studio || S.fullName || S.name)}, home"><img src="assets/logo.svg" alt="" width="190" height="40"></a>
+    <a class="logo" href="/"><img src="/assets/logo.svg" alt="${esc(S.studio || S.fullName || S.name)}, home" width="190" height="40"></a>
     <nav class="links" aria-label="Pages">
       ${links.map(([k, h, l]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ""}>${l}</a>`).join("")}
       <a href="/contact" class="pill"${cur === "contact" ? ' aria-current="page"' : ""}>Contact</a>
@@ -30,7 +38,7 @@ if (/\.html$/.test(location.pathname) && location.protocol === "https:") history
   const social = (S.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
   fill("#foot", `
     <div class="foot-top">
-      <img src="assets/logo-white.svg" alt="${esc(S.studio || S.fullName || S.name)}" class="foot-logo" width="190" height="41">
+      <img src="/assets/logo-white.svg" alt="${esc(S.studio || S.fullName || S.name)}" class="foot-logo" width="190" height="41">
       <div class="foot-links">
         <a href="/work">Work</a>${hasCamps ? '<a href="/marketing">Marketing</a>' : ""}<a href="/about">About</a><a href="/contact">Contact</a>
       </div>
@@ -87,8 +95,13 @@ if (fill("#projects", projects.map(card).join(""))) {
     const b = e.target.closest("button"); if (!b) return;
     box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
     $$(".card").forEach(c => c.classList.toggle("hide", b.textContent !== "All" && c.dataset.cat !== b.textContent));
+    const n = $$(".card:not(.hide)").length; fill("#count", `${n} project${n === 1 ? "" : "s"}`);
+    history.replaceState(null, "", b.textContent === "All" ? location.pathname : "#" + encodeURIComponent(b.textContent));
   });
   fill("#count", `${projects.length} projects`);
+  const want = decodeURIComponent(location.hash.slice(1));
+  const btn = [...box.querySelectorAll("button")].find(b => b.textContent === want);
+  if (btn) btn.click();
 }
 
 /* project page */
@@ -160,6 +173,12 @@ fill("#campaigns", (S.campaigns || []).map(c => {
   </article>`;
 }).join(""));
 
+/* ---------- services ---------- */
+fill("#svcs", (S.services || []).map((v, i) => `<a class="svc rv" href="/work#${encodeURIComponent(v.cat)}">
+  <span class="svc-n">0${i + 1}</span><h3>${esc(v.name)}</h3><p>${esc(v.text)}</p>
+  <ul>${(v.items || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul><span class="more">See the work →</span></a>`).join(""));
+fill("#steps", (S.steps || []).map(s => `<li class="rv"><h4>${esc(s.h)}</h4><p>${esc(s.text)}</p></li>`).join(""));
+
 /* ---------- about ---------- */
 fill("#aboutText", (S.about || []).map(p => `<p>${esc(p)}</p>`).join(""));
 fill("#process", (S.process || []).map(p => `<li><b>${esc(p.step)}.</b> ${esc(p.text)}</li>`).join(""));
@@ -171,7 +190,9 @@ if ($("#social")) {
   if (!S.email) $("#mailrow").remove();
   else {
     mail.textContent = S.email; mail.href = "mailto:" + S.email;
+    mail.addEventListener("click", () => track("email_click"));
     $("#copy").addEventListener("click", async e => {
+      track("email_copy");
       const b = e.currentTarget;
       try { await navigator.clipboard.writeText(S.email); b.textContent = "Copied ✓"; } catch { b.textContent = "Select and copy above"; }
       setTimeout(() => b.textContent = "Copy email", 2000);
