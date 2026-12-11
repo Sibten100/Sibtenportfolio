@@ -27,7 +27,6 @@ window.SITE = {
   resume: "",                      // e.g. "images/Sibten-Resume.pdf" (leave "" to hide)
   links: [
     { label: "Behance", url: "https://www.behance.net/sibtenb" },
-    { label: "Instagram", url: "https://www.instagram.com/sibten_creates/" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/sibten-bhorgamdawala-2b62772a9/" }
   ],
 
