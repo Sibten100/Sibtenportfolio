@@ -35,7 +35,7 @@ document.documentElement.classList.add("js");
       </div>
       <div class="foot-links">${social}</div>
     </div>
-    <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${esc(S.studio ? S.studio + " · " + S.fullName : S.fullName || S.name)} · ${esc(S.location)}</span><span class="reg"><b></b><b></b><b></b><b></b></span></div>`);
+    <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${esc(S.studio ? S.studio + " · " + S.fullName : S.fullName || S.name)} · ${esc(S.location)}</span><span>Made with care in Bangalore</span></div>`);
 }
 
 /* ---------- simple text fields ---------- */
@@ -43,16 +43,9 @@ $$("[data-f]").forEach(el => { if (S[el.dataset.f]) el.textContent = S[el.datase
 
 /* ---------- marquee ---------- */
 {
-  const words = ["Packaging design", "Dielines", "Brand identity", "Cartons", "Labels", "Print files", "Campaign creative", "Pitch decks", "Shelf research"];
+  const words = ["Packaging", "brand identity", "E-commerce images", "ad creative", "Emailers", "interactive", "Logos", "print"];
   const row = words.map(w => `<span>${esc(w)}</span>`).join("");
   fill("#track", row + row);
-}
-
-/* ---------- barcode on the hero box ---------- */
-{
-  let seed = 7, html = "";
-  for (let i = 0; i < 34; i++) { seed = seed * 16807 % 2147483647; html += `<i style="width:${1 + seed % 3}px"></i>`; }
-  fill("#barcode", html);
 }
 
 /* ---------- package mock-ups ---------- */
@@ -70,7 +63,7 @@ const mock = (p, big) => {
     <div class="ml" style="background:${esc(b)}"></div>
     <div class="mt" style="background:${esc(a)}"></div></div>`;
 };
-const tint = i => ["#fff3a3", "#ffd1e8", "#c9efff"][i % 3];
+const tint = i => ["#EBE5DA", "#E6DED0", "#EFE9DF"][i % 3];
 const card = (p, i) => `
   <a class="card rv" href="project.html?p=${encodeURIComponent(p.slug)}" data-cat="${esc(p.cat)}">
     <div class="shelf" style="--bgc:${tint(i)}">${(p.thumb || p.cover) ? `<img src="${esc(p.thumb || p.cover)}" alt="${esc(p.title)}" loading="lazy">` : mock(p)}</div>
@@ -117,9 +110,25 @@ if (page === "project") {
           <div><dt>Deliverables</dt><dd>${(p.tags || []).map(esc).join(", ")}</dd></div>
         </dl>
       </div>
-      <div class="p-pic" style="--bgc:${tint(i)}">${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}">` : mock(p, true)}</div>`);
+      <div class="p-pic" style="--bgc:${tint(i)}">${(p.cover || p.thumb) ? `<img src="${esc(p.cover || p.thumb)}" alt="${esc(p.title)}">` : mock(p, true)}</div>`);
     const secs = p.sections && p.sections.length ? p.sections : [{ h: "Overview", text: p.text }];
-    fill("#pBody", secs.map(s => `<section class="p-sec rv"><h2>${esc(s.h)}</h2><div>${String(s.text).split(/\n+/).map(t => `<p>${esc(t)}</p>`).join("")}</div></section>`).join(""));
+    const viewer = p.emailer ? `
+      <div class="viewer rv">
+        <div class="vbar">
+          <div class="seg" role="group" aria-label="Preview size"><button type="button" data-w="390" aria-pressed="true">Phone</button><button type="button" data-w="700" aria-pressed="false">Desktop</button></div>
+          <span class="vnote">${p.kind === "Interactive" ? "Live and playable." : "Live preview."} Links are switched off.</span>
+          <a class="btn" href="${esc(p.emailer)}" target="_blank" rel="noopener">Open full screen ↗</a>
+        </div>
+        <div class="vstage"><div class="device" style="--vw:390px"><iframe src="${esc(p.emailer)}" title="${esc(p.title)}, live preview" sandbox="allow-scripts" loading="lazy" referrerpolicy="no-referrer"></iframe></div></div>
+      </div>` : "";
+    fill("#pBody", viewer + secs.map(s => `<section class="p-sec rv"><h2>${esc(s.h)}</h2><div>${String(s.text).split(/\n+/).map(t => `<p>${esc(t)}</p>`).join("")}</div></section>`).join(""));
+    const seg = $(".seg");
+    if (seg) seg.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      $(".device").style.setProperty("--vw", b.dataset.w + "px");
+      $(".device").classList.toggle("wide", b.dataset.w !== "390");
+    });
     const gal = fill("#pGallery", (p.gallery || []).filter(g => (g.src || g) !== p.cover).map((g, k) => `<figure class="rv"><a href="${esc(g.src || g)}" target="_blank" rel="noopener"><img src="${esc(g.src || g)}" alt="${esc(g.alt || `${p.title}, image ${k + 2}`)}" loading="lazy"></a>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join(""));
     if (gal) gal.classList.add("c" + (p.cols || 2));
     if (p.behance) fill("#pLink", `<a class="btn" href="${esc(p.behance)}" target="_blank" rel="noopener">See the full project on Behance ↗</a>`);
@@ -201,27 +210,20 @@ if ($("#social")) {
   $$(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
 }
 
-/* ---------- 3D box: auto-spin, drag to spin ---------- */
-if ($("#box")) {
-  const box = $("#box"), stage = $("#stage");
-  let rx = -14, ry = -32, vx = 0, vy = calm ? 0 : .25, drag = false, lx = 0, ly = 0, idle = 0;
-  const auto = calm ? 0 : .25;
-  const render = () => box.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-  stage.addEventListener("pointerdown", e => { drag = true; lx = e.clientX; ly = e.clientY; vx = vy = 0; stage.setPointerCapture(e.pointerId); });
-  stage.addEventListener("pointermove", e => {
-    if (!drag) return;
-    const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
-    vy = dx * .45; vx = -dy * .35; ry += vy; rx = Math.max(-60, Math.min(60, rx + vx)); render();
-  });
-  const end = () => { drag = false; idle = 0; };
-  stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
-  stage.tabIndex = 0;
-  stage.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { ry -= 20; render(); } if (e.key === "ArrowRight") { ry += 20; render(); } });
-  const loop = () => {
-    if (!drag) { vy = vy * .95 + auto * .05; vx *= .92; idle++; ry += vy; rx += vx + (-14 - rx) * (idle > 60 ? .02 : 0); render(); }
-    requestAnimationFrame(loop);
-  };
-  render();
-  if (!calm) requestAnimationFrame(loop);
+/* ---------- hero: floating work stack ---------- */
+if ($("#stackIn")) {
+  const pick = (S.heroStack || []).map(sl => projects.find(p => p.slug === sl)).filter(Boolean);
+  const list = (pick.length ? pick : projects.filter(p => p.thumb)).slice(0, 5);
+  const pos = [["0%", "6%", "-9deg", 30], ["40%", "0%", "7deg", 10], ["20%", "32%", "-3deg", 130], ["42%", "60%", "6deg", 80], ["2%", "64%", "-5deg", 50]];
+  fill("#stackIn", list.map((p, i) => { const [x, y, r, z] = pos[i];
+    return `<a class="st" href="project.html?p=${encodeURIComponent(p.slug)}" style="--i:${i};--x:${x};--y:${y};--r:${r};--z:${z}px;z-index:${z}"><div class="st-f"><img src="${esc(p.thumb || p.cover)}" alt="${esc(p.title)}"></div><span>${esc(p.title)}</span></a>`; }).join(""));
+  const hero = $(".hero"), inner = $("#stackIn");
+  if (!calm && matchMedia("(hover: hover)").matches) {
+    hero.addEventListener("pointermove", e => {
+      const r = $("#stack").getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      inner.style.setProperty("--ry", (x * 14).toFixed(2) + "deg"); inner.style.setProperty("--rx", (-y * 10).toFixed(2) + "deg");
+    });
+    hero.addEventListener("pointerleave", () => { inner.style.setProperty("--ry", "0deg"); inner.style.setProperty("--rx", "0deg"); });
+  }
 }
 }

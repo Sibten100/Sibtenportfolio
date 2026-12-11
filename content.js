@@ -41,6 +41,9 @@ window.SITE = {
     { step: "Resolution", text: "One clear design, finished down to the dieline and print file." }
   ],
 
+  // The five cards floating in the home hero (project slugs, back to front)
+  heroStack: ["sea-buckthorn", "glow-os", "face-serum", "hair-wrapped", "face-wash-range"],
+
   projects: [
     {
       slug: "face-serum", thumb: "images/thumbs/face-serum.jpg", title: "Face Serum Range", cat: "Packaging", client: "WOW Skin Science", year: "2026",
@@ -165,6 +168,56 @@ window.SITE = {
       ]
     },
     {
+      slug: "glow-os", thumb: "images/thumbs/glow-os.jpg", title: "Glow OS: A Skincare Update", cat: "Emailers", client: "WOW Skin Science",
+      emailer: "emailers/glow-os.html", kind: "Email",
+      text: "A retinol serum launch dressed up as a software update, from patch notes to a BOGO that's \"installing\".",
+      tags: ["Email design", "Concept", "HTML build"],
+      sections: [
+        { h: "The idea", text: "Launching an Advanced 0.3% Retinol Serum with a Buy 1 Get 1 offer. Instead of another product email, the whole thing plays out as an operating-system update: \"New skincare update available\", patch notes for each benefit, and a terminal that answers questions." },
+        { h: "How it reads", text: "Each section is a familiar update screen: what's new, will it run on my skin, how to run it, and the offer installing at the end. Pixel type and pop colours keep it loud in a crowded inbox." }
+      ]
+    },
+    {
+      slug: "onion-breaking-news", thumb: "images/thumbs/onion-breaking-news.jpg", title: "Breaking News: Onion Shampoo", cat: "Emailers", client: "WOW Skin Science",
+      emailer: "emailers/onion-breaking-news.html", kind: "Email",
+      text: "\"Shower drains across India report suspiciously quiet mornings.\" A news-story email for an anti-hairfall shampoo.",
+      tags: ["Email design", "Copy concept", "HTML build"],
+      sections: [
+        { h: "The idea", text: "Less hair in the drain, told as a breaking news investigation. The shampoo is the \"suspect\", the ingredients are the evidence file, and the offer closes the case." },
+        { h: "How it reads", text: "A live news banner, an exclusive reveal of the product, a numbered evidence file for the three key ingredients, a three-step how-to and a 10% off code." }
+      ]
+    },
+    {
+      slug: "cart-faq", thumb: "images/thumbs/cart-faq.jpg", title: "Got Questions? Cart Recovery Email", cat: "Emailers", client: "WOW Skin Science",
+      emailer: "emailers/cart-faq.html", kind: "Email",
+      text: "An abandoned-cart email that answers the questions holding people back, instead of just shouting a discount.",
+      tags: ["Email design", "CRM flow", "HTML build"],
+      sections: [
+        { h: "The idea", text: "People leave an Onion Hair Oil in the cart because they're unsure. This email walks them through the real questions: is it right for my hair, how do I use it, what's in it. Then it shows ratings and how easy checkout is." },
+        { h: "How it reads", text: "A warm editorial look with serif headlines, a cart card, an FAQ, ratings, a three-step routine and products to complete the routine." }
+      ]
+    },
+    {
+      slug: "hair-wrapped", thumb: "images/thumbs/hair-wrapped.jpg", title: "Hair Wrapped", cat: "Emailers", client: "WOW Skin Science",
+      emailer: "emailers/hair-wrapped.html", kind: "Interactive",
+      text: "A tap-through, year-in-review story for Onion Hair Oil that ends in a personal offer.",
+      tags: ["Interactive", "Story format", "HTML build"],
+      sections: [
+        { h: "The idea", text: "Year-in-review stories are everywhere in December. Hair Wrapped borrows the format for hair: tap through big-number slides about hair fall and routines, see the top five ingredients, and unwrap 15% off at the end." },
+        { h: "Try it", text: "Tap the right side of the preview to go forward and the left to go back." }
+      ]
+    },
+    {
+      slug: "scalp-spa", thumb: "images/thumbs/scalp-spa.jpg", title: "Scalp Spa", cat: "Emailers", client: "WOW Skin Science",
+      emailer: "emailers/scalp-spa.html", kind: "Interactive",
+      text: "A 10-second scalp ritual you play: pour, massage in circles and let the stress meter melt to unlock an offer.",
+      tags: ["Interactive", "Mini-game", "HTML build"],
+      sections: [
+        { h: "The idea", text: "Onion Hair Oil works best with a scalp massage, so the page makes you do one. Pour a few drops, rub slow circles on the illustrated scalp and watch the stress level drop until the offer unlocks." },
+        { h: "Try it", text: "Tap to pour, then drag in circles over the scalp in the preview." }
+      ]
+    },
+    {
       slug: "graphic-design-2025", thumb: "images/thumbs/graphic-design-2025.jpg", title: "Logos, Branding & Print", cat: "Brand identity", year: "2025",
       text: "Logos, stationery, a café menu and social media design.",
       subtitle: "A selection of graphic design work: logos, brand stationery, a menu and social posts.",
@@ -184,14 +237,15 @@ window.SITE = {
   campaigns: [],
 
   skills: [
-    { name: "Packaging design", color: "#e5007d" },
-    { name: "Dielines & print files", color: "#ffe000" },
-    { name: "Brand identity & logos", color: "#00a0e3" },
-    { name: "Amazon & listing images", color: "#ff9a00" },
-    { name: "Meta ad creative", color: "#0866ff" },
-    { name: "Shelf & shopper research", color: "#34a853" },
-    { name: "Adobe Illustrator & Photoshop", color: "#ff3366" },
-    { name: "Pitch decks", color: "#7c3aed" }
+    { name: "Packaging design", color: "#FF4D2E" },
+    { name: "Dielines & print files", color: "#E8A33D" },
+    { name: "Brand identity & logos", color: "#2E3A59" },
+    { name: "Amazon & listing images", color: "#C9BBA4" },
+    { name: "Meta ad creative", color: "#141414" },
+    { name: "Shelf & shopper research", color: "#7A8B6F" },
+    { name: "Adobe Illustrator & Photoshop", color: "#B8574A" },
+    { name: "Pitch decks", color: "#8C6A9E" },
+    { name: "Emailers & interactive HTML", color: "#D97B5F" }
   ],
 
   experience: [

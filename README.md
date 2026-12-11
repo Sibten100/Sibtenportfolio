@@ -14,3 +14,14 @@ Portfolio site for Sibten Bhorgamdawala. Plain HTML, CSS and JavaScript, hosted 
 - **Logo:** `assets/logo.svg` (dark), `assets/logo-white.svg` (for dark backgrounds), `assets/logo-mark.svg` / `favicon.svg` (icon only).
 - **Look:** `styles.css`. **Behaviour:** `script.js`.
 - **Custom domain:** `CNAME` contains `sibtenportfolio.in`.
+
+## Emailers
+
+Emailer and interactive HTML files live in `emailers/`. A project with an `emailer` field in `content.js` shows a live preview (Phone / Desktop) on its page.
+
+Before adding a new emailer, switch its links off so the portfolio never sends visitors to the brand's website:
+- replace every `<a href="https://...">`, `mailto:` and merge tag (`{{...}}`, `[...]`) with `href="#"`,
+- set any `productUrl` in its script to `"#"`,
+- keep the small "links switched off" script just before `</body>` (copy it from an existing file).
+
+The preview frame is also sandboxed (`sandbox="allow-scripts"`), so it cannot open new tabs or leave the page.
