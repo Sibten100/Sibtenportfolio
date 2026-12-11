@@ -3,191 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sibten Bhorgamdawala, packaging designer</title>
-<meta name="description" content="Sibten Bhorgamdawala is a packaging designer in Bangalore. Packaging for FMCG and beauty brands, brand identity and freelance design.">
+<title>Sibten Bhorgamdawala — Packaging designer</title>
+<meta name="claude:search" content="A personal portfolio website for a packaging and graphic designer. A 3D product box spins in the hero, project cards show package mock-ups, and skills appear as colour swatches. Bright CMYK print colours with crop marks, like a printed packaging proof.">
+<meta name="description" content="Sibten Bhorgamdawala, packaging designer in Bangalore. Packaging for beauty and personal care, brand identity and campaign creative.">
+<meta property="og:title" content="Sibten Bhorgamdawala — Packaging designer">
+<meta property="og:description" content="I design the box you reach for first.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe000'/%3E%3Ccircle cx='12' cy='13' r='6' fill='%2300a0e3' style='mix-blend-mode:multiply'/%3E%3Ccircle cx='20' cy='13' r='6' fill='%23e5007d' opacity='.85'/%3E%3Ccircle cx='16' cy='20' r='6' fill='%23111' opacity='.8'/%3E%3C/svg%3E">
 </head>
 <body>
 
-<header class="top">
-  <a class="mark" href="#top">Sibten Bhorgamdawala</a>
-  <nav aria-label="Main">
-    <a href="#work">Packaging</a>
-    <a href="#cases">Case studies</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 1v22M1 12h22" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span data-f="name">Sibten</span>
+  </a>
+  <nav class="links scroll" aria-label="Sections">
+    <a href="#work">Work</a><a href="#marketing" id="mkLink">Marketing</a><a href="#about">About</a><a href="#journey">Experience</a><a href="#contact" class="pill">Contact</a>
   </nav>
 </header>
 
 <main id="top">
-
-  <section class="hero">
+  <!-- HERO -->
+  <section class="hero band">
     <div class="hero-text">
-      <h1>I design the box you reach for first.</h1>
-      <p class="lede">Packaging designer at WOW Skin Science in Bangalore, designing for general and modern trade shelves. I also take on freelance packaging and brand identity work.</p>
-      <div class="actions">
-        <a class="btn btn-solid" href="#work">See packaging work</a>
-        <!-- EDIT: replace with your email -->
-        <a class="btn" href="mailto:your@email.com">Email me</a>
+      <p class="status"><i></i><span data-f="available">Open to freelance and full-time roles</span></p>
+      <h1><span class="hi">Hi, I'm</span> <span data-f="name">Sibten</span></h1>
+      <p class="role" data-f="role">Graphic & packaging designer, performance marketer</p>
+      <p class="intro" data-f="intro">I design packs that win the shelf, then run the ads that get them into carts.</p>
+      <div class="cta">
+        <a class="btn dark" href="#work">See my work</a>
+        <a class="btn" href="#contact">Start a project</a>
       </div>
     </div>
 
-    <figure class="dieline">
-      <svg viewBox="0 0 520 500" role="img" aria-labelledby="dl-title">
-        <title id="dl-title">An unfolded carton dieline. Its four panels read Creativity, Consistency, Clarity and Consumer centricity.</title>
-        <!-- cut line -->
-        <path class="cut" pathLength="1" d="M40 140 L12 155 L12 385 L40 400 L40 465 Q40 485 60 485 L180 485 Q200 485 200 465 L200 400 L208 440 L262 440 L270 400 L430 400 L438 440 L492 440 L500 400 L500 140 L492 100 L438 100 L430 140 L430 75 Q430 55 410 55 L290 55 Q270 55 270 75 L270 140 L262 100 L208 100 L200 140 Z"/>
-        <!-- fold lines -->
-        <g class="fold">
-          <line x1="40" y1="140" x2="40" y2="400"/>
-          <line x1="200" y1="140" x2="200" y2="400"/>
-          <line x1="270" y1="140" x2="270" y2="400"/>
-          <line x1="430" y1="140" x2="430" y2="400"/>
-          <line x1="40" y1="400" x2="200" y2="400"/>
-          <line x1="40" y1="465" x2="200" y2="465"/>
-          <line x1="200" y1="400" x2="270" y2="400"/>
-          <line x1="430" y1="400" x2="500" y2="400"/>
-          <line x1="270" y1="140" x2="430" y2="140"/>
-          <line x1="270" y1="75" x2="430" y2="75"/>
-          <line x1="200" y1="140" x2="270" y2="140"/>
-          <line x1="430" y1="140" x2="500" y2="140"/>
-        </g>
-        <g class="panel-text">
-          <text class="big" x="120" y="275" text-anchor="middle">Consistency</text>
-          <text class="big" x="350" y="262" text-anchor="middle">Clarity</text>
-          <text class="small" x="350" y="290" text-anchor="middle">front panel</text>
-          <text class="side" transform="translate(240 270) rotate(-90)" text-anchor="middle">Creativity</text>
-          <text class="side" transform="translate(470 270) rotate(-90)" text-anchor="middle">Consumer centricity</text>
-          <text class="tiny" transform="translate(29 270) rotate(-90)" text-anchor="middle">glue</text>
-        </g>
-      </svg>
-      <figcaption>
-        <span class="key key-cut">Cut</span>
-        <span class="key key-fold">Fold</span>
-        <span class="key-note">My 4C philosophy, on a straight tuck end carton.</span>
-      </figcaption>
-    </figure>
-  </section>
-
-  <section id="work" class="work">
-    <div class="section-head">
-      <h2>Packaging</h2>
-      <p>Cartons, labels and shelf-ready packs for beauty and personal care.</p>
-    </div>
-
-    <!--
-      HOW TO ADD A PROJECT IMAGE
-      Put your image in the images folder with the matching name, e.g. images/work-1.jpg.
-      It appears on its own. Then change the title and the line under it.
-    -->
-    <div class="grid">
-      <figure class="slot tall">
-        <div class="frame"><img src="images/work-1.jpg" alt="Project 1 packaging" loading="lazy" onerror="this.remove()"><span class="empty">images/work-1.jpg</span></div>
-        <figcaption><strong>Project title</strong><span>WOW Skin Science, modern trade</span></figcaption>
-      </figure>
-      <figure class="slot">
-        <div class="frame"><img src="images/work-2.jpg" alt="Project 2 packaging" loading="lazy" onerror="this.remove()"><span class="empty">images/work-2.jpg</span></div>
-        <figcaption><strong>Project title</strong><span>WOW Skin Science, general trade</span></figcaption>
-      </figure>
-      <figure class="slot">
-        <div class="frame"><img src="images/work-3.jpg" alt="Project 3 packaging" loading="lazy" onerror="this.remove()"><span class="empty">images/work-3.jpg</span></div>
-        <figcaption><strong>Project title</strong><span>Brand, channel</span></figcaption>
-      </figure>
-      <figure class="slot wide">
-        <div class="frame"><img src="images/work-4.jpg" alt="Project 4 packaging" loading="lazy" onerror="this.remove()"><span class="empty">images/work-4.jpg</span></div>
-        <figcaption><strong>Project title</strong><span>Brand, channel</span></figcaption>
-      </figure>
-      <figure class="slot">
-        <div class="frame"><img src="images/work-5.jpg" alt="Project 5 packaging" loading="lazy" onerror="this.remove()"><span class="empty">images/work-5.jpg</span></div>
-        <figcaption><strong>Project title</strong><span>Freelance client</span></figcaption>
-      </figure>
-      <figure class="slot wide">
-        <div class="frame"><img src="images/work-6.jpg" alt="Project 6 packaging" loading="lazy" onerror="this.remove()"><span class="empty">images/work-6.jpg</span></div>
-        <figcaption><strong>Project title</strong><span>Freelance client</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="cases" class="cases">
-    <div class="section-head">
-      <h2>Case studies</h2>
-      <p>Longer projects, from research to the final file.</p>
-    </div>
-
-    <details class="case">
-      <summary>
-        <span class="case-title">Myntra Pay Day Sale</span>
-        <span class="case-kind">Campaign creative direction</span>
-      </summary>
-      <div class="case-body">
-        <p>Creative direction for a Pay Day Sale campaign. I started with research into how shoppers respond to salary-week offers, then studied how competing fashion platforms ran their sales, and built a visual direction that stood apart from them.</p>
-        <p class="did">Research, competitive analysis, creative direction</p>
-        <div class="frame case-img"><img src="images/myntra.jpg" alt="Myntra Pay Day Sale creative" loading="lazy" onerror="this.remove()"><span class="empty">images/myntra.jpg</span></div>
+    <div class="stage" id="stage" aria-label="3D product box. Drag to spin it.">
+      <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+      <div class="scene">
+        <div class="box" id="box">
+          <div class="f front">
+            <div class="brandmark"><b></b><b></b><b></b></div>
+            <strong class="bx-name" data-f="name">Sibten</strong>
+            <span class="bx-sub">Packaging · Branding · Campaigns</span>
+            <span class="bx-burst">100% original ideas</span>
+            <span class="bx-net">Net wt. 1 designer</span>
+          </div>
+          <div class="f back">
+            <span class="bx-small">Best before: never</span>
+            <div class="barcode" id="barcode"></div>
+            <span class="bx-small">Designed & made in India</span>
+          </div>
+          <div class="f right">
+            <div class="facts">
+              <strong>Design facts</strong>
+              <span>Serving size: 1 brand</span>
+              <hr>
+              <span>Creativity <b>100%</b></span>
+              <span>Consistency <b>100%</b></span>
+              <span>Clarity <b>100%</b></span>
+              <span>Consumer centricity <b>100%</b></span>
+              <hr>
+              <small>My 4C philosophy, in every pack.</small>
+            </div>
+          </div>
+          <div class="f left"><span class="side-word">Open for projects</span></div>
+          <div class="f top"><span>This side up ↑</span></div>
+          <div class="f bottom"></div>
+        </div>
+        <div class="shadow"></div>
       </div>
-    </details>
-
-    <details class="case">
-      <summary>
-        <span class="case-title">Oryn Nutrition</span>
-        <span class="case-kind">Brand concept</span>
-      </summary>
-      <div class="case-body">
-        <p>An affordable Indian protein brand: whey and pea protein, fortified with vitamins, in a Kesar Badam flavour. I built the brand identity from the name up and the pitch deck to go with it.</p>
-        <p class="did">Brand identity, packaging, pitch deck</p>
-        <div class="frame case-img"><img src="images/oryn.jpg" alt="Oryn Nutrition brand identity" loading="lazy" onerror="this.remove()"><span class="empty">images/oryn.jpg</span></div>
-      </div>
-    </details>
-
-    <details class="case">
-      <summary>
-        <span class="case-title">NUCLR</span>
-        <span class="case-kind">Brand concept</span>
-      </summary>
-      <div class="case-body">
-        <p>Science-backed skincare for the mass market, sold pharmacy first and direct to consumer, starting with three products. I made the seed pitch deck, an investor one-pager and the brief for manufacturers.</p>
-        <p class="did">Brand strategy, pitch deck, manufacturer brief</p>
-        <div class="frame case-img"><img src="images/nuclr.jpg" alt="NUCLR skincare concept" loading="lazy" onerror="this.remove()"><span class="empty">images/nuclr.jpg</span></div>
-      </div>
-    </details>
-  </section>
-
-  <section id="about" class="about">
-    <div class="about-photo frame"><img src="images/sibten.jpg" alt="Portrait of Sibten Bhorgamdawala" loading="lazy" onerror="this.remove()"><span class="empty">images/sibten.jpg</span></div>
-    <div class="about-text">
-      <h2>About</h2>
-      <p class="serif">I’m Sibten, a packaging designer in Bangalore. At WOW Skin Science I design packs that have to work on a crowded kirana shelf and in a modern trade aisle. Before that I worked at De Mandarin and Vogue Institute of Art and Design.</p>
-      <p class="serif">Every project goes through the same three steps, which I call the RRR method.</p>
-      <ol class="rrr">
-        <li><strong>Research.</strong> The product, the shopper and the shelf it will sit on.</li>
-        <li><strong>Refer.</strong> What the category already does, and where there’s room to be different.</li>
-        <li><strong>Resolution.</strong> One clear design, finished down to the dieline and print file.</li>
-      </ol>
+      <p class="hint">Drag to spin the box</p>
     </div>
   </section>
 
-  <section id="contact" class="contact">
-   <div class="contact-inner">
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <!-- WORK -->
+  <section class="band" id="work">
+    <div class="head">
+      <h2>Packaging & brand work</h2>
+      <div class="chips" id="filters" role="group" aria-label="Filter projects"></div>
+    </div>
+    <p class="sample" hidden>Sample projects. Replace them with your own in content.js.</p>
+    <div class="grid" id="projects"></div>
+  </section>
+
+  <!-- MARKETING -->
+  <section class="band dark-band" id="marketing">
+    <div class="head">
+      <h2>Performance marketing</h2>
+      <p class="lede">Creative and media from one person: every ad starts as a design brief and ends as a number.</p>
+    </div>
+    <p class="sample" hidden>Sample results. Replace them with your real campaign numbers in content.js.</p>
+    <div class="camps" id="campaigns"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="band" id="about">
+    <div class="about">
+      <div>
+        <h2>About me</h2>
+        <div id="aboutText" class="prose"></div>
+        <ol class="rrr" id="process"></ol>
+        <p class="meta"><span data-f="location">India</span></p>
+      </div>
+      <div>
+        <h3>Skills, as swatches</h3>
+        <div class="swatches" id="skills"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="band tint" id="journey">
+    <div class="cols">
+      <div><h2>Experience</h2><ol class="tl" id="exp"></ol></div>
+      <div id="eduCol"><h2>Education</h2><ol class="tl" id="edu"></ol></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="band contact" id="contact">
     <h2>Have a pack that needs designing?</h2>
-    <p>Tell me about the product and when you need it.</p>
-    <ul class="links">
-      <!-- EDIT: replace the email and LinkedIn link -->
-      <li><a href="mailto:your@email.com">your@email.com</a></li>
-      <li><a href="https://www.linkedin.com/in/your-profile" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://www.instagram.com/sibten_creates/" rel="noopener">Instagram</a></li>
-    </ul>
-   </div>
+    <p class="lede">Tell me about the product and when you need it.</p>
+    <div class="mailrow" id="mailrow">
+      <a class="mail" id="mail" href="#"></a>
+      <button class="btn dark" id="copy" type="button">Copy email</button>
+    </div>
+    <p class="phone" id="phone" hidden></p>
+    <div class="social" id="social"></div>
   </section>
-
 </main>
 
-<footer class="foot">
-  <span>© <span id="yr">2026</span> Sibten Bhorgamdawala</span>
-  <span>Bangalore, India</span>
+<footer class="foot band">
+  <span>© <span id="year"></span> <span data-f="fullName">Sibten</span> · <span data-f="location"></span></span>
+  <span class="reg"><b></b><b></b><b></b><b></b></span>
+  <a href="#top">Back to top ↑</a>
 </footer>
 
-<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script src="content.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
