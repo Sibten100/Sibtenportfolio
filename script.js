@@ -33,7 +33,7 @@ document.documentElement.classList.add("js");
       <div class="foot-links">
         <a href="work.html">Work</a>${hasCamps ? '<a href="marketing.html">Marketing</a>' : ""}<a href="about.html">About</a><a href="contact.html">Contact</a>
       </div>
-      <div class="foot-links">${social}</div>
+      <div class="foot-links">${social}${S.resume ? `<a href="${esc(S.resume)}" class="foot-cv" download>Download resume ↓</a>` : ""}</div>
     </div>
     <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${esc(S.studio ? S.studio + " · " + S.fullName : S.fullName || S.name)} · ${esc(S.location)}</span><span>Made with care in Bangalore</span></div>`);
 }

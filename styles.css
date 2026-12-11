@@ -305,3 +305,5 @@ a.card{text-decoration:none;color:inherit}
 .device iframe{display:block;width:100%;height:min(78svh,780px);border:0;border-radius:34px;background:#fff;transition:border-radius .5s}
 .device.wide iframe{border-radius:8px}
 @media(max-width:600px){.vbar .btn{margin-left:0}.device{padding:8px;border-radius:34px}.device iframe{border-radius:26px}}
+.foot-links a.foot-cv{color:var(--cream);border:1px solid #57534c;border-radius:999px;padding:0 14px;min-height:36px}
+.foot-links a.foot-cv:hover{background:var(--acc);border-color:var(--acc);color:#fff}

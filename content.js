@@ -32,7 +32,7 @@ window.SITE = {
   ],
 
   about: [
-    "Sibten Studio is me, Sibten Bhorgamdawala: a packaging and graphic designer in Bangalore. The studio covers packaging, brand identity, e-commerce images and ad creative. At WOW Skin Science I design packs that have to work on a crowded kirana shelf, in a modern trade aisle and as a thumbnail on Amazon, plus the listing images and Meta ads that sell them. Before that I worked at De Mandarin and Vogue Institute of Art and Design.",
+    "Sibten Studio is me, Sibten Bhorgamdawala: a packaging and graphic designer in Bangalore. The studio covers packaging, brand identity, e-commerce images and ad creative. At WOW Skin Science I design packs that have to work on a crowded kirana shelf, in a modern trade aisle and as a thumbnail on Amazon, plus the listing images and Meta ads that sell them.",
     "Every project goes through the same three steps, which I call the RRR method."
   ],
   process: [
