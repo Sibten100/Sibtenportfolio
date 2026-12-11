@@ -9,19 +9,19 @@ const page = document.body.dataset.page || "home";
 const projects = S.projects || [];
 const hasCamps = (S.campaigns || []).length > 0;
 document.documentElement.classList.add("js");
-if (/\/index\.html$/.test(location.pathname)) history.replaceState(null, "", location.pathname.replace(/index\.html$/, "") + location.search + location.hash);
+if (/\.html$/.test(location.pathname) && location.protocol === "https:") history.replaceState(null, "", location.pathname.replace(/(index)?\.html$/, "") + location.search + location.hash);
 
 /* ---------- header + footer (shared on every page) ---------- */
 {
-  const links = [["work", "work.html", "Work"]];
-  if (hasCamps) links.push(["marketing", "marketing.html", "Marketing"]);
-  links.push(["about", "about.html", "About"]);
+  const links = [["work", "/work", "Work"]];
+  if (hasCamps) links.push(["marketing", "/marketing", "Marketing"]);
+  links.push(["about", "/about", "About"]);
   const cur = page === "project" ? "work" : page;
   fill("#nav", `
     <a class="logo" href="/" aria-label="${esc(S.studio || S.fullName || S.name)}, home"><img src="assets/logo.svg" alt="" width="190" height="40"></a>
     <nav class="links" aria-label="Pages">
       ${links.map(([k, h, l]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ""}>${l}</a>`).join("")}
-      <a href="contact.html" class="pill"${cur === "contact" ? ' aria-current="page"' : ""}>Contact</a>
+      <a href="/contact" class="pill"${cur === "contact" ? ' aria-current="page"' : ""}>Contact</a>
     </nav>
     <button class="menu" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>`);
   const nav = $("#nav"), btn = $(".menu");
@@ -32,7 +32,7 @@ if (/\/index\.html$/.test(location.pathname)) history.replaceState(null, "", loc
     <div class="foot-top">
       <img src="assets/logo-white.svg" alt="${esc(S.studio || S.fullName || S.name)}" class="foot-logo" width="190" height="41">
       <div class="foot-links">
-        <a href="work.html">Work</a>${hasCamps ? '<a href="marketing.html">Marketing</a>' : ""}<a href="about.html">About</a><a href="contact.html">Contact</a>
+        <a href="/work">Work</a>${hasCamps ? '<a href="/marketing">Marketing</a>' : ""}<a href="/about">About</a><a href="/contact">Contact</a>
       </div>
       <div class="foot-links">${social}${S.resume ? `<a href="${esc(S.resume)}" class="foot-cv" download>Download resume ↓</a>` : ""}</div>
     </div>
@@ -66,7 +66,7 @@ const mock = (p, big) => {
 };
 const tint = i => ["#EBE5DA", "#E6DED0", "#EFE9DF"][i % 3];
 const card = (p, i) => `
-  <a class="card rv" href="project.html?p=${encodeURIComponent(p.slug)}" data-cat="${esc(p.cat)}">
+  <a class="card rv" href="/project?p=${encodeURIComponent(p.slug)}" data-cat="${esc(p.cat)}">
     <div class="shelf" style="--bgc:${tint(i)}">${(p.thumb || p.cover) ? `<img src="${esc(p.thumb || p.cover)}" alt="${esc(p.title)}" loading="lazy">` : mock(p)}</div>
     <div class="card-body">
       <div class="card-top"><span class="cat">${esc(p.cat)}</span><h3>${esc(p.title)}</h3></div>
@@ -100,7 +100,7 @@ if (page === "project") {
     document.title = `${p.title} — ${S.studio || S.fullName || S.name}`;
     fill("#pHero", `
       <div class="p-text">
-        <a class="backlink" href="work.html">← All work</a>
+        <a class="backlink" href="/work">← All work</a>
         <span class="cat">${esc(p.cat)}</span>
         <h1>${esc(p.title)}</h1>
         <p class="p-sub">${esc(p.subtitle || p.text)}</p>
@@ -133,7 +133,7 @@ if (page === "project") {
     const gal = fill("#pGallery", (p.gallery || []).filter(g => (g.src || g) !== p.cover).map((g, k) => `<figure class="rv"><a href="${esc(g.src || g)}" target="_blank" rel="noopener"><img src="${esc(g.src || g)}" alt="${esc(g.alt || `${p.title}, image ${k + 2}`)}" loading="lazy"></a>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join(""));
     if (gal) gal.classList.add("c" + (p.cols || 2));
     if (p.behance) fill("#pLink", `<a class="btn" href="${esc(p.behance)}" target="_blank" rel="noopener">See the full project on Behance ↗</a>`);
-    fill("#pNext", `<a href="project.html?p=${encodeURIComponent(next.slug)}"><span>Next project</span><strong>${esc(next.title)} →</strong></a>`);
+    fill("#pNext", `<a href="/project?p=${encodeURIComponent(next.slug)}"><span>Next project</span><strong>${esc(next.title)} →</strong></a>`);
   }
 }
 
@@ -212,7 +212,7 @@ if ($("#stackIn")) {
   const list = (pick.length ? pick : projects.filter(p => p.thumb)).slice(0, 5);
   const pos = [["0%", "6%", "-9deg", 30], ["40%", "0%", "7deg", 10], ["20%", "32%", "-3deg", 130], ["42%", "60%", "6deg", 80], ["2%", "64%", "-5deg", 50]];
   fill("#stackIn", list.map((p, i) => { const [x, y, r, z] = pos[i];
-    return `<a class="st" href="project.html?p=${encodeURIComponent(p.slug)}" style="--i:${i};--x:${x};--y:${y};--r:${r};--z:${z}px;z-index:${z}"><div class="st-f"><img src="${esc(p.thumb || p.cover)}" alt="${esc(p.title)}"></div><span>${esc(p.title)}</span></a>`; }).join(""));
+    return `<a class="st" href="/project?p=${encodeURIComponent(p.slug)}" style="--i:${i};--x:${x};--y:${y};--r:${r};--z:${z}px;z-index:${z}"><div class="st-f"><img src="${esc(p.thumb || p.cover)}" alt="${esc(p.title)}"></div><span>${esc(p.title)}</span></a>`; }).join(""));
   const hero = $(".hero"), inner = $("#stackIn");
   if (!calm && matchMedia("(hover: hover)").matches) {
     hero.addEventListener("pointermove", e => {
