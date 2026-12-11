@@ -2,7 +2,8 @@
    EDIT THIS FILE to change everything written on the website.
 
    Projects: each one gets its own page (project.html?p=slug).
-     cover:   the image on the project card and at the top of its page
+     thumb:   the image on the project card (1200×800, in images/thumbs/)
+     cover:   the image at the top of its page (and the card, if no thumb)
      gallery: images shown on the project page, in order
      cols:    2 for landscape slides, 3 for square/portrait images
    Images live in images/<folder>/. Projects without a cover
@@ -14,23 +15,24 @@ const g = (folder, nums) => nums.map(n => `images/${folder}/${String(n).padStart
 
 window.SITE = {
   name: "Sibten",
+  studio: "Sibten Studio",
   fullName: "Sibten Bhorgamdawala",
-  role: "Packaging & graphic designer at WOW Skin Science, Bangalore",
-  intro: "I design the box you reach for first: packs that work on a crowded kirana shelf, in a modern trade aisle and on an Amazon page. I also take on freelance packaging and brand identity work.",
+  role: "Packaging, brand identity, e-commerce images and ad creative",
+  intro: "Sibten Studio is the design practice of Sibten Bhorgamdawala, a designer at WOW Skin Science. Packs that win the shelf, identities that stick, and the listing images and ads that sell them.",
   location: "Bangalore, India",
-  available: "Available for freelance & full-time",
+  available: "Taking on new projects",
 
-  email: "",                       // e.g. "you@gmail.com" (leave "" to hide)
+  email: "sibten100@gmail.com",    // leave "" to hide
   phone: "",                       // e.g. "+91 98765 43210" (leave "" to hide)
   resume: "",                      // e.g. "images/Sibten-Resume.pdf" (leave "" to hide)
   links: [
     { label: "Behance", url: "https://www.behance.net/sibtenb" },
-    { label: "Instagram", url: "https://www.instagram.com/sibten_creates/" }
-    // { label: "LinkedIn", url: "https://www.linkedin.com/in/your-profile" }
+    { label: "Instagram", url: "https://www.instagram.com/sibten_creates/" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/sibten-bhorgamdawala-2b62772a9/" }
   ],
 
   about: [
-    "I'm Sibten, a packaging and graphic designer in Bangalore. At WOW Skin Science I design packs that have to work on a crowded kirana shelf, in a modern trade aisle and as a thumbnail on Amazon, plus the listing images and Meta ads that sell them. Before that I worked at De Mandarin and Vogue Institute of Art and Design.",
+    "Sibten Studio is me, Sibten Bhorgamdawala: a packaging and graphic designer in Bangalore. The studio covers packaging, brand identity, e-commerce images and ad creative. At WOW Skin Science I design packs that have to work on a crowded kirana shelf, in a modern trade aisle and as a thumbnail on Amazon, plus the listing images and Meta ads that sell them. Before that I worked at De Mandarin and Vogue Institute of Art and Design.",
     "Every project goes through the same three steps, which I call the RRR method."
   ],
   process: [
@@ -41,7 +43,7 @@ window.SITE = {
 
   projects: [
     {
-      slug: "face-serum", title: "Face Serum Range", cat: "Packaging", client: "WOW Skin Science", year: "2026",
+      slug: "face-serum", thumb: "images/thumbs/face-serum.jpg", title: "Face Serum Range", cat: "Packaging", client: "WOW Skin Science", year: "2026",
       text: "A 10% Niacinamide face serum and the colour-coded range of eight serums it leads.",
       subtitle: "Bottle and monocarton for WOW's 10% Niacinamide Advanced Face Serum, built as the template for a range of eight serums.",
       tags: ["Bottle label", "Monocarton", "Range system", "Brand identity"],
@@ -54,7 +56,7 @@ window.SITE = {
       ]
     },
     {
-      slug: "bond-elixir", title: "Bond Elixir Oil-in-Serum", cat: "Packaging", client: "WOW Skin Science", year: "2026",
+      slug: "bond-elixir", thumb: "images/thumbs/bond-elixir.jpg", title: "Bond Elixir Oil-in-Serum", cat: "Packaging", client: "WOW Skin Science", year: "2026",
       text: "A premium haircare monocarton and bottle built around repair, shine and lightweight nourishment.",
       subtitle: "Monocarton and bottle for a lightweight hair oil-in-serum with 7 nourishing oils.",
       tags: ["Monocarton", "Bottle label", "Key visuals"],
@@ -67,7 +69,7 @@ window.SITE = {
       ]
     },
     {
-      slug: "face-wash-range", title: "Nine Face Washes", cat: "Packaging", client: "WOW Skin Science", year: "2026",
+      slug: "face-wash-range", thumb: "images/thumbs/face-wash-range.jpg", title: "Nine Face Washes", cat: "Packaging", client: "WOW Skin Science", year: "2026",
       text: "One template, nine shades: a face wash range that reads as one shelf.",
       subtitle: "Tube design for nine WOW face washes, from Rice Water to Charcoal.",
       tags: ["Tube design", "Range system", "Colour system"],
@@ -79,7 +81,7 @@ window.SITE = {
       ]
     },
     {
-      slug: "sea-buckthorn", title: "Himalayan Sea Buckthorn", cat: "Packaging", client: "WOW Life Science", year: "2026",
+      slug: "sea-buckthorn", thumb: "images/thumbs/sea-buckthorn.jpg", title: "Himalayan Sea Buckthorn", cat: "Packaging", client: "WOW Life Science", year: "2026",
       text: "A wellness bottle and carton with illustration rooted in the Himalayas.",
       subtitle: "Bottle label and monocarton for WOW Life Science Himalayan Sea Buckthorn Berry Pulp Concentrate, 400 ml.",
       tags: ["Bottle label", "Monocarton", "Illustration"],
@@ -91,7 +93,7 @@ window.SITE = {
       ]
     },
     {
-      slug: "soap-range", title: "Four Soaps, One Family", cat: "Packaging", client: "WOW Skin Science", year: "2026",
+      slug: "soap-range", thumb: "images/thumbs/soap-range.jpg", title: "Four Soaps, One Family", cat: "Packaging", client: "WOW Skin Science", year: "2026",
       text: "Soap cartons where each variant owns a colour and a mood.",
       subtitle: "Carton design for four WOW soaps, sold as 3 × 100 g packs.",
       tags: ["Carton", "Range system"],
@@ -103,7 +105,7 @@ window.SITE = {
       ]
     },
     {
-      slug: "rosemary-spray", title: "Rosemary Water Spray", cat: "Packaging", client: "WOW Skin Science", year: "2026",
+      slug: "rosemary-spray", thumb: "images/thumbs/rosemary-spray.jpg", title: "Rosemary Water Spray", cat: "Packaging", client: "WOW Skin Science", year: "2026",
       text: "A leave-in scalp spray label inspired by a herb garden after dark.",
       subtitle: "Label design for WOW Pro Hair Growth Rosemary Water Spray, a 200 ml leave-in scalp spray.",
       tags: ["Label design", "Illustration"],
@@ -116,7 +118,7 @@ window.SITE = {
       ]
     },
     {
-      slug: "amazon-pdp", title: "Vitamin C Face Wash: Amazon Images", cat: "E-commerce", client: "Nature Derma", year: "2026",
+      slug: "amazon-pdp", thumb: "images/thumbs/amazon-pdp.jpg", title: "Vitamin C Face Wash: Amazon Images", cat: "E-commerce", client: "Nature Derma", year: "2026",
       text: "A \"Lab Notes\" image system that explains a face wash honestly, one frame at a time.",
       subtitle: "Amazon product detail page (PDP) images for Nature Derma Vitamin C Brightening Face Wash, 175 ml.",
       tags: ["Amazon PDP", "Infographics", "Copywriting"],
@@ -128,7 +130,7 @@ window.SITE = {
       ]
     },
     {
-      slug: "niacinamide-listing", title: "Niacinamide Serum: Listing Images", cat: "E-commerce", client: "WOW Skin Science", year: "2026",
+      slug: "niacinamide-listing", thumb: "images/thumbs/niacinamide-listing.jpg", title: "Niacinamide Serum: Listing Images", cat: "E-commerce", client: "WOW Skin Science", year: "2026",
       text: "Listing images for the 10% Niacinamide serum and the wider serum range.",
       subtitle: "E-commerce listing images for WOW 10% Niacinamide Advanced Face Serum and the serum range.",
       tags: ["Listing images", "Art direction"],
@@ -140,7 +142,7 @@ window.SITE = {
       ]
     },
     {
-      slug: "meta-ads-skin", title: "Meta Ads: Face & Body Care", cat: "Ad creative", client: "WOW Skin Science", year: "2026",
+      slug: "meta-ads-skin", thumb: "images/thumbs/meta-ads-skin.jpg", title: "Meta Ads: Face & Body Care", cat: "Ad creative", client: "WOW Skin Science", year: "2026",
       text: "Scroll-stopping static ads that borrow from dating apps, weather widgets and music players.",
       subtitle: "Static Meta ads for WOW face washes, moisturiser, sunscreen and body mist.",
       tags: ["Meta ads", "Static creative", "Copywriting"],
@@ -152,7 +154,7 @@ window.SITE = {
       ]
     },
     {
-      slug: "meta-ads-hair", title: "Meta Ads: Hair Care", cat: "Ad creative", client: "WOW Skin Science", year: "2026",
+      slug: "meta-ads-hair", thumb: "images/thumbs/meta-ads-hair.jpg", title: "Meta Ads: Hair Care", cat: "Ad creative", client: "WOW Skin Science", year: "2026",
       text: "Shampoo ads built from family chats, search bars and tear-off posters.",
       subtitle: "Static Meta ads for WOW Onion, ACV and Rosemary shampoos.",
       tags: ["Meta ads", "Static creative", "Copywriting"],
@@ -163,7 +165,7 @@ window.SITE = {
       ]
     },
     {
-      slug: "graphic-design-2025", title: "Logos, Branding & Print", cat: "Brand identity", year: "2025",
+      slug: "graphic-design-2025", thumb: "images/thumbs/graphic-design-2025.jpg", title: "Logos, Branding & Print", cat: "Brand identity", year: "2025",
       text: "Logos, stationery, a café menu and social media design.",
       subtitle: "A selection of graphic design work: logos, brand stationery, a menu and social posts.",
       tags: ["Logo design", "Stationery", "Menu", "Social media"],
@@ -173,24 +175,6 @@ window.SITE = {
         { h: "Logofolio", text: "Marks for Sibten Studio, Coffee Courtesy, Nirmaan Architect and Netwit, among others." },
         { h: "Branding and print", text: "Stationery for Nirmaan Architect, a breakfast and lunch menu for Apricot café, and an editorial social carousel on Met Gala 2025 tailoring." }
       ]
-    },
-    {
-      slug: "myntra-pay-day-sale", title: "Myntra Pay Day Sale", cat: "Concept", type: "poster", colors: ["#e5007d", "#ffe000", "#ff7a00"],
-      text: "Creative direction for a Pay Day Sale campaign, from shopper research to a visual direction that stood apart.",
-      tags: ["Research", "Competitive analysis", "Creative direction"],
-      sections: [{ h: "Overview", text: "Creative direction for a Pay Day Sale campaign. I started with research into how shoppers respond to salary-week offers, then studied how competing fashion platforms ran their sales, and built a visual direction that stood apart from them." }]
-    },
-    {
-      slug: "oryn-nutrition", title: "Oryn Nutrition", cat: "Concept", type: "can", colors: ["#e8a317", "#7a3e12", "#ffffff"],
-      text: "An affordable Indian protein brand, built from the name up.",
-      tags: ["Brand identity", "Packaging", "Pitch deck"],
-      sections: [{ h: "Overview", text: "An affordable Indian protein brand: whey and pea protein, fortified with vitamins, in a Kesar Badam flavour. I built the brand identity from the name up and the pitch deck to go with it." }]
-    },
-    {
-      slug: "nuclr", title: "NUCLR", cat: "Concept", type: "box", colors: ["#111111", "#00a0e3", "#ffe000"],
-      text: "Science-backed skincare for the mass market: strategy, pitch deck and manufacturer brief.",
-      tags: ["Brand strategy", "Pitch deck", "Manufacturer brief"],
-      sections: [{ h: "Overview", text: "Science-backed skincare for the mass market, sold pharmacy first and direct to consumer, starting with three products. I made the seed pitch deck, an investor one-pager and the brief for manufacturers." }]
     }
   ],
 

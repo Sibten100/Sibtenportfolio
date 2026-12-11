@@ -260,7 +260,7 @@ h3{font-size:20px}
 .cols.one .tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:32px}
 
 /* ---------- multi-page additions ---------- */
-.logo img{height:32px;width:auto;display:block}
+.logo img{height:40px;width:auto;display:block}
 .links a[aria-current=page]:not(.pill){background:rgba(0,0,0,.1)}
 .links a.pill[aria-current=page]{background:var(--m);color:#fff}
 .menu{display:none;width:44px;height:44px;border:2px solid var(--k);border-radius:50%;background:#fff;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:6px}
@@ -359,9 +359,10 @@ a.card{text-decoration:none;color:inherit}
 .foot-links a:hover{color:var(--y)}
 .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:20px}
 
-.shelf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.shelf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .card:hover .shelf img{transform:scale(1.05)}
 .shelf:has(img)::after{display:none}
+.shelf:has(img){height:auto;aspect-ratio:3/2}
 @media(max-width:900px){.gallery.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .card-top{flex-direction:column;align-items:flex-start;gap:8px}
@@ -369,3 +370,7 @@ a.card{text-decoration:none;color:inherit}
 .p-pic:has(img){min-height:0;display:block}
 .p-pic img{height:auto;max-height:620px;object-fit:cover}
 .p-text h1{font-size:clamp(40px,5vw,72px)}
+
+/* Sibten Studio */
+.hero h1 .studio{color:var(--m)}
+.bx-name small{display:block;font:700 13px/1 var(--text);letter-spacing:.32em;text-transform:uppercase;margin-top:6px}

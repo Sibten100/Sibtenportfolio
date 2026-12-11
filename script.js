@@ -17,7 +17,7 @@ document.documentElement.classList.add("js");
   links.push(["about", "about.html", "About"], ["experience", "experience.html", "Experience"]);
   const cur = page === "project" ? "work" : page;
   fill("#nav", `
-    <a class="logo" href="index.html" aria-label="${esc(S.fullName || S.name)}, home"><img src="assets/logo.svg" alt="" width="150" height="32"></a>
+    <a class="logo" href="index.html" aria-label="${esc(S.studio || S.fullName || S.name)}, home"><img src="assets/logo.svg" alt="" width="190" height="40"></a>
     <nav class="links" aria-label="Pages">
       ${links.map(([k, h, l]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ""}>${l}</a>`).join("")}
       <a href="contact.html" class="pill"${cur === "contact" ? ' aria-current="page"' : ""}>Contact</a>
@@ -29,13 +29,13 @@ document.documentElement.classList.add("js");
   const social = (S.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
   fill("#foot", `
     <div class="foot-top">
-      <img src="assets/logo-white.svg" alt="${esc(S.fullName || S.name)}" class="foot-logo" width="190" height="41">
+      <img src="assets/logo-white.svg" alt="${esc(S.studio || S.fullName || S.name)}" class="foot-logo" width="190" height="41">
       <div class="foot-links">
         <a href="work.html">Work</a>${hasCamps ? '<a href="marketing.html">Marketing</a>' : ""}<a href="about.html">About</a><a href="experience.html">Experience</a><a href="contact.html">Contact</a>
       </div>
       <div class="foot-links">${social}</div>
     </div>
-    <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${esc(S.fullName || S.name)} · ${esc(S.location)}</span><span class="reg"><b></b><b></b><b></b><b></b></span></div>`);
+    <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${esc(S.studio ? S.studio + " · " + S.fullName : S.fullName || S.name)} · ${esc(S.location)}</span><span class="reg"><b></b><b></b><b></b><b></b></span></div>`);
 }
 
 /* ---------- simple text fields ---------- */
@@ -73,7 +73,7 @@ const mock = (p, big) => {
 const tint = i => ["#fff3a3", "#ffd1e8", "#c9efff"][i % 3];
 const card = (p, i) => `
   <a class="card rv" href="project.html?p=${encodeURIComponent(p.slug)}" data-cat="${esc(p.cat)}">
-    <div class="shelf" style="--bgc:${tint(i)}">${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy">` : mock(p)}</div>
+    <div class="shelf" style="--bgc:${tint(i)}">${(p.thumb || p.cover) ? `<img src="${esc(p.thumb || p.cover)}" alt="${esc(p.title)}" loading="lazy">` : mock(p)}</div>
     <div class="card-body">
       <div class="card-top"><span class="cat">${esc(p.cat)}</span><h3>${esc(p.title)}</h3></div>
       <p>${esc(p.text)}</p>
@@ -103,7 +103,7 @@ if (page === "project") {
   const i = Math.max(0, projects.findIndex(p => p.slug === slug));
   const p = projects[i], next = projects[(i + 1) % projects.length];
   if (p) {
-    document.title = `${p.title} — ${S.fullName || S.name}`;
+    document.title = `${p.title} — ${S.studio || S.fullName || S.name}`;
     fill("#pHero", `
       <div class="p-text">
         <a class="backlink" href="work.html">← All work</a>
