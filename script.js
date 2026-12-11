@@ -1,152 +1,207 @@
 {
 const S = window.SITE || {};
 const $ = (q, el = document) => el.querySelector(q);
+const $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fill = (q, html) => { const el = $(q); if (el) el.innerHTML = html; return el; };
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const page = document.body.dataset.page || "home";
+const projects = S.projects || [];
+const hasCamps = (S.campaigns || []).length > 0;
 document.documentElement.classList.add("js");
 
-/* simple text fields */
-document.querySelectorAll("[data-f]").forEach(el => { if (S[el.dataset.f]) el.textContent = S[el.dataset.f]; });
-if (S.fullName || S.name) document.title = `${S.fullName || S.name} — Packaging designer`;
-if (S.SAMPLE) document.querySelectorAll(".sample").forEach(el => el.hidden = false);
-$("#year").textContent = new Date().getFullYear();
-
-/* barcode on the back of the box */
+/* ---------- header + footer (shared on every page) ---------- */
 {
-  let seed = 7, html = "";
-  for (let i = 0; i < 34; i++) { seed = seed * 16807 % 2147483647; html += `<i style="width:${1 + seed % 3}px"></i>`; }
-  $("#barcode").innerHTML = html;
+  const links = [["work", "work.html", "Work"]];
+  if (hasCamps) links.push(["marketing", "marketing.html", "Marketing"]);
+  links.push(["about", "about.html", "About"], ["experience", "experience.html", "Experience"]);
+  const cur = page === "project" ? "work" : page;
+  fill("#nav", `
+    <a class="logo" href="index.html" aria-label="${esc(S.fullName || S.name)}, home"><img src="assets/logo.svg" alt="" width="150" height="32"></a>
+    <nav class="links" aria-label="Pages">
+      ${links.map(([k, h, l]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ""}>${l}</a>`).join("")}
+      <a href="contact.html" class="pill"${cur === "contact" ? ' aria-current="page"' : ""}>Contact</a>
+    </nav>
+    <button class="menu" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>`);
+  const nav = $("#nav"), btn = $(".menu");
+  if (btn) btn.addEventListener("click", () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
+
+  const social = (S.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
+  fill("#foot", `
+    <div class="foot-top">
+      <img src="assets/logo-white.svg" alt="${esc(S.fullName || S.name)}" class="foot-logo" width="190" height="41">
+      <div class="foot-links">
+        <a href="work.html">Work</a>${hasCamps ? '<a href="marketing.html">Marketing</a>' : ""}<a href="about.html">About</a><a href="experience.html">Experience</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="foot-links">${social}</div>
+    </div>
+    <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${esc(S.fullName || S.name)} · ${esc(S.location)}</span><span class="reg"><b></b><b></b><b></b><b></b></span></div>`);
 }
 
-/* marquee */
+/* ---------- simple text fields ---------- */
+$$("[data-f]").forEach(el => { if (S[el.dataset.f]) el.textContent = S[el.dataset.f]; });
+
+/* ---------- marquee ---------- */
 {
   const words = ["Packaging design", "Dielines", "Brand identity", "Cartons", "Labels", "Print files", "Campaign creative", "Pitch decks", "Shelf research"];
   const row = words.map(w => `<span>${esc(w)}</span>`).join("");
-  $("#track").innerHTML = row + row;
+  fill("#track", row + row);
 }
 
-/* projects */
-const mock = p => {
+/* ---------- barcode on the hero box ---------- */
+{
+  let seed = 7, html = "";
+  for (let i = 0; i < 34; i++) { seed = seed * 16807 % 2147483647; html += `<i style="width:${1 + seed % 3}px"></i>`; }
+  fill("#barcode", html);
+}
+
+/* ---------- package mock-ups ---------- */
+const mock = (p, big) => {
   const [a, b, c] = p.colors || ["#e5007d", "#ffe000", "#111"];
-  const name = esc(p.title);
-  if (p.type === "can") return `<div class="can" style="--p:${esc(a)};--s:${esc(b)};--a:${esc(c)}"><span>${esc(p.title.split(" ")[0])}</span></div>`;
-  if (p.type === "pouch") return `<div class="pouch" style="--p:${esc(a)};--s:${esc(b)}"><i></i>${name}</div>`;
-  if (p.type === "poster") return `<div class="poster" style="--p:${esc(c)};--s:${esc(a)};--a:${esc(b)}"><b></b><b></b><span>${name}</span></div>`;
-  const txt = a.toLowerCase() === "#111111" || a.toLowerCase() === "#111" ? "#fff" : "#111";
-  return `<div class="mbox" style="--a:${esc(c)}">
-    <div class="mf" style="background:${esc(a)};color:${txt}">${name}</div>
+  const name = esc(p.mockName || p.title);
+  const cls = big ? " big" : "";
+  if (p.type === "can") return `<div class="can${cls}" style="--p:${esc(a)};--s:${esc(b)};--a:${esc(c)}"><span>${esc((p.mockName || p.title).split(" ")[0])}</span></div>`;
+  if (p.type === "pouch") return `<div class="pouch${cls}" style="--p:${esc(a)};--s:${esc(b)}"><i></i>${name}</div>`;
+  if (p.type === "poster") return `<div class="poster${cls}" style="--p:${esc(c)};--s:${esc(a)};--a:${esc(b)}"><b></b><b></b><span>${name}</span></div>`;
+  const dark = ["#111111", "#111", "#000000", "#000"].includes(a.toLowerCase());
+  return `<div class="mbox${cls}" style="--a:${esc(c)}">
+    <div class="mf" style="background:${esc(a)};color:${dark ? "#fff" : "#111"}">${name}</div>
     <div class="ms" style="background:${esc(b)}"></div>
     <div class="ml" style="background:${esc(b)}"></div>
     <div class="mt" style="background:${esc(a)}"></div></div>`;
 };
-const bgFor = i => ["#fff3a3", "#ffd1e8", "#c9efff"][i % 3];
-const projects = S.projects || [];
-$("#projects").innerHTML = projects.map((p, i) => `
-  <article class="card rv" data-cat="${esc(p.cat)}">
-    <div class="shelf" style="--bgc:${bgFor(i)}">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">` : mock(p)}</div>
+const tint = i => ["#fff3a3", "#ffd1e8", "#c9efff"][i % 3];
+const card = (p, i) => `
+  <a class="card rv" href="project.html?p=${encodeURIComponent(p.slug)}" data-cat="${esc(p.cat)}">
+    <div class="shelf" style="--bgc:${tint(i)}">${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy">` : mock(p)}</div>
     <div class="card-body">
       <div class="card-top"><h3>${esc(p.title)}</h3><span class="cat">${esc(p.cat)}</span></div>
       <p>${esc(p.text)}</p>
       <div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+      <span class="more">View project →</span>
     </div>
-  </article>`).join("");
+  </a>`;
 
-/* filters */
-{
+/* home: featured work */
+fill("#featured", projects.filter(p => p.featured !== false).slice(0, 3).map(card).join(""));
+
+/* work page: all projects + filters */
+if (fill("#projects", projects.map(card).join(""))) {
   const cats = ["All", ...new Set(projects.map(p => p.cat))];
-  const box = $("#filters");
-  box.innerHTML = cats.map((c, i) => `<button type="button" aria-pressed="${i === 0}">${esc(c)}</button>`).join("");
+  const box = fill("#filters", cats.map((c, i) => `<button type="button" aria-pressed="${i === 0}">${esc(c)}</button>`).join(""));
   box.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    const c = b.textContent;
-    document.querySelectorAll(".card").forEach(card => card.classList.toggle("hide", c !== "All" && card.dataset.cat !== c));
+    $$(".card").forEach(c => c.classList.toggle("hide", b.textContent !== "All" && c.dataset.cat !== b.textContent));
   });
+  fill("#count", `${projects.length} projects`);
+}
+
+/* project page */
+if (page === "project") {
+  const slug = new URLSearchParams(location.search).get("p");
+  const i = Math.max(0, projects.findIndex(p => p.slug === slug));
+  const p = projects[i], next = projects[(i + 1) % projects.length];
+  if (p) {
+    document.title = `${p.title} — ${S.fullName || S.name}`;
+    fill("#pHero", `
+      <div class="p-text">
+        <a class="backlink" href="work.html">← All work</a>
+        <span class="cat">${esc(p.cat)}</span>
+        <h1>${esc(p.title)}</h1>
+        <p class="p-sub">${esc(p.subtitle || p.text)}</p>
+        <dl class="facts-row">
+          ${p.client ? `<div><dt>Client</dt><dd>${esc(p.client)}</dd></div>` : ""}
+          ${p.year ? `<div><dt>Year</dt><dd>${esc(p.year)}</dd></div>` : ""}
+          ${p.role ? `<div><dt>My role</dt><dd>${esc(p.role)}</dd></div>` : ""}
+          <div><dt>Deliverables</dt><dd>${(p.tags || []).map(esc).join(", ")}</dd></div>
+        </dl>
+      </div>
+      <div class="p-pic" style="--bgc:${tint(i)}">${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}">` : mock(p, true)}</div>`);
+    const secs = p.sections && p.sections.length ? p.sections : [{ h: "Overview", text: p.text }];
+    fill("#pBody", secs.map(s => `<section class="p-sec rv"><h2>${esc(s.h)}</h2><div>${String(s.text).split(/\n+/).map(t => `<p>${esc(t)}</p>`).join("")}</div></section>`).join(""));
+    fill("#pGallery", (p.gallery || []).map(g => `<figure class="rv"><img src="${esc(g.src || g)}" alt="${esc(g.alt || p.title)}" loading="lazy">${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join(""));
+    if (p.behance) fill("#pLink", `<a class="btn" href="${esc(p.behance)}" target="_blank" rel="noopener">See the full project on Behance ↗</a>`);
+    fill("#pNext", `<a href="project.html?p=${encodeURIComponent(next.slug)}"><span>Next project</span><strong>${esc(next.title)} →</strong></a>`);
+  }
 }
 
 /* card tilt */
 if (!calm && matchMedia("(hover: hover)").matches) {
-  document.querySelectorAll(".card").forEach(card => {
-    card.addEventListener("pointermove", e => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      card.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 8}deg) translateY(-4px)`;
+  $$(".card").forEach(c => {
+    c.addEventListener("pointermove", e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 8}deg) translateY(-4px)`;
     });
-    card.addEventListener("pointerleave", () => card.style.transform = "");
+    c.addEventListener("pointerleave", () => c.style.transform = "");
   });
 }
 
-/* campaigns */
+/* ---------- campaigns ---------- */
 const fmt = (m, v) => (m.pre || "") + v.toLocaleString("en-IN", { minimumFractionDigits: m.d || 0, maximumFractionDigits: m.d || 0 }) + (m.suf || "");
-$("#campaigns").innerHTML = (S.campaigns || []).map(c => {
+fill("#campaigns", (S.campaigns || []).map(c => {
   const max = Math.max(...(c.trend || [1]));
   return `<article class="camp rv">
     <div class="camp-top"><span class="plat ${/google/i.test(c.platform) ? "g" : ""}">${esc(c.platform)}</span><span class="goal">Goal: ${esc(c.goal)}</span></div>
     <h3>${esc(c.client)}</h3>
     <div class="nums">${c.metrics.map((m, i) => `<div><b data-i="${i}">${esc(fmt(m, m.v))}</b><span>${esc(m.l)}</span></div>`).join("")}</div>
-    <div class="bars" aria-label="Results trend over the campaign">${(c.trend || []).map(t => `<i style="--h:${(t / max * 100).toFixed(0)}%"></i>`).join("")}</div>
+    <div class="bars">${(c.trend || []).map(t => `<i style="--h:${(t / max * 100).toFixed(0)}%"></i>`).join("")}</div>
   </article>`;
-}).join("");
+}).join(""));
 
-if (!(S.campaigns || []).length) { $("#marketing").remove(); $("#mkLink").remove(); }
+/* ---------- about ---------- */
+fill("#aboutText", (S.about || []).map(p => `<p>${esc(p)}</p>`).join(""));
+fill("#process", (S.process || []).map(p => `<li><b>${esc(p.step)}.</b> ${esc(p.text)}</li>`).join(""));
+fill("#skills", (S.skills || []).map((s, i) => `<div class="sw rv"><i style="--sw:${esc(s.color)}"></i><div><b>SBT ${101 + i * 7} C</b><span>${esc(s.name)}</span></div></div>`).join(""));
 
-/* about + skills */
-$("#aboutText").innerHTML = (S.about || []).map(p => `<p>${esc(p)}</p>`).join("");
-$("#process").innerHTML = (S.process || []).map(p => `<li><b>${esc(p.step)}.</b> ${esc(p.text)}</li>`).join("");
-$("#skills").innerHTML = (S.skills || []).map((s, i) => `
-  <div class="sw rv"><i style="--sw:${esc(s.color)}"></i><div><b>SBT ${String(101 + i * 7)} C</b><span>${esc(s.name)}</span></div></div>`).join("");
-
-/* timeline */
+/* ---------- experience ---------- */
 const tl = list => (list || []).map(x => `<li class="rv"><span class="when">${esc(x.when)}</span><div><h3>${esc(x.what)}</h3><span class="where">${esc(x.where)}</span>${x.text ? `<p>${esc(x.text)}</p>` : ""}</div></li>`).join("");
-$("#exp").innerHTML = tl(S.experience);
-$("#edu").innerHTML = tl(S.education);
-if (!(S.education || []).length) { $("#eduCol").remove(); $(".cols").classList.add("one"); }
+fill("#exp", tl(S.experience));
+if (fill("#edu", tl(S.education)) && !(S.education || []).length) { $("#eduCol").remove(); $(".cols").classList.add("one"); }
 
-/* contact */
-{
+/* ---------- contact ---------- */
+if ($("#social")) {
   const mail = $("#mail");
   if (!S.email) $("#mailrow").remove();
-  mail.textContent = S.email || "";
-  mail.href = "mailto:" + (S.email || "");
-  if (S.email) $("#copy").addEventListener("click", async e => {
-    const b = e.currentTarget;
-    try { await navigator.clipboard.writeText(S.email); b.textContent = "Copied ✓"; }
-    catch { b.textContent = "Select and copy above"; }
-    setTimeout(() => b.textContent = "Copy email", 2000);
-  });
+  else {
+    mail.textContent = S.email; mail.href = "mailto:" + S.email;
+    $("#copy").addEventListener("click", async e => {
+      const b = e.currentTarget;
+      try { await navigator.clipboard.writeText(S.email); b.textContent = "Copied ✓"; } catch { b.textContent = "Select and copy above"; }
+      setTimeout(() => b.textContent = "Copy email", 2000);
+    });
+  }
   if (S.phone) { const p = $("#phone"); p.hidden = false; p.textContent = "Phone: " + S.phone; }
   const links = [...(S.links || [])];
   if (S.resume) links.push({ label: "Download resume", url: S.resume });
-  $("#social").innerHTML = links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
+  fill("#social", links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join(""));
 }
 
-/* reveal on scroll + count-up */
+/* ---------- reveal on scroll + count-up ---------- */
 {
-  const countUp = card => {
+  const countUp = cardEl => {
     if (calm) return;
-    const ci = [...document.querySelectorAll(".camp")].indexOf(card);
-    const c = S.campaigns[ci]; if (!c) return;
-    card.querySelectorAll(".bars i").forEach((b, i) => { b.style.transform = "scaleY(0)"; setTimeout(() => b.style.transform = "", 80 * i + 50); });
+    const c = S.campaigns[$$(".camp").indexOf(cardEl)]; if (!c) return;
+    cardEl.querySelectorAll(".bars i").forEach((b, i) => { b.style.transform = "scaleY(0)"; setTimeout(() => b.style.transform = "", 80 * i + 50); });
     const t0 = performance.now();
     const step = now => {
       const k = Math.min(1, (now - t0) / 1200), e = 1 - (1 - k) ** 3;
-      card.querySelectorAll(".nums b").forEach(el => { const m = c.metrics[el.dataset.i]; el.textContent = fmt(m, m.v * e); });
+      cardEl.querySelectorAll(".nums b").forEach(el => { const m = c.metrics[el.dataset.i]; el.textContent = fmt(m, m.v * e); });
       if (k < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   };
-  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => {
+  const io = "IntersectionObserver" in window && !calm ? new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return;
     en.target.classList.add("in");
     if (en.target.classList.contains("camp")) countUp(en.target);
     io.unobserve(en.target);
-  }), { threshold: .15 }) : null;
-  document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
-  if (calm || !io) document.querySelectorAll(".rv").forEach(el => el.classList.add("in"));
+  }), { threshold: .12 }) : null;
+  $$(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
 }
 
-/* 3D box: auto-spin, drag to spin with inertia */
-{
+/* ---------- 3D box: auto-spin, drag to spin ---------- */
+if ($("#box")) {
   const box = $("#box"), stage = $("#stage");
   let rx = -14, ry = -32, vx = 0, vy = calm ? 0 : .25, drag = false, lx = 0, ly = 0, idle = 0;
   const auto = calm ? 0 : .25;
@@ -159,14 +214,10 @@ if (!(S.education || []).length) { $("#eduCol").remove(); $(".cols").classList.a
   });
   const end = () => { drag = false; idle = 0; };
   stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
-  stage.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { ry -= 20; render(); } if (e.key === "ArrowRight") { ry += 20; render(); } });
   stage.tabIndex = 0;
+  stage.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { ry -= 20; render(); } if (e.key === "ArrowRight") { ry += 20; render(); } });
   const loop = () => {
-    if (!drag) {
-      vy = vy * .95 + auto * .05; vx *= .92; idle++;
-      ry += vy; rx += vx + (-14 - rx) * (idle > 60 ? .02 : 0);
-      render();
-    }
+    if (!drag) { vy = vy * .95 + auto * .05; vx *= .92; idle++; ry += vy; rx += vx + (-14 - rx) * (idle > 60 ? .02 : 0); render(); }
     requestAnimationFrame(loop);
   };
   render();
