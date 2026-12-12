@@ -36,3 +36,10 @@ The preview frame is also sandboxed (`sandbox="allow-scripts"`), so it cannot op
 ## Service pages
 
 `packaging-design.html`, `brand-identity.html`, `amazon-listing-images.html`, `ad-creative.html` and `email-design.html` are landing pages for Google, linked from the home page, the Services menu item and the footer. Their text is plain HTML in each file (edit it there); the projects shown on each come from `content.js` by category. If you add a service page, also add it to `sitemap.xml`.
+
+## Notes (blog)
+
+Posts are Markdown files in `notes/src/` (see the header format in `tools/build_notes.py`). To publish one:
+1. Add `notes/src/<slug>.md`. Use `draft: true` while it is being reviewed.
+2. Make its cover: `node tools/make_note_covers.js`, then save the PNG as `notes/covers/<slug>.jpg`.
+3. Build: `python3 tools/build_notes.py` (needs `pip install markdown`). This writes the post page, `notes.html`, the "From the notes" strip on the home page and the sitemap entries.

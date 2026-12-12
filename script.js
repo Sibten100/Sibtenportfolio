@@ -21,7 +21,7 @@ if (/\.html$/.test(location.pathname) && location.protocol === "https:") history
 
 /* ---------- header + footer (shared on every page) ---------- */
 {
-  const links = [["work", "/work", "Work"], ["services", "/#services", "Services"]];
+  const links = [["work", "/work", "Work"], ["services", "/#services", "Services"], ["notes", "/notes", "Notes"]];
   if (hasCamps) links.push(["marketing", "/marketing", "Marketing"]);
   links.push(["about", "/about", "About"]);
   const cur = page === "project" ? "work" : page;
@@ -40,7 +40,7 @@ if (/\.html$/.test(location.pathname) && location.protocol === "https:") history
     <div class="foot-top">
       <img src="/assets/logo-white.svg" alt="${esc(S.studio || S.fullName || S.name)}" class="foot-logo" width="190" height="41">
       <div class="foot-links">
-        <a href="/work">Work</a>${hasCamps ? '<a href="/marketing">Marketing</a>' : ""}<a href="/about">About</a><a href="/contact">Contact</a>
+        <a href="/work">Work</a>${hasCamps ? '<a href="/marketing">Marketing</a>' : ""}<a href="/notes">Notes</a><a href="/about">About</a><a href="/contact">Contact</a>
       </div>
       <div class="foot-links foot-svc">${(S.services || []).filter(v => v.page).map(v => `<a href="${esc(v.page)}">${esc(v.name)}</a>`).join("")}</div>
       <div class="foot-links">${social}${S.resume ? `<a href="${esc(S.resume)}" class="foot-cv" download>Download resume ↓</a>` : ""}</div>
