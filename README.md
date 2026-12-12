@@ -32,3 +32,7 @@ The preview frame is also sandboxed (`sandbox="allow-scripts"`), so it cannot op
 - **Share image** for WhatsApp/LinkedIn/X is `assets/og.jpg` (1200×630).
 - **Google** reads `sitemap.xml` and `robots.txt`. Add new project slugs to `sitemap.xml`. The raw emailer files are kept out of search; their project pages are not.
 - **Visitor stats:** paste a Google Analytics 4 Measurement ID into `analytics` in `content.js`. Email clicks and "Copy email" are tracked as events.
+
+## Service pages
+
+`packaging-design.html`, `brand-identity.html`, `amazon-listing-images.html`, `ad-creative.html` and `email-design.html` are landing pages for Google, linked from the home page, the Services menu item and the footer. Their text is plain HTML in each file (edit it there); the projects shown on each come from `content.js` by category. If you add a service page, also add it to `sitemap.xml`.

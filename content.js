@@ -43,11 +43,11 @@ window.SITE = {
 
   // "What the studio does" on the home page. cat must match a project category (links to that filter on Work).
   services: [
-    { name: "Packaging design", cat: "Packaging", text: "Cartons, labels, bottles and tubes that win the shelf and still read as a thumbnail online.", items: ["Monocartons & labels", "Range systems", "Dielines & print-ready files"] },
-    { name: "Brand identity", cat: "Brand identity", text: "Logos and visual systems for new brands, or a sharper look for existing ones.", items: ["Logos & marks", "Colour & type systems", "Stationery & print"] },
-    { name: "E-commerce images", cat: "E-commerce", text: "Amazon and marketplace listing images that explain the product in a scroll.", items: ["Amazon PDP image sets", "Infographics", "Copy for every frame"] },
-    { name: "Ad creative", cat: "Ad creative", text: "Scroll-stopping static ads for Meta, built from an idea and designed to sell.", items: ["Meta static ads", "Concepts & copy", "Variants for testing"] },
-    { name: "Emailers & interactive", cat: "Emailers", text: "Themed CRM emails and playable landing pages, designed and hand-coded in HTML.", items: ["Campaign & flow emails", "Interactive pages", "HTML build"] }
+    { name: "Packaging design", cat: "Packaging", page: "/packaging-design", text: "Cartons, labels, bottles and tubes that win the shelf and still read as a thumbnail online.", items: ["Monocartons & labels", "Range systems", "Dielines & print-ready files"] },
+    { name: "Brand identity", cat: "Brand identity", page: "/brand-identity", text: "Logos and visual systems for new brands, or a sharper look for existing ones.", items: ["Logos & marks", "Colour & type systems", "Stationery & print"] },
+    { name: "E-commerce images", cat: "E-commerce", page: "/amazon-listing-images", text: "Amazon and marketplace listing images that explain the product in a scroll.", items: ["Amazon PDP image sets", "Infographics", "Copy for every frame"] },
+    { name: "Ad creative", cat: "Ad creative", page: "/ad-creative", text: "Scroll-stopping static ads for Meta, built from an idea and designed to sell.", items: ["Meta static ads", "Concepts & copy", "Variants for testing"] },
+    { name: "Emailers & interactive", cat: "Emailers", page: "/email-design", text: "Themed CRM emails and playable landing pages, designed and hand-coded in HTML.", items: ["Campaign & flow emails", "Interactive pages", "HTML build"] }
   ],
   steps: [
     { h: "Send a brief", text: "Email what you're making, who it's for and when you need it." },

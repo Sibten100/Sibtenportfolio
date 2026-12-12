@@ -21,7 +21,7 @@ if (/\.html$/.test(location.pathname) && location.protocol === "https:") history
 
 /* ---------- header + footer (shared on every page) ---------- */
 {
-  const links = [["work", "/work", "Work"]];
+  const links = [["work", "/work", "Work"], ["services", "/#services", "Services"]];
   if (hasCamps) links.push(["marketing", "/marketing", "Marketing"]);
   links.push(["about", "/about", "About"]);
   const cur = page === "project" ? "work" : page;
@@ -42,6 +42,7 @@ if (/\.html$/.test(location.pathname) && location.protocol === "https:") history
       <div class="foot-links">
         <a href="/work">Work</a>${hasCamps ? '<a href="/marketing">Marketing</a>' : ""}<a href="/about">About</a><a href="/contact">Contact</a>
       </div>
+      <div class="foot-links foot-svc">${(S.services || []).filter(v => v.page).map(v => `<a href="${esc(v.page)}">${esc(v.name)}</a>`).join("")}</div>
       <div class="foot-links">${social}${S.resume ? `<a href="${esc(S.resume)}" class="foot-cv" download>Download resume ↓</a>` : ""}</div>
     </div>
     <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${esc(S.studio ? S.studio + " · " + S.fullName : S.fullName || S.name)} · ${esc(S.location)}</span><span>Made with care in Bangalore</span></div>`);
@@ -83,6 +84,9 @@ const card = (p, i) => `
       <span class="more">View project →</span>
     </div>
   </a>`;
+
+/* service pages: projects in that category */
+document.querySelectorAll("div.grid[data-cat]").forEach(g => { g.innerHTML = projects.filter(p => p.cat === g.dataset.cat).slice(0, 3).map(card).join(""); });
 
 /* home: featured work */
 fill("#featured", projects.filter(p => p.featured !== false).slice(0, 3).map(card).join(""));
@@ -174,9 +178,9 @@ fill("#campaigns", (S.campaigns || []).map(c => {
 }).join(""));
 
 /* ---------- services ---------- */
-fill("#svcs", (S.services || []).map((v, i) => `<a class="svc rv" href="/work#${encodeURIComponent(v.cat)}">
+fill("#svcs", (S.services || []).map((v, i) => `<a class="svc rv" href="${esc(v.page || "/work#" + encodeURIComponent(v.cat))}">
   <span class="svc-n">0${i + 1}</span><h3>${esc(v.name)}</h3><p>${esc(v.text)}</p>
-  <ul>${(v.items || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul><span class="more">See the work →</span></a>`).join(""));
+  <ul>${(v.items || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul><span class="more">${v.page ? "Learn more" : "See the work"} →</span></a>`).join(""));
 fill("#steps", (S.steps || []).map(s => `<li class="rv"><h4>${esc(s.h)}</h4><p>${esc(s.text)}</p></li>`).join(""));
 
 /* ---------- about ---------- */
