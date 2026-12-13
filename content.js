@@ -56,6 +56,7 @@ window.SITE = {
   ],
 
   // The five cards floating in the home hero (project slugs, back to front)
+  heroRotate: ["packaging", "brand identities", "listing images", "ad creative", "emailers"],
   heroStack: ["sea-buckthorn", "glow-os", "face-serum", "hair-wrapped", "face-wash-range"],
 
   projects: [

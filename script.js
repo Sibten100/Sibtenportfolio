@@ -247,4 +247,77 @@ if ($("#stackIn")) {
     hero.addEventListener("pointerleave", () => { inner.style.setProperty("--ry", "0deg"); inner.style.setProperty("--rx", "0deg"); });
   }
 }
+
+/* ---------- hero: rotating role word ---------- */
+if ($("#rotWord")) {
+  const words = S.heroRotate || [], w = $("#rotWord");
+  if (calm || words.length < 2) { $(".role .rot").remove(); $(".role .vh").classList.remove("vh"); }
+  else {
+    let i = 0;
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    (async () => {
+      for (;;) {
+        await wait(1900);
+        for (let t = w.textContent; t.length; t = t.slice(0, -1)) { w.textContent = t.slice(0, -1); await wait(38); }
+        i = (i + 1) % words.length;
+        for (let k = 1; k <= words[i].length; k++) { w.textContent = words[i].slice(0, k); await wait(70); }
+      }
+    })();
+  }
+}
+
+/* ---------- hero: cursor photo trail ---------- */
+if ($("#trail") && !calm && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const hero = $(".hero"), layer = $("#trail");
+  const srcs = projects.map(p => p.thumb || p.cover).filter(Boolean);
+  let n = 0, lx = -999, ly = -999, warm = false;
+  hero.addEventListener("pointerenter", () => { if (warm) return; warm = true; srcs.forEach(s => { const im = new Image(); im.src = s; }); });
+  hero.addEventListener("pointermove", e => {
+    if (!srcs.length || e.target.closest("#stack, a, .btn")) return;
+    const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (Math.hypot(x - lx, y - ly) < 95) return;
+    lx = x; ly = y;
+    const im = document.createElement("img");
+    im.src = srcs[n++ % srcs.length]; im.alt = "";
+    im.style.cssText = `left:${x}px;top:${y}px;--r:${(Math.random() * 16 - 8).toFixed(1)}deg`;
+    im.addEventListener("animationend", () => im.remove());
+    layer.appendChild(im);
+    while (layer.children.length > 14) layer.firstChild.remove();
+  });
+}
+
+/* ---------- visual archive: images fly past on scroll ---------- */
+if ($("#archiveFly")) {
+  const sec = $("#archive"), fly = $("#archiveFly"), word = $(".archive-word");
+  const list = projects.filter(p => p.thumb || p.cover);
+  const rnd = k => { const x = Math.sin(k * 99.13) * 43758.5453; return x - Math.floor(x); };
+  const items = list.map((p, i) => {
+    const d = .7 + rnd(i + 1) * .6;
+    return { p, d, l: 8 + ((i * 37) % 84) + (rnd(i + 7) * 6 - 3), r: (rnd(i + 3) * 14 - 7).toFixed(1), t0: (i / list.length) * .62, dur: .42 - (d - 1) * .2 };
+  });
+  fly.innerHTML = items.map(o => `<a class="af" href="/project?p=${encodeURIComponent(o.p.slug)}" style="--l:${o.l.toFixed(1)}%;--w:calc(${o.d.toFixed(2)} * var(--aw));--r:${o.r}deg;z-index:${Math.round(o.d * 40)}"><img src="${esc(o.p.thumb || o.p.cover)}" alt="${esc(o.p.title)}" loading="lazy"><span>${esc(o.p.title)}</span></a>`).join("");
+  sec.style.setProperty("--aw", innerWidth < 700 ? "42vw" : "15vw");
+  if (calm) sec.classList.add("calm");
+  else {
+    const els = $$(".af", fly); let ticking = false;
+    const draw = () => {
+      ticking = false;
+      const r = sec.getBoundingClientRect(), vh = innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      const prog = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+      word.style.setProperty("--ws", (0.94 + prog * 0.1).toFixed(3));
+      els.forEach((el, i) => {
+        const o = items[i], h = el.offsetHeight || 200;
+        const t = Math.min(1, Math.max(0, (prog - o.t0) / o.dur));
+        const y = vh * 1.05 + (-h - vh * 0.05 - vh * 1.05) * t;
+        el.style.transform = `translate3d(-50%,${y.toFixed(1)}px,0) rotate(${(o.r * (1 - t * 1.6)).toFixed(2)}deg)`;
+      });
+    };
+    const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
+    addEventListener("scroll", ask, { passive: true });
+    addEventListener("resize", () => { sec.style.setProperty("--aw", innerWidth < 700 ? "42vw" : "15vw"); ask(); });
+    draw();
+  }
+}
+
 }
