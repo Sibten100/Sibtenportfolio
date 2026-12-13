@@ -320,4 +320,121 @@ if ($("#archiveFly")) {
   }
 }
 
+
+/* ---------- page transitions: tomato wipe + card-to-project morph ---------- */
+{
+  const crossDoc = "onpagereveal" in window;
+  const wipe = document.createElement("div");
+  wipe.className = "wipe"; wipe.setAttribute("aria-hidden", "true");
+  wipe.innerHTML = '<img src="/assets/logo-white.svg" alt="">';
+  document.body.appendChild(wipe);
+  if (!calm && sessionStorage.getItem("wipe")) {
+    sessionStorage.removeItem("wipe");
+    wipe.classList.add("cover");
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      wipe.classList.add("go", "leave");
+      setTimeout(() => wipe.className = "wipe", 560);
+    }));
+  }
+  addEventListener("pageshow", e => { if (e.persisted) wipe.className = "wipe"; });
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (calm || !a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target && a.target !== "_self" || a.hasAttribute("download")) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || /\.(pdf|jpe?g|png|zip)$/i.test(u.pathname) || u.pathname.startsWith("/emailers/")) return;
+    if (u.pathname.replace(/(index)?(\.html)?$/, "") === location.pathname.replace(/(index)?(\.html)?$/, "") && u.search === location.search) return;
+    const pic = a.matches(".card, .st, .af") && (a.querySelector(".shelf") || a);
+    if (pic && crossDoc) { pic.style.viewTransitionName = "proj-pic"; return; }
+    e.preventDefault();
+    sessionStorage.setItem("wipe", "1");
+    wipe.classList.add("go", "out");
+    setTimeout(() => { location.href = a.href; }, 480);
+  });
+  addEventListener("pagehide", () => $$("[style*='view-transition-name']").forEach(el => el.style.viewTransitionName = ""));
+}
+
+/* ---------- custom cursor (mouse only) ---------- */
+if (!calm && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.documentElement.classList.add("has-cur");
+  const c = document.createElement("div");
+  c.className = "cur off"; c.setAttribute("aria-hidden", "true"); c.innerHTML = "<span>View</span>";
+  document.body.appendChild(c);
+  let tx = -100, ty = -100, x = -100, y = -100, moving = false;
+  const loop = () => {
+    x += (tx - x) * .22; y += (ty - y) * .22;
+    c.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+    if (Math.abs(tx - x) + Math.abs(ty - y) > .3) requestAnimationFrame(loop); else moving = false;
+  };
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    tx = e.clientX; ty = e.clientY; c.classList.remove("off");
+    if (!moving) { moving = true; requestAnimationFrame(loop); }
+    const t = e.target;
+    const view = t.closest && t.closest(".card, .st, .af");
+    const link = !view && t.closest && t.closest("a, button, summary, [role=button], input, label");
+    c.classList.toggle("view", !!view); c.classList.toggle("link", !!link);
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => c.classList.add("off"));
+  document.addEventListener("mouseout", e => { if (!e.relatedTarget || e.relatedTarget.tagName === "IFRAME") c.classList.add("off"); });
+}
+
+/* ---------- image ripple on work cards (WebGL) ---------- */
+if (!calm && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const cv = document.createElement("canvas"); cv.className = "rip";
+  const gl = cv.getContext("webgl", { premultipliedAlpha: false, alpha: true });
+  if (gl) {
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}"));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `precision mediump float;varying vec2 v;uniform sampler2D tex;uniform vec4 drops[8];uniform float now,asp,zoom;
+      void main(){vec2 uv=(v-.5)/zoom+.5;vec2 off=vec2(0.);
+        for(int i=0;i<8;i++){vec4 d=drops[i];float age=now-d.z;if(d.w<=0.||age<0.)continue;
+          vec2 q=v-d.xy;q.x*=asp;float r=length(q);float w=sin(r*34.-age*9.)*exp(-age*1.6)*exp(-r*5.)*d.w;off+=normalize(q+1e-5)*w*.018;}
+        float a=length(off)*6.;
+        gl_FragColor=vec4(texture2D(tex,uv+off*1.2).r,texture2D(tex,uv+off).g,texture2D(tex,uv+off*.8).b,1.)+vec4(vec3(a*.08),0.);}`));
+    gl.linkProgram(prog); gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]].forEach(([k, val]) => gl.texParameteri(gl.TEXTURE_2D, k, val));
+    const U = n => gl.getUniformLocation(prog, n), uDrops = U("drops"), uNow = U("now"), uAsp = U("asp"), uZoom = U("zoom");
+    let cur = null, drops = [], raf = 0, t0 = performance.now(), last = null, zoom = 1;
+    const now = () => (performance.now() - t0) / 1000;
+    const frame = () => {
+      if (!cur) { raf = 0; return; }
+      const flat = new Float32Array(32); drops = drops.filter(d => now() - d[2] < 3).slice(-8);
+      drops.forEach((d, i) => flat.set(d, i * 4));
+      zoom += (1.04 - zoom) * .08;
+      gl.uniform4fv(uDrops, flat); gl.uniform1f(uNow, now()); gl.uniform1f(uZoom, zoom);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      raf = requestAnimationFrame(frame);
+    };
+    const enter = shelf => {
+      const img = shelf.querySelector("img");
+      if (!img || !img.complete || !img.naturalWidth) return;
+      cur = shelf; drops = []; last = null; zoom = 1;
+      const r = shelf.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+      gl.viewport(0, 0, cv.width, cv.height); gl.uniform1f(uAsp, r.width / r.height);
+      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); } catch (err) { cur = null; return; }
+      shelf.appendChild(cv); shelf.classList.add("rippling");
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+    const leave = () => { if (cur) cur.classList.remove("rippling"); cur = null; };
+    document.addEventListener("pointerover", e => {
+      const shelf = e.target.closest && e.target.closest(".card .shelf");
+      if (shelf && shelf !== cur) enter(shelf); else if (!shelf && cur) leave();
+    });
+    document.addEventListener("pointermove", e => {
+      if (!cur) return;
+      const r = cur.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      if (x < 0 || y < 0 || x > 1 || y > 1) return leave();
+      if (!last || Math.hypot((x - last[0]) * r.width, (y - last[1]) * r.height) > 40) { drops.push([x, y, now(), 1]); last = [x, y]; }
+    }, { passive: true });
+    addEventListener("scroll", () => cur && leave(), { passive: true });
+  }
+}
+
 }
