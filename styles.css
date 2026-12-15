@@ -533,3 +533,6 @@ html[data-theme=dark] .mail,html[data-theme=dark] .contact h1,html[data-theme=da
 .reel-ctl{position:absolute;right:1rem;bottom:1rem;display:flex;gap:.5rem}
 .reel-btn{min-height:40px;padding:.5rem 1rem;border:0;border-radius:999px;background:rgba(20,20,20,.62);color:#F4F0E8;font:600 .85rem/1 "DM Sans",sans-serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .reel-btn:hover{background:rgba(20,20,20,.85)}
+.reel-big{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;place-items:center;width:84px;height:84px;border:0;border-radius:50%;background:var(--acc);color:var(--ink);cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+.reel-big[hidden]{display:none}
+.reel-big svg{margin-left:4px}

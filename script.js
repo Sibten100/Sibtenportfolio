@@ -141,9 +141,17 @@ $$(".reel-v").forEach(v => {
   const src = tall ? v.dataset.tall : v.dataset.wide;
   const play = $("[data-reel=play]", v.parentNode), sound = $("[data-reel=sound]", v.parentNode);
   let wanted = !calm, loaded = false;
-  const load = () => { if (!loaded) { loaded = true; v.src = src; } };
-  const sync = () => { play.textContent = v.paused ? "Play" : "Pause"; play.setAttribute("aria-pressed", !v.paused); };
-  const go = () => { load(); v.play().then(sync).catch(sync); };
+  // Safari (iPhone especially) only autoplays when the video is muted as a property too, not just the attribute
+  v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute("webkit-playsinline", "");
+  const load = () => { if (!loaded) { loaded = true; v.src = src; v.load(); } };
+  const big = document.createElement("button"); big.type = "button"; big.className = "reel-big"; big.hidden = true;
+  big.setAttribute("aria-label", "Play the showreel"); big.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  v.parentNode.appendChild(big);
+  big.hidden = wanted;
+  big.addEventListener("click", () => { wanted = true; go(); });
+  const sync = () => { play.textContent = v.paused ? "Play" : "Pause"; play.setAttribute("aria-pressed", !v.paused); big.hidden = !v.paused; };
+  // if the browser blocks autoplay (low-power mode, in-app browsers), the big play button shows instead
+  const go = () => { load(); const r = v.play(); if (r && r.then) r.then(sync, sync); else sync(); };
   v.addEventListener("play", sync); v.addEventListener("pause", sync);
   play.addEventListener("click", () => { if (v.paused) { wanted = true; go(); } else { wanted = false; v.pause(); } });
   v.addEventListener("click", () => play.click());
@@ -177,7 +185,7 @@ function mountP3() {
     if (!gl || !p) { box.remove(); return; }
     new IntersectionObserver(([e], o) => {
       if (!e.isIntersecting) return; o.disconnect();
-      import("/assets/pack3d.js?v=23").then(m => m.mount(el, p.pack3d)).catch(() => box.remove());
+      import("/assets/pack3d.js?v=24").then(m => m.mount(el, p.pack3d)).catch(() => box.remove());
     }, { rootMargin: "400px" }).observe(el);
   });
 }
