@@ -24,7 +24,7 @@ window.SITE = {
 
   email: "sibten100@gmail.com",    // leave "" to hide
   phone: "",                       // e.g. "+91 98765 43210" (leave "" to hide)
-  resume: "images/Sibten-Resume.pdf",   // leave "" to hide
+  resume: "/images/Sibten-Resume.pdf",   // leave "" to hide
   analytics: "G-4VYR097XWG",                // Google Analytics 4 Measurement ID, e.g. "G-ABC123XYZ" (leave "" for none)
   links: [
     { label: "Behance", url: "https://www.behance.net/sibtenb" },
