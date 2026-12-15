@@ -524,3 +524,12 @@ html[data-theme=dark] .mail,html[data-theme=dark] .contact h1,html[data-theme=da
 .p3-band .p3{margin:0}
 .p3-lede{max-width:62ch;margin:-.4rem 0 1.6rem;color:var(--soft);font-size:1.05rem;line-height:1.6}
 .b3d{display:inline-block;margin-left:.5rem;padding:.1rem .45rem;border-radius:999px;background:var(--acc);color:var(--ink);font-size:.68rem;font-weight:600;letter-spacing:.04em;vertical-align:1px}
+
+/* ---------- showreel ---------- */
+.reel-len{margin:0;color:var(--soft)}
+.reel{position:relative;border-radius:22px;overflow:hidden;background:#0B0B0A;aspect-ratio:16/9}
+.reel.tall{aspect-ratio:9/16;max-height:82vh;margin:0 auto}
+.reel-v{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.reel-ctl{position:absolute;right:1rem;bottom:1rem;display:flex;gap:.5rem}
+.reel-btn{min-height:40px;padding:.5rem 1rem;border:0;border-radius:999px;background:rgba(20,20,20,.62);color:#F4F0E8;font:600 .85rem/1 "DM Sans",sans-serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.reel-btn:hover{background:rgba(20,20,20,.85)}

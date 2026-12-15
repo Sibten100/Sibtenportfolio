@@ -134,6 +134,28 @@ if (fill("#projects", projects.map(card).join(""))) {
   if (btn) btn.click();
 }
 
+/* showreel: tall cut on phones, wide elsewhere; plays muted while on screen (not with reduced motion) */
+$$(".reel-v").forEach(v => {
+  const tall = matchMedia("(max-width: 700px)").matches;
+  if (tall) { v.poster = v.dataset.tallPoster; v.width = 720; v.height = 1280; v.closest(".reel").classList.add("tall"); }
+  const src = tall ? v.dataset.tall : v.dataset.wide;
+  const play = $("[data-reel=play]", v.parentNode), sound = $("[data-reel=sound]", v.parentNode);
+  let wanted = !calm, loaded = false;
+  const load = () => { if (!loaded) { loaded = true; v.src = src; } };
+  const sync = () => { play.textContent = v.paused ? "Play" : "Pause"; play.setAttribute("aria-pressed", !v.paused); };
+  const go = () => { load(); v.play().then(sync).catch(sync); };
+  v.addEventListener("play", sync); v.addEventListener("pause", sync);
+  play.addEventListener("click", () => { if (v.paused) { wanted = true; go(); } else { wanted = false; v.pause(); } });
+  v.addEventListener("click", () => play.click());
+  sound.addEventListener("click", () => {
+    v.muted = !v.muted; sound.textContent = v.muted ? "Sound on" : "Sound off"; sound.setAttribute("aria-pressed", !v.muted);
+    if (!v.muted && v.paused) { wanted = true; go(); }
+  });
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && wanted) go(); else if (!e.isIntersecting && !v.paused) v.pause();
+  }, { threshold: .35 }).observe(v);
+});
+
 /* 3D pack viewer (assets/pack3d.js): same markup on the home page, packaging page and project page */
 function p3Html(slug) {
   return `<div class="p3 rv" data-pack="${esc(slug)}">
@@ -155,7 +177,7 @@ function mountP3() {
     if (!gl || !p) { box.remove(); return; }
     new IntersectionObserver(([e], o) => {
       if (!e.isIntersecting) return; o.disconnect();
-      import("/assets/pack3d.js?v=22").then(m => m.mount(el, p.pack3d)).catch(() => box.remove());
+      import("/assets/pack3d.js?v=23").then(m => m.mount(el, p.pack3d)).catch(() => box.remove());
     }, { rootMargin: "400px" }).observe(el);
   });
 }
