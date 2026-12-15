@@ -54,7 +54,9 @@ export function mount(root, cfg) {
   const hB = hinge(hL, -D, 0); hB.add(panel("back", W, H, cfg.carton.back, -W / 2, H / 2));
   const hR = hinge(front, W / 2, 0); hR.add(panel("right", D, H, cfg.carton.right, D / 2, H / 2));
   const hLid = hinge(front, 0, H); hLid.add(panel("lid", W, D, cfg.carton.lid, 0, D / 2));
-  const hTuck = hinge(hLid, 0, D); hTuck.add(panel("tuck", W, 1.2, cfg.carton.tuck, 0, 0.6));
+  const hTuck = hinge(hLid, 0, D); hTuck.position.set(0, D - T * 3, -T); // tucks just inside the back wall when closed
+  { const m = new THREE.Mesh(new THREE.PlaneGeometry(W, 1.2), new THREE.MeshStandardMaterial({ map: tex(cfg.carton.tuck), roughness: 0.62, alphaTest: 0.5, side: THREE.DoubleSide }));
+    m.position.set(0, 0.6, 0); hTuck.add(m); }
   const hBase = hinge(hB, -W / 2, 0); hBase.add(panel("base", W, D, cfg.carton.base, 0, -D / 2));
   carton.position.z = D / 2; // front face sits at z = D/2 so the folded box is centred
   const cartonHolder = new THREE.Group(); cartonHolder.add(carton); scene.add(cartonHolder);
@@ -129,6 +131,8 @@ export function mount(root, cfg) {
     card.querySelector("strong").textContent = h.title; card.querySelector("p").textContent = h.text;
     controls.autoRotate = false; spun = false;
   }
+  const ray = new THREE.Raycaster();
+  const solid = [...Object.values(panels)]; bottle.children.forEach(o => { if (o.isMesh && o !== label && o !== pip && o !== bShadow) solid.push(o); });
   const P = new THREE.Vector3(), N = new THREE.Vector3(), C = new THREE.Vector3(), nm = new THREE.Matrix3();
   function hotspotWorld(h) {
     if (h.on === "bottle") {
@@ -146,7 +150,13 @@ export function mount(root, cfg) {
     cfg.hotspots.forEach((h, i) => {
       const ok = hotspotWorld(h);
       C.copy(camera.position).sub(P);
-      const facing = ok && N.dot(C.normalize()) > 0.18;
+      let facing = ok && N.dot(C.normalize()) > 0.18;
+      if (facing) { // hide numbers that another object stands in front of
+        const dist = camera.position.distanceTo(P);
+        ray.set(camera.position, P.clone().sub(camera.position).normalize());
+        const hit = ray.intersectObjects(solid, false)[0];
+        if (hit && hit.distance < dist - 0.1) facing = false;
+      }
       const v = P.clone().project(camera);
       const d = dots[i];
       d.style.transform = `translate(${((v.x + 1) / 2) * r.width}px, ${((1 - v.y) / 2) * r.height}px) translate(-50%,-50%) scale(var(--s, 1))`;
@@ -178,12 +188,13 @@ export function mount(root, cfg) {
   bg(); new MutationObserver(bg).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   new ResizeObserver(size).observe(stage); size(); lay(1); reset();
 
-  let running = false;
-  new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) loop(); }).observe(stage);
   const clock = new THREE.Clock();
+  requestAnimationFrame(loop);
   function loop() {
-    if (!running) return; requestAnimationFrame(loop);
+    requestAnimationFrame(loop);
     const dt = Math.min(clock.getDelta(), 0.05);
+    const box = stage.getBoundingClientRect(); // skip all work while the viewer is off screen
+    if (box.bottom < 0 || box.top > innerHeight || !box.width) return;
     if (tweening) {
       const k = calm ? 1 : 1 - Math.pow(0.0025, dt);
       view += (target - view) * k;

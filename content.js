@@ -82,7 +82,7 @@ window.SITE = {
       behance: "https://www.behance.net/gallery/253852007/Bond-Elixir-Oil-in-Serum-Packaging-Design",
       pack3d: {
         dir: "/assets/3d/bond-elixir/",
-        carton: { w: 51.5, d: 51.5, h: 102, front: "front.webp", left: "left.webp", back: "back.webp", right: "right.webp", lid: "lid.webp", tuck: "tuck.webp", base: "base.webp" },
+        carton: { w: 51.5, d: 51.5, h: 102, front: "front.webp", left: "left.webp", back: "back.webp", right: "right.webp", lid: "lid.webp", tuck: "tuck.png", base: "base.webp" },
         bottle: { d: 51, h: 61, collar: 21, collarD: 31, teat: 23, teatD: 14, label: "label.webp", labelH: 52, labelY: 7 },
         hotspots: [
           { on: "front", u: .5, v: .66, title: "Name first", text: "Bond Elixir leads, then the format (oil-in-serum, for hair), then the proof: 7 nourishing oils with Omega, Vitamin E and Brahmi." },

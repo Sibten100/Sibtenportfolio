@@ -521,3 +521,6 @@ html[data-theme=dark] .mail,html[data-theme=dark] .contact h1,html[data-theme=da
 .p3-bar .vnote{flex:1 1 220px}
 .p3-reset{background:none;border:0;color:var(--soft);font:inherit;text-decoration:underline;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.p3-dot::after{animation:none}}
+.p3-band .p3{margin:0}
+.p3-lede{max-width:62ch;margin:-.4rem 0 1.6rem;color:var(--soft);font-size:1.05rem;line-height:1.6}
+.b3d{display:inline-block;margin-left:.5rem;padding:.1rem .45rem;border-radius:999px;background:var(--acc);color:var(--ink);font-size:.68rem;font-weight:600;letter-spacing:.04em;vertical-align:1px}

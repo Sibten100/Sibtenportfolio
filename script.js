@@ -104,7 +104,7 @@ const card = (p, i) => `
   <a class="card rv" href="/project?p=${encodeURIComponent(p.slug)}" data-cat="${esc(p.cat)}">
     <div class="shelf" style="--bgc:${tint(i)}">${(p.thumb || p.cover) ? `<img ${imgAttrs(p, "(max-width: 700px) 92vw, 400px")} alt="" loading="${i < 3 ? "eager" : "lazy"}" decoding="async">` : mock(p)}</div>
     <div class="card-body">
-      <div class="card-top"><span class="cat">${esc(p.cat)}</span><h3>${esc(p.title)}</h3></div>
+      <div class="card-top"><span class="cat">${esc(p.cat)}${p.pack3d ? '<span class="b3d">3D</span>' : ""}</span><h3>${esc(p.title)}</h3></div>
       <p>${esc(p.text)}</p>
       <div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
       <span class="more">View project →</span>
@@ -133,6 +133,33 @@ if (fill("#projects", projects.map(card).join(""))) {
   const btn = [...box.querySelectorAll("button")].find(b => b.textContent === want);
   if (btn) btn.click();
 }
+
+/* 3D pack viewer (assets/pack3d.js): same markup on the home page, packaging page and project page */
+function p3Html(slug) {
+  return `<div class="p3 rv" data-pack="${esc(slug)}">
+        <div class="p3-stage"><div class="p3-card" hidden aria-live="polite"></div></div>
+        <div class="vbar p3-bar">
+          <span class="vnote">Built from the print artwork. Drag to turn, tap a number for the design notes.</span>
+          <button type="button" class="btn" data-p3="fold" aria-pressed="false">Unfold the carton</button>
+          <button type="button" class="p3-reset" data-p3="reset">Reset view</button>
+        </div>
+      </div>`;
+}
+function mountP3() {
+  const els = $$(".p3[data-pack]:not(.on)"); if (!els.length) return;
+  const gl = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch (e) { return false; } })();
+  els.forEach(el => {
+    el.classList.add("on");
+    const p = projects.find(x => x.slug === el.dataset.pack && x.pack3d);
+    const box = el.closest(".p3-band") || el;
+    if (!gl || !p) { box.remove(); return; }
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return; o.disconnect();
+      import("/assets/pack3d.js?v=22").then(m => m.mount(el, p.pack3d)).catch(() => box.remove());
+    }, { rootMargin: "400px" }).observe(el);
+  });
+}
+mountP3();
 
 /* project page */
 if (page === "project") {
@@ -165,15 +192,7 @@ if (page === "project") {
         </div>
         <div class="vstage"><div class="device" style="--vw:390px"><iframe src="${esc(p.emailer)}" title="${esc(p.title)}, live preview" sandbox="allow-scripts" loading="lazy" referrerpolicy="no-referrer"></iframe></div></div>
       </div>` : "";
-    const pack = p.pack3d ? `
-      <div class="p3 rv" id="p3">
-        <div class="p3-stage"><div class="p3-card" hidden aria-live="polite"></div></div>
-        <div class="vbar p3-bar">
-          <span class="vnote">Built from the print artwork. Drag to turn, tap a number for the design notes.</span>
-          <button type="button" class="btn" data-p3="fold" aria-pressed="false">Unfold the carton</button>
-          <button type="button" class="p3-reset" data-p3="reset">Reset view</button>
-        </div>
-      </div>` : "";
+    const pack = p.pack3d ? p3Html(p.slug) : "";
     fill("#pBody", pack + viewer + secs.map(s => `<section class="p-sec rv"><h2>${esc(s.h)}</h2><div>${String(s.text).split(/\n+/).map(t => `<p>${esc(t)}</p>`).join("")}</div></section>`).join(""));
     const seg = $(".seg");
     if (seg) seg.addEventListener("click", e => {
@@ -184,15 +203,7 @@ if (page === "project") {
     });
     const gal = fill("#pGallery", (p.gallery || []).filter(g => (g.src || g) !== p.cover).map((g, k) => `<figure class="rv"><a href="${esc(g.src || g)}" target="_blank" rel="noopener"><img src="${esc(webp(g.src || g))}" decoding="async" alt="${esc(g.alt || `${p.title}, image ${k + 2}`)}" loading="lazy"></a>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join(""));
     if (gal) gal.classList.add("c" + (p.cols || 2));
-    const p3 = $("#p3");
-    if (p3) {
-      const gl = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch (e) { return false; } })();
-      if (!gl) p3.remove();
-      else new IntersectionObserver(([e], o) => {
-        if (!e.isIntersecting) return; o.disconnect();
-        import("/assets/pack3d.js?v=21").then(m => m.mount(p3, p.pack3d)).catch(() => p3.remove());
-      }, { rootMargin: "400px" }).observe(p3);
-    }
+    mountP3();
     if (p.behance) fill("#pLink", `<a class="btn" href="${esc(p.behance)}" target="_blank" rel="noopener">See the full project on Behance ↗</a>`);
     fill("#pNext", `<a href="/project?p=${encodeURIComponent(next.slug)}"><span>Next project</span><strong>${esc(next.title)} →</strong></a>`);
   }
