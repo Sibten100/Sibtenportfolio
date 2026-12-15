@@ -408,7 +408,7 @@ a.card{text-decoration:none;color:inherit}
 .archive-word em{display:block;font:400 italic 1.08em/.9 var(--serif);letter-spacing:-.02em;color:rgba(255,77,46,.3)}
 .archive-fly{position:absolute;inset:0}
 .af{position:absolute;left:var(--l);top:0;width:var(--w);transform:translate3d(-50%,110vh,0) rotate(var(--r));will-change:transform;border-radius:12px;overflow:hidden;background:var(--card);box-shadow:0 24px 50px -20px rgba(20,20,20,.45);transition:box-shadow .3s}
-.af img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.af img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .af span{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:999px;background:var(--cream);font:600 12px var(--text);color:var(--ink);opacity:0;transition:opacity .25s}
 .af:hover span,.af:focus-visible span{opacity:1}
 .archive-cta{position:absolute;left:50%;bottom:7svh;transform:translateX(-50%);z-index:60;box-shadow:0 10px 30px -10px rgba(20,20,20,.5)}
