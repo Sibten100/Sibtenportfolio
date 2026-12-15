@@ -452,3 +452,33 @@ html.has-cur .card,html.has-cur .st,html.has-cur .af{cursor:none}
 ::view-transition-group(site-nav){animation:none}
 ::view-transition-old(site-nav){display:none}
 ::view-transition-new(site-nav){animation:none}
+
+/* DARK MODE (toggle in the nav; choice saved per visitor) */
+html[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#141413;--bg2:#1C1B19;--card:#1F1E1B;--ink:#F4F0E8;--soft:#A9A397;--line:#33302B;
+  --acc:#FF5A3C;--acc-ink:#FF7A5E;--cream:#141413;
+}
+html[data-theme=dark] .contact,html[data-theme=dark] .foot,html[data-theme=dark] .marquee{background:#0B0B0A;color:#F4F0E8}
+html[data-theme=dark] .foot{border-top-color:#262522}
+html[data-theme=dark] .contact .btn{border-color:#F4F0E8;color:#F4F0E8}
+html[data-theme=dark] .contact .btn:hover,html[data-theme=dark] .contact .btn.dark:hover{background:#F4F0E8;border-color:#F4F0E8;color:#141413}
+html[data-theme=dark] .foot-links a.foot-cv{color:#F4F0E8}
+html[data-theme=dark] .device{background:#2A2825}
+html[data-theme=dark] .archive-word{color:rgba(244,240,232,.07)}
+html[data-theme=dark] .archive-word em{color:rgba(255,90,60,.35)}
+html[data-theme=dark] .svc:hover p{color:#5E5A52}
+html[data-theme=dark] .svc:hover ul{border-color:#D9D2C5}
+html[data-theme=dark] .cur span,html[data-theme=dark] .pill:hover{color:#fff}
+html[data-theme=dark] .shelf,html[data-theme=dark] .p-pic{--bgc:var(--bg2)}
+html[data-theme=dark] .st-f,html[data-theme=dark] .card,html[data-theme=dark] .note{box-shadow:none}
+.theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s;flex:none}
+.theme:hover{border-color:var(--ink)}
+.theme svg{width:18px;height:18px}
+.theme .moon,html[data-theme=dark] .theme .sun{display:block}
+.theme .sun,html[data-theme=dark] .theme .moon{display:none}
+html.theme-anim,html.theme-anim *{transition:background-color .35s,color .35s,border-color .35s!important}
+.nav .links{margin-left:auto}
+.nav .theme{margin-left:10px}
+@media(max-width:760px){.nav .theme{margin-left:auto}}
+html[data-theme=dark] .mail,html[data-theme=dark] .contact h1,html[data-theme=dark] .contact h2{color:#F4F0E8}

@@ -43,3 +43,10 @@ Posts are Markdown files in `notes/src/` (see the header format in `tools/build_
 1. Add `notes/src/<slug>.md`. Use `draft: true` while it is being reviewed.
 2. Make its cover: `node tools/make_note_covers.js`, then save the PNG as `notes/covers/<slug>.jpg`.
 3. Build: `python3 tools/build_notes.py` (needs `pip install markdown`). This writes the post page, `notes.html`, the "From the notes" strip on the home page and the sitemap entries.
+
+## Images (WebP)
+The site serves WebP copies of every JPG in `images/`, plus 600px versions of the card thumbnails for phones.
+After adding or replacing images, run `pip install pillow && python3 tools/make_webp.py`. Keep the JPGs: full-size links and share previews use them.
+
+## Dark mode
+The sun/moon button in the nav switches to an ink version of the site. The choice is saved per visitor; a one-line script in each page's head applies it before the page draws. Colours live in the `html[data-theme=dark]` block in `styles.css`.

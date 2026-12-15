@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = 'https://sibtenportfolio.in'
 AUTHOR = 'Sibten Bhorgamdawala'
 E = html.escape
-V = 'v=15'
+V = 'v=16'
 
 
 def read(p):

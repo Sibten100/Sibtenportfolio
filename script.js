@@ -8,6 +8,13 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const page = document.body.dataset.page || "home";
 const projects = S.projects || [];
 const hasCamps = (S.campaigns || []).length > 0;
+/* images: serve the WebP copy (and a 600px card size) made by tools/make_webp.py */
+const absu = s => s && !/^(https?:|\/)/.test(s) ? "/" + s : s;
+const webp = s => /^\/?images\/.+\.jpe?g$/i.test(s || "") ? absu(s).replace(/\.jpe?g$/i, ".webp") : absu(s);
+const imgAttrs = (p, sizes) => {
+  const t = p.thumb || p.cover, w = webp(t);
+  return /^\/images\/thumbs\/.+\.webp$/.test(w) ? `src="${esc(w)}" srcset="${esc(w.replace(/\.webp$/, "-600.webp"))} 600w, ${esc(w)} 1200w" sizes="${sizes}" width="1200" height="800"` : `src="${esc(w)}"`;
+};
 document.documentElement.classList.add("js");
 
 /* ---------- Google Analytics (only when an ID is set in content.js) ---------- */
@@ -31,7 +38,23 @@ if (/\.html$/.test(location.pathname) && location.protocol === "https:") history
       ${links.map(([k, h, l]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ""}>${l}</a>`).join("")}
       <a href="/contact" class="pill"${cur === "contact" ? ' aria-current="page"' : ""}>Contact</a>
     </nav>
+    <button class="theme" type="button" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <button class="menu" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>`);
+  /* dark mode toggle: the choice is saved, and a tiny script in each page's head applies it before paint */
+  const root = document.documentElement, tbtn = $(".theme"), tmeta = $('meta[name="theme-color"]');
+  const setTheme = (t, anim) => {
+    if (anim && !calm) { root.classList.add("theme-anim"); setTimeout(() => root.classList.remove("theme-anim"), 400); }
+    if (t === "dark") root.dataset.theme = "dark"; else delete root.dataset.theme;
+    const logo = $(".logo img"); if (logo) logo.src = t === "dark" ? "/assets/logo-white.svg" : "/assets/logo.svg";
+    if (tmeta) tmeta.content = t === "dark" ? "#141413" : "#F4F0E8";
+    if (tbtn) tbtn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  };
+  setTheme(root.dataset.theme === "dark" ? "dark" : "light");
+  if (tbtn) tbtn.addEventListener("click", () => {
+    const t = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", t); } catch (e) {}
+    setTheme(t, true); track("theme_toggle", { theme: t });
+  });
   const nav = $("#nav"), btn = $(".menu");
   if (btn) btn.addEventListener("click", () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
 
@@ -76,7 +99,7 @@ const mock = (p, big) => {
 const tint = i => ["#EBE5DA", "#E6DED0", "#EFE9DF"][i % 3];
 const card = (p, i) => `
   <a class="card rv" href="/project?p=${encodeURIComponent(p.slug)}" data-cat="${esc(p.cat)}">
-    <div class="shelf" style="--bgc:${tint(i)}">${(p.thumb || p.cover) ? `<img src="${esc(p.thumb || p.cover)}" alt="${esc(p.title)}" loading="lazy">` : mock(p)}</div>
+    <div class="shelf" style="--bgc:${tint(i)}">${(p.thumb || p.cover) ? `<img ${imgAttrs(p, "(max-width: 700px) 92vw, 400px")} alt="${esc(p.title)}" loading="lazy" decoding="async">` : mock(p)}</div>
     <div class="card-body">
       <div class="card-top"><span class="cat">${esc(p.cat)}</span><h3>${esc(p.title)}</h3></div>
       <p>${esc(p.text)}</p>
@@ -128,7 +151,7 @@ if (page === "project") {
           <div><dt>Deliverables</dt><dd>${(p.tags || []).map(esc).join(", ")}</dd></div>
         </dl>
       </div>
-      <div class="p-pic" style="--bgc:${tint(i)}">${(p.cover || p.thumb) ? `<img src="${esc(p.cover || p.thumb)}" alt="${esc(p.title)}">` : mock(p, true)}</div>`);
+      <div class="p-pic" style="--bgc:${tint(i)}">${(p.cover || p.thumb) ? `<img src="${esc(webp(p.cover || p.thumb))}" alt="${esc(p.title)}" fetchpriority="high">` : mock(p, true)}</div>`);
     const secs = p.sections && p.sections.length ? p.sections : [{ h: "Overview", text: p.text }];
     const viewer = p.emailer ? `
       <div class="viewer rv">
@@ -147,7 +170,7 @@ if (page === "project") {
       $(".device").style.setProperty("--vw", b.dataset.w + "px");
       $(".device").classList.toggle("wide", b.dataset.w !== "390");
     });
-    const gal = fill("#pGallery", (p.gallery || []).filter(g => (g.src || g) !== p.cover).map((g, k) => `<figure class="rv"><a href="${esc(g.src || g)}" target="_blank" rel="noopener"><img src="${esc(g.src || g)}" alt="${esc(g.alt || `${p.title}, image ${k + 2}`)}" loading="lazy"></a>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join(""));
+    const gal = fill("#pGallery", (p.gallery || []).filter(g => (g.src || g) !== p.cover).map((g, k) => `<figure class="rv"><a href="${esc(g.src || g)}" target="_blank" rel="noopener"><img src="${esc(webp(g.src || g))}" decoding="async" alt="${esc(g.alt || `${p.title}, image ${k + 2}`)}" loading="lazy"></a>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join(""));
     if (gal) gal.classList.add("c" + (p.cols || 2));
     if (p.behance) fill("#pLink", `<a class="btn" href="${esc(p.behance)}" target="_blank" rel="noopener">See the full project on Behance ↗</a>`);
     fill("#pNext", `<a href="/project?p=${encodeURIComponent(next.slug)}"><span>Next project</span><strong>${esc(next.title)} →</strong></a>`);
@@ -237,7 +260,7 @@ if ($("#stackIn")) {
   const list = (pick.length ? pick : projects.filter(p => p.thumb)).slice(0, 5);
   const pos = [["0%", "6%", "-9deg", 30], ["40%", "0%", "7deg", 10], ["20%", "32%", "-3deg", 130], ["42%", "60%", "6deg", 80], ["2%", "64%", "-5deg", 50]];
   fill("#stackIn", list.map((p, i) => { const [x, y, r, z] = pos[i];
-    return `<a class="st" href="/project?p=${encodeURIComponent(p.slug)}" style="--i:${i};--x:${x};--y:${y};--r:${r};--z:${z}px;z-index:${z}"><div class="st-f"><img src="${esc(p.thumb || p.cover)}" alt="${esc(p.title)}"></div><span>${esc(p.title)}</span></a>`; }).join(""));
+    return `<a class="st" href="/project?p=${encodeURIComponent(p.slug)}" style="--i:${i};--x:${x};--y:${y};--r:${r};--z:${z}px;z-index:${z}"><div class="st-f"><img ${imgAttrs(p, "(max-width: 700px) 60vw, 340px")}${i < 2 ? ' fetchpriority="high"' : ""} alt="${esc(p.title)}"></div><span>${esc(p.title)}</span></a>`; }).join(""));
   const hero = $(".hero"), inner = $("#stackIn");
   if (!calm && matchMedia("(hover: hover)").matches) {
     hero.addEventListener("pointermove", e => {
@@ -269,7 +292,7 @@ if ($("#rotWord")) {
 /* ---------- hero: cursor photo trail ---------- */
 if ($("#trail") && !calm && matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const hero = $(".hero"), layer = $("#trail");
-  const srcs = projects.map(p => p.thumb || p.cover).filter(Boolean);
+  const srcs = projects.map(p => p.thumb || p.cover).filter(Boolean).map(t => webp(t).replace(/(\/thumbs\/.+)\.webp$/, "$1-600.webp"));
   let n = 0, lx = -999, ly = -999, warm = false;
   hero.addEventListener("pointerenter", () => { if (warm) return; warm = true; srcs.forEach(s => { const im = new Image(); im.src = s; }); });
   hero.addEventListener("pointermove", e => {
@@ -295,7 +318,7 @@ if ($("#archiveFly")) {
     const d = .7 + rnd(i + 1) * .6;
     return { p, d, l: 8 + ((i * 37) % 84) + (rnd(i + 7) * 6 - 3), r: (rnd(i + 3) * 14 - 7).toFixed(1), t0: (i / list.length) * .62, dur: .42 - (d - 1) * .2 };
   });
-  fly.innerHTML = items.map(o => `<a class="af" href="/project?p=${encodeURIComponent(o.p.slug)}" style="--l:${o.l.toFixed(1)}%;--w:calc(${o.d.toFixed(2)} * var(--aw));--r:${o.r}deg;z-index:${Math.round(o.d * 40)}"><img src="${esc(o.p.thumb || o.p.cover)}" alt="${esc(o.p.title)}" loading="lazy"><span>${esc(o.p.title)}</span></a>`).join("");
+  fly.innerHTML = items.map(o => `<a class="af" href="/project?p=${encodeURIComponent(o.p.slug)}" style="--l:${o.l.toFixed(1)}%;--w:calc(${o.d.toFixed(2)} * var(--aw));--r:${o.r}deg;z-index:${Math.round(o.d * 40)}"><img ${imgAttrs(o.p, "(max-width: 700px) 45vw, 260px")} alt="${esc(o.p.title)}" loading="lazy" decoding="async"><span>${esc(o.p.title)}</span></a>`).join("");
   sec.style.setProperty("--aw", innerWidth < 700 ? "42vw" : "15vw");
   if (calm) sec.classList.add("calm");
   else {
