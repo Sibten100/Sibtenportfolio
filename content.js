@@ -251,6 +251,7 @@ window.SITE = {
   //   metrics: [{ v: 3.8, d: 1, suf: "×", l: "ROAS" }, { v: 240, pre: "₹", l: "Cost per purchase" }, { v: 1850, l: "Orders" }] }
   campaigns: [],
 
+  tools: ["InDesign", "Canva", "Higgsfield AI", "Claude"],
   skills: [
     { name: "Packaging design", color: "#FF4D2E" },
     { name: "Dielines & print files", color: "#E8A33D" },

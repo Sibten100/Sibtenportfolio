@@ -482,3 +482,14 @@ html.theme-anim,html.theme-anim *{transition:background-color .35s,color .35s,bo
 .nav .theme{margin-left:10px}
 @media(max-width:760px){.nav .theme{margin-left:auto}}
 html[data-theme=dark] .mail,html[data-theme=dark] .contact h1,html[data-theme=dark] .contact h2{color:#F4F0E8}
+
+/* ABOUT: falling toolkit (matter.js physics) */
+.pit-hint{margin:0;font:400 italic 22px/1 var(--serif);color:var(--soft)}
+.pit-hint::before{content:"↓ ";color:var(--acc)}
+.pit{position:relative;height:clamp(420px,36vw,480px);margin-top:28px;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;user-select:none;-webkit-user-select:none}
+.tile{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font:600 clamp(14px,1.3vw,17px)/1 var(--text);white-space:nowrap;background:var(--bgt);color:var(--fgt);box-shadow:0 10px 24px -12px rgba(20,20,20,.45);cursor:grab;touch-action:none;will-change:transform;visibility:hidden}
+.tile.on{visibility:visible}
+.tile:active{cursor:grabbing}
+.tile.tool{--bgt:var(--bg);--fgt:var(--ink);border:1.5px solid var(--ink);font:800 clamp(15px,1.5vw,20px)/1 var(--disp);letter-spacing:-.01em;padding:16px 24px}
+.tile.tool::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc)}
+@media(max-width:600px){.tile{padding:10px 15px;font-size:13px;gap:7px}.tile.tool{padding:11px 16px;font-size:15px}.pit{height:460px}}

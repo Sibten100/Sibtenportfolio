@@ -316,30 +316,41 @@ if ($("#archiveFly")) {
   const rnd = k => { const x = Math.sin(k * 99.13) * 43758.5453; return x - Math.floor(x); };
   const items = list.map((p, i) => {
     const d = .7 + rnd(i + 1) * .6;
-    return { p, d, l: 8 + ((i * 37) % 84) + (rnd(i + 7) * 6 - 3), r: (rnd(i + 3) * 14 - 7).toFixed(1), t0: (i / list.length) * .62, dur: .42 - (d - 1) * .2 };
+    return { p, d, l: 8 + ((i * 37) % 84) + (rnd(i + 7) * 6 - 3), r: +(rnd(i + 3) * 14 - 7).toFixed(1), t0: (i / list.length) * .5, dur: .48 - (d - 1) * .12 };
   });
-  fly.innerHTML = items.map(o => `<a class="af" href="/project?p=${encodeURIComponent(o.p.slug)}" style="--l:${o.l.toFixed(1)}%;--w:calc(${o.d.toFixed(2)} * var(--aw));--r:${o.r}deg;z-index:${Math.round(o.d * 40)}"><img ${imgAttrs(o.p, "(max-width: 700px) 45vw, 260px")} alt="${esc(o.p.title)}" loading="lazy" decoding="async"><span>${esc(o.p.title)}</span></a>`).join("");
+  fly.innerHTML = items.map(o => `<a class="af" href="/project?p=${encodeURIComponent(o.p.slug)}" style="--l:${o.l.toFixed(1)}%;--w:calc(${o.d.toFixed(2)} * var(--aw));--r:${o.r}deg;z-index:${Math.round(o.d * 40)}"><img ${imgAttrs(o.p, "(max-width: 700px) 45vw, 260px")} alt="${esc(o.p.title)}" decoding="async"><span>${esc(o.p.title)}</span></a>`).join("");
   sec.style.setProperty("--aw", innerWidth < 700 ? "42vw" : "15vw");
   if (calm) sec.classList.add("calm");
   else {
-    const els = $$(".af", fly); let ticking = false;
-    const draw = () => {
-      ticking = false;
-      const r = sec.getBoundingClientRect(), vh = innerHeight;
-      if (r.bottom < 0 || r.top > vh) return;
-      const prog = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
-      word.style.setProperty("--ws", (0.94 + prog * 0.1).toFixed(3));
+    /* smoothed: progress eases toward the scroll position, so wheel steps don't make the images jump */
+    const els = $$(".af", fly), pin = $(".archive-pin", sec);
+    let hs = els.map(el => el.offsetHeight || 200), target = 0, cur = 0, raf = 0;
+    const measure = () => {
+      const r = sec.getBoundingClientRect(), ph = pin.clientHeight || innerHeight;
+      target = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - ph)));
+      return r.bottom > -200 && r.top < innerHeight + 200;
+    };
+    const paint = () => {
+      const ph = pin.clientHeight || innerHeight;
+      word.style.setProperty("--ws", (0.94 + cur * 0.1).toFixed(3));
       els.forEach((el, i) => {
-        const o = items[i], h = el.offsetHeight || 200;
-        const t = Math.min(1, Math.max(0, (prog - o.t0) / o.dur));
-        const y = vh * 1.05 + (-h - vh * 0.05 - vh * 1.05) * t;
+        const o = items[i], h = hs[i];
+        const t = Math.min(1, Math.max(0, (cur - o.t0) / o.dur));
+        const y = ph * 1.05 - (ph * 1.1 + h) * t;
         el.style.transform = `translate3d(-50%,${y.toFixed(1)}px,0) rotate(${(o.r * (1 - t * 1.6)).toFixed(2)}deg)`;
       });
     };
-    const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
+    const loop = () => {
+      cur += (target - cur) * .14;
+      if (Math.abs(target - cur) < .0004) cur = target;
+      paint();
+      raf = cur !== target ? requestAnimationFrame(loop) : 0;
+    };
+    const ask = () => { if (measure() && !raf) raf = requestAnimationFrame(loop); };
     addEventListener("scroll", ask, { passive: true });
-    addEventListener("resize", () => { sec.style.setProperty("--aw", innerWidth < 700 ? "42vw" : "15vw"); ask(); });
-    draw();
+    addEventListener("resize", () => { sec.style.setProperty("--aw", innerWidth < 700 ? "42vw" : "15vw"); hs = els.map(el => el.offsetHeight || 200); ask(); });
+    $$("img", fly).forEach((im, i) => im.addEventListener("load", () => { hs[i] = els[i].offsetHeight || hs[i]; }, { once: true }));
+    measure(); cur = target; paint();
   }
 }
 
@@ -458,6 +469,77 @@ if (!calm && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     }, { passive: true });
     addEventListener("scroll", () => cur && leave(), { passive: true });
   }
+}
+
+
+/* ---------- about: skills and tools fall into a box (matter.js, loaded only here) ---------- */
+if ($("#pit") && !calm) {
+  const pit = $("#pit"), skills = S.skills || [], tools = S.tools || [];
+  const lum = h => { const n = parseInt(h.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const start = () => {
+    const { Engine, Runner, Bodies, Body, Composite, Constraint, Events } = window.Matter;
+    pit.hidden = false; $(".pit-hint").hidden = false; $("#skills").hidden = true;
+    const items = [...skills.map(s => ({ t: s.name, bg: s.color })), ...tools.map(t => ({ t, tool: true }))]
+      .map((o, i) => ({ o, k: (i * 7) % (skills.length + tools.length) })).sort((a, b) => a.k - b.k).map(x => x.o);
+    pit.innerHTML = items.map(o => o.tool ? `<span class="tile tool">${esc(o.t)}</span>`
+      : `<span class="tile" style="--bgt:${esc(o.bg)};--fgt:${lum(o.bg) > .4 ? "#141414" : "#F4F0E8"}">${esc(o.t)}</span>`).join("");
+    const els = $$(".tile", pit), engine = Engine.create({ gravity: { y: 1.1 }, positionIterations: 10, velocityIterations: 8 }), world = engine.world;
+    let W = pit.clientWidth, H = pit.clientHeight;
+    const wallOpts = { isStatic: true, render: { visible: false } };
+    let walls = [];
+    const makeWalls = () => {
+      Composite.remove(world, walls);
+      const T = 400; walls = [Bodies.rectangle(W / 2, H + T / 2, W + T * 2, T, wallOpts), Bodies.rectangle(-T / 2, H / 2 - H, T, H * 4, wallOpts), Bodies.rectangle(W + T / 2, H / 2 - H, T, H * 4, wallOpts)];
+      Composite.add(world, walls);
+    };
+    makeWalls();
+    const bodies = els.map((el, i) => {
+      const w = el.offsetWidth, h = el.offsetHeight;
+      const b = Bodies.rectangle(Math.min(W - w / 2 - 4, Math.max(w / 2 + 4, Math.random() * W)), -h - i * 70, w, h,
+        { chamfer: { radius: h / 2 }, restitution: .35, friction: .4, frictionAir: .012, angle: (Math.random() - .5) * .8 });
+      b.el = el; b.w = w; b.h = h; return b;
+    });
+    Composite.add(world, bodies);
+    const draw = () => bodies.forEach(b => {
+      b.el.style.transform = `translate3d(${(b.position.x - b.w / 2).toFixed(1)}px,${(b.position.y - b.h / 2).toFixed(1)}px,0) rotate(${b.angle.toFixed(3)}rad)`;
+      if (b.position.y > -b.h) b.el.classList.add("on");
+    });
+    Events.on(engine, "afterUpdate", () => {
+      bodies.forEach(b => { const r = Math.min(b.w, b.h) / 2, x = Math.min(W - r, Math.max(r, b.position.x)), y = Math.min(H - r, b.position.y);
+        if (x !== b.position.x || y !== b.position.y) { Body.setPosition(b, { x, y }); Body.setVelocity(b, { x: b.velocity.x * -.3, y: Math.min(b.velocity.y, 0) }); } });
+      draw();
+    });
+    const runner = Runner.create();
+    let running = false;
+    const run = on => { if (on && !running) Runner.run(runner, engine); if (!on && running) Runner.stop(runner); running = on; };
+    new IntersectionObserver(es => run(es[0].isIntersecting)).observe(pit);
+    // drag and throw with mouse or finger (only on a tile, so the page still scrolls)
+    let grab = null;
+    const pt = e => { const r = pit.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    pit.addEventListener("pointerdown", e => {
+      const el = e.target.closest(".tile"); if (!el) return;
+      const b = bodies.find(x => x.el === el), p = pt(e);
+      grab = Constraint.create({ pointA: p, bodyB: b, pointB: { x: p.x - b.position.x, y: p.y - b.position.y }, stiffness: .2, damping: .1, length: 0 });
+      Composite.add(world, grab); el.setPointerCapture(e.pointerId); e.preventDefault();
+      track("toolkit_grab", { item: el.textContent });
+    });
+    pit.addEventListener("pointermove", e => { if (grab) grab.pointA = pt(e); });
+    const drop = () => { if (grab) { Composite.remove(world, grab); grab = null; } };
+    pit.addEventListener("pointerup", drop); pit.addEventListener("pointercancel", drop);
+    let rt;
+    addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => {
+      W = pit.clientWidth; H = pit.clientHeight; makeWalls();
+      bodies.forEach(b => { if (b.position.x > W - b.w / 2) Body.setPosition(b, { x: W - b.w / 2 - 4, y: b.position.y }); });
+    }, 150); });
+  };
+  const load = () => {
+    if (window.Matter) return start();
+    const sc = document.createElement("script"); sc.src = "/assets/vendor/matter-0.20.0.min.js"; sc.onload = start; document.head.appendChild(sc);
+  };
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: "300px" });
+    io.observe($("#skills"));
+  } else load();
 }
 
 }
