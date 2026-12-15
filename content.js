@@ -80,6 +80,21 @@ window.SITE = {
       tags: ["Monocarton", "Bottle label", "Key visuals"],
       cover: "images/bond-elixir/01.jpg", gallery: g("bond-elixir", [1, 2, 3, 5, 6, 7, 8, 9, 10, 4]), cols: 2,
       behance: "https://www.behance.net/gallery/253852007/Bond-Elixir-Oil-in-Serum-Packaging-Design",
+      pack3d: {
+        dir: "/assets/3d/bond-elixir/",
+        carton: { w: 51.5, d: 51.5, h: 102, front: "front.webp", left: "left.webp", back: "back.webp", right: "right.webp", lid: "lid.webp", tuck: "tuck.webp", base: "base.webp" },
+        bottle: { d: 51, h: 61, collar: 21, collarD: 31, teat: 23, teatD: 14, label: "label.webp", labelH: 52, labelY: 7 },
+        hotspots: [
+          { on: "front", u: .5, v: .66, title: "Name first", text: "Bond Elixir leads, then the format (oil-in-serum, for hair), then the proof: 7 nourishing oils with Omega, Vitamin E and Brahmi." },
+          { on: "front", u: .5, v: .3, title: "Benefits as a ruled list", text: "Reduce breakage, support bond repair, add weightless-looking shine, smooth the appearance of frizz. Thin rules split them so each reads on its own." },
+          { on: "right", u: .5, v: .45, title: "Every oil, explained", text: "The side panel gives each oil a small icon and one line on what it does for hair." },
+          { on: "left", u: .5, v: .5, title: "Directions and ingredients", text: "How to use, caution and the full ingredient list share one panel, set sideways to fit the narrow carton." },
+          { on: "back", u: .5, v: .55, title: "Regulatory panel", text: "Manufacturer details, barcode and net volume, with a clear block left for the batch number, dates and MRP." },
+          { on: "lid", u: .5, v: .5, title: "One flat yellow", text: "Pantone 601 C runs across the whole carton, with the WOW logo repeated on the lid." },
+          { on: "right", u: .5, v: .9, title: "Built to fit", text: "A custom 51.5 × 51.5 × 102 mm tuck-end carton on 350 gsm FBB board, sized to the glass bottle." },
+          { on: "bottle", a: 0, y: 30, title: "Clear label", text: "A 160 × 52 mm clear wrap-around label in black type only, so the golden oil gives the bottle its colour." }
+        ]
+      },
       sections: [
         { h: "Design language", text: "Warm amber tones, high-contrast typography and a clear hierarchy create a salon-inspired, premium haircare identity." },
         { h: "Clean hierarchy", text: "Name first, then the format (oil-in-serum), then the proof: 7 nourishing oils with Omega, Vitamin E and Brahmi. Three benefit ticks (repair bonds, smooth frizz, add weightless shine) and a lightweight, non-sticky line finish the carton." },

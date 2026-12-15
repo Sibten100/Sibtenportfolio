@@ -165,7 +165,16 @@ if (page === "project") {
         </div>
         <div class="vstage"><div class="device" style="--vw:390px"><iframe src="${esc(p.emailer)}" title="${esc(p.title)}, live preview" sandbox="allow-scripts" loading="lazy" referrerpolicy="no-referrer"></iframe></div></div>
       </div>` : "";
-    fill("#pBody", viewer + secs.map(s => `<section class="p-sec rv"><h2>${esc(s.h)}</h2><div>${String(s.text).split(/\n+/).map(t => `<p>${esc(t)}</p>`).join("")}</div></section>`).join(""));
+    const pack = p.pack3d ? `
+      <div class="p3 rv" id="p3">
+        <div class="p3-stage"><div class="p3-card" hidden aria-live="polite"></div></div>
+        <div class="vbar p3-bar">
+          <span class="vnote">Built from the print artwork. Drag to turn, tap a number for the design notes.</span>
+          <button type="button" class="btn" data-p3="fold" aria-pressed="false">Unfold the carton</button>
+          <button type="button" class="p3-reset" data-p3="reset">Reset view</button>
+        </div>
+      </div>` : "";
+    fill("#pBody", pack + viewer + secs.map(s => `<section class="p-sec rv"><h2>${esc(s.h)}</h2><div>${String(s.text).split(/\n+/).map(t => `<p>${esc(t)}</p>`).join("")}</div></section>`).join(""));
     const seg = $(".seg");
     if (seg) seg.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;
@@ -175,6 +184,15 @@ if (page === "project") {
     });
     const gal = fill("#pGallery", (p.gallery || []).filter(g => (g.src || g) !== p.cover).map((g, k) => `<figure class="rv"><a href="${esc(g.src || g)}" target="_blank" rel="noopener"><img src="${esc(webp(g.src || g))}" decoding="async" alt="${esc(g.alt || `${p.title}, image ${k + 2}`)}" loading="lazy"></a>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join(""));
     if (gal) gal.classList.add("c" + (p.cols || 2));
+    const p3 = $("#p3");
+    if (p3) {
+      const gl = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch (e) { return false; } })();
+      if (!gl) p3.remove();
+      else new IntersectionObserver(([e], o) => {
+        if (!e.isIntersecting) return; o.disconnect();
+        import("/assets/pack3d.js?v=21").then(m => m.mount(p3, p.pack3d)).catch(() => p3.remove());
+      }, { rootMargin: "400px" }).observe(p3);
+    }
     if (p.behance) fill("#pLink", `<a class="btn" href="${esc(p.behance)}" target="_blank" rel="noopener">See the full project on Behance ↗</a>`);
     fill("#pNext", `<a href="/project?p=${encodeURIComponent(next.slug)}"><span>Next project</span><strong>${esc(next.title)} →</strong></a>`);
   }
