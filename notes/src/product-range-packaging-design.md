@@ -5,7 +5,6 @@ date: 2026-12-15
 tag: Packaging
 cover_kicker: Packaging
 cover_title: Designing a range that reads as one shelf
-draft: true
 ---
 
 Most brands do not launch one product. They launch a face wash, then a serum, then three more face washes in different scents. If every pack is designed on its own, the shelf ends up looking like five different brands standing next to each other.

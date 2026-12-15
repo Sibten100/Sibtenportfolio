@@ -5,7 +5,6 @@ date: 2026-12-15
 tag: Ad creative
 cover_kicker: Ad creative
 cover_title: Static ads that stop the scroll
-draft: true
 ---
 
 A static ad on Instagram or Facebook gets about as long as it takes someone's thumb to move past it. In that moment it has to do one job: make them stop.
