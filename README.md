@@ -50,3 +50,14 @@ After adding or replacing images, run `pip install pillow && python3 tools/make_
 
 ## Dark mode
 The sun/moon button in the nav switches to an ink version of the site. The choice is saved per visitor; a one-line script in each page's head applies it before the page draws. Colours live in the `html[data-theme=dark]` block in `styles.css`.
+
+## After editing content.js (important)
+Pages ship with their content baked in, so they don't jump while loading and Google sees everything.
+After changing `content.js`, or after `python3 tools/build_notes.py`, run:
+
+    node tools/prerender.js
+
+It needs Playwright with Chromium. If you forget, the site still shows the right content (script.js redraws it); the page just shifts a little while loading.
+
+## Fonts
+Syne, DM Sans and Instrument Serif are self-hosted in `assets/fonts/` (SIL Open Font License) and preloaded, instead of loading from Google Fonts.

@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = 'https://sibtenportfolio.in'
 AUTHOR = 'Sibten Bhorgamdawala'
 E = html.escape
-V = 'v=18'
+V = 'v=20'
 
 
 def read(p):
@@ -84,8 +84,12 @@ FOOT = f'''<footer class="foot band" id="foot"></footer>
 '''
 
 
-def note_card(n, cls='note rv'):
-    return (f'<a class="{cls}" href="/notes/{n["slug"]}"><div class="note-img"><img src="{n["cover"]}" alt="" loading="lazy" width="1200" height="630"></div>'
+def webp(u):
+    return u[:-4] + '.webp' if u.endswith('.jpg') and os.path.exists(os.path.join(ROOT, u.lstrip('/')[:-4] + '.webp')) else u
+
+
+def note_card(n, cls='note rv', lazy=True):
+    return (f'<a class="{cls}" href="/notes/{n["slug"]}"><div class="note-img"><img src="{webp(n["cover"])}" alt="" loading="{"lazy" if lazy else "eager"}" decoding="async" width="1200" height="630"></div>'
             f'<div class="note-body"><span class="cat">{E(n["tag"])}</span><h3>{E(n["title"])}</h3><p>{E(n["description"])}</p>'
             f'<span class="note-meta">{n["nice_date"]} · {n["mins"]} min read</span></div></a>')
 
@@ -116,7 +120,7 @@ def build():
       <p class="post-lede">{E(n["description"])}</p>
       <p class="note-meta">By <a href="/about">{AUTHOR}</a> · {n["nice_date"]} · {n["mins"]} min read</p>
     </header>
-    <figure class="post-cover"><img src="{n["cover"]}" alt="" width="1200" height="630"></figure>
+    <figure class="post-cover"><img src="{webp(n["cover"])}" alt="" width="1200" height="630" fetchpriority="high"></figure>
     <div class="post-body">
 {n["html"]}
     </div>
@@ -141,7 +145,8 @@ def build():
     <div><h1>Notes from the <em>studio</em></h1><p class="lede">Practical guides on packaging, listings, ads and emailers, from the work itself.</p></div>
   </section>
   <section class="band">
-    <div class="notes-grid">{"".join(note_card(n) for n in live)}</div>
+    <h2 class="vh">All notes</h2>
+    <div class="notes-grid">{"".join(note_card(n, lazy=k > 1) for k, n in enumerate(live))}</div>
   </section>
 {CTA}
 </main>

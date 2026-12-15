@@ -22,22 +22,30 @@
 <link rel="icon" href="favicon-32.png?v=11" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=11">
 <meta name="theme-color" content="#F4F0E8">
-<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=18">
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body data-page="about">
-<header class="nav" id="nav"><a class="logo" href="/"><img src="assets/logo.svg" alt="Sibten Studio" width="190" height="40"></a></header>
+<header class="nav" id="nav">
+    <a class="logo" href="/"><img src="/assets/logo.svg" alt="Sibten Studio, home" width="190" height="40"></a>
+    <nav class="links" aria-label="Pages">
+      <a href="/work">Work</a><a href="/services">Services</a><a href="/notes">Notes</a><a href="/about" aria-current="page">About</a>
+      <a href="/contact" class="pill">Contact</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+    <button class="menu" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></header>
 <main>
   <section class="band phead y">
     <div><h1>About the <em>studio</em></h1><p class="lede">Sibten Studio is run by Sibten Bhorgamdawala, a packaging and graphic designer in Bangalore. Packs, brands, listings and ads, designed to sell.</p></div>
   </section>
 
   <section class="band">
+    <h2 class="vh">How the studio works</h2>
     <div class="about">
-      <div><div id="aboutText" class="prose"></div><ol class="rrr" id="process"></ol><p class="meta"><span data-f="location">India</span></p></div>
+      <div><div id="aboutText" class="prose"><p>Sibten Studio is me, Sibten Bhorgamdawala: a packaging and graphic designer in Bangalore. The studio covers packaging, brand identity, e-commerce images and ad creative. At WOW Skin Science I design packs that have to work on a crowded kirana shelf, in a modern trade aisle and as a thumbnail on Amazon, plus the listing images and Meta ads that sell them.</p><p>Every project goes through the same three steps, which I call the RRR method.</p></div><ol class="rrr" id="process"><li><b>Research.</b> The product, the shopper and the shelf it will sit on.</li><li><b>Refer.</b> What the category already does, and where there's room to be different.</li><li><b>Resolution.</b> One clear design, finished down to the dieline and print file.</li></ol><p class="meta"><span data-f="location">Bangalore, India</span></p></div>
       <div class="fourc">
         <h3>My 4C philosophy</h3>
         <div class="dieline" aria-label="An unfolded carton whose four panels read Creativity, Consistency, Clarity and Consumer centricity">
@@ -50,7 +58,7 @@
   <section class="band tint">
     <div class="head"><h2>Skills &amp; <em>tools</em></h2><p class="pit-hint" hidden>grab one and throw it</p></div>
     <div class="pit" id="pit" hidden aria-label="Skills and tools"></div>
-    <div class="swatches wide" id="skills"></div>
+    <div class="swatches wide" id="skills"><div class="sw rv"><i style="--sw:#FF4D2E"></i><div><b>SBT 101 C</b><span>Packaging design</span></div></div><div class="sw rv"><i style="--sw:#E8A33D"></i><div><b>SBT 108 C</b><span>Dielines &amp; print files</span></div></div><div class="sw rv"><i style="--sw:#2E3A59"></i><div><b>SBT 115 C</b><span>Brand identity &amp; logos</span></div></div><div class="sw rv"><i style="--sw:#C9BBA4"></i><div><b>SBT 122 C</b><span>Amazon &amp; listing images</span></div></div><div class="sw rv"><i style="--sw:#141414"></i><div><b>SBT 129 C</b><span>Meta ad creative</span></div></div><div class="sw rv"><i style="--sw:#7A8B6F"></i><div><b>SBT 136 C</b><span>Shelf &amp; shopper research</span></div></div><div class="sw rv"><i style="--sw:#B8574A"></i><div><b>SBT 143 C</b><span>Adobe Illustrator &amp; Photoshop</span></div></div><div class="sw rv"><i style="--sw:#8C6A9E"></i><div><b>SBT 150 C</b><span>Pitch decks</span></div></div><div class="sw rv"><i style="--sw:#D97B5F"></i><div><b>SBT 157 C</b><span>Emailers &amp; interactive HTML</span></div></div></div>
   </section>
   <section class="band contact">
     <h2>Got something that needs <em>designing?</em></h2>
@@ -58,8 +66,17 @@
     <div class="cta"><a class="btn dark" href="/contact">Get in touch</a><a class="btn" href="/work">See all work</a></div>
   </section>
 </main>
-<footer class="foot band" id="foot"></footer>
-<script src="content.js?v=18"></script>
-<script src="script.js?v=18"></script>
+<footer class="foot band" id="foot">
+    <div class="foot-top">
+      <img src="/assets/logo-white.svg" alt="Sibten Studio" class="foot-logo" width="190" height="41">
+      <div class="foot-links">
+        <a href="/work">Work</a><a href="/services">Services</a><a href="/notes">Notes</a><a href="/about">About</a><a href="/contact">Contact</a>
+      </div>
+      <div class="foot-links foot-svc"><a href="/packaging-design">Packaging design</a><a href="/brand-identity">Brand identity</a><a href="/amazon-listing-images">E-commerce images</a><a href="/ad-creative">Ad creative</a><a href="/email-design">Emailers &amp; interactive</a></div>
+      <div class="foot-links"><a href="https://www.behance.net/sibtenb" target="_blank" rel="noopener">Behance ↗</a><a href="https://www.linkedin.com/in/sibten-bhorgamdawala-2b62772a9/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="/images/Sibten-Resume.pdf" class="foot-cv" download="">Download resume ↓</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Sibten Studio · Sibten Bhorgamdawala · Bangalore, India</span><span>Made with care in Bangalore</span></div></footer>
+<script src="content.js?v=20"></script>
+<script src="script.js?v=20"></script>
 </body>
 </html>

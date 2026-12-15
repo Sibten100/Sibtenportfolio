@@ -3,7 +3,10 @@ const S = window.SITE || {};
 const $ = (q, el = document) => el.querySelector(q);
 const $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const fill = (q, html) => { const el = $(q); if (el) el.innerHTML = html; return el; };
+/* fill: skip when the HTML already holds the same content (tools/prerender.js bakes it in), so nothing reloads or jumps */
+const tpl = document.createElement("template");
+const same = (el, html) => { tpl.innerHTML = html; return tpl.innerHTML === el.innerHTML; };
+const fill = (q, html) => { const el = $(q); if (el && !same(el, html)) el.innerHTML = html; return el; };
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const page = document.body.dataset.page || "home";
 const projects = S.projects || [];
@@ -13,7 +16,7 @@ const absu = s => s && !/^(https?:|\/)/.test(s) ? "/" + s : s;
 const webp = s => /^\/?images\/.+\.jpe?g$/i.test(s || "") ? absu(s).replace(/\.jpe?g$/i, ".webp") : absu(s);
 const imgAttrs = (p, sizes) => {
   const t = p.thumb || p.cover, w = webp(t);
-  return /^\/images\/thumbs\/.+\.webp$/.test(w) ? `src="${esc(w)}" srcset="${esc(w.replace(/\.webp$/, "-600.webp"))} 600w, ${esc(w)} 1200w" sizes="${sizes}" width="1200" height="800"` : `src="${esc(w)}"`;
+  return /^\/images\/thumbs\/.+\.webp$/.test(w) ? `src="${esc(w)}" srcset="${esc(w.replace(/\.webp$/, "-600.webp"))} 600w, ${esc(w.replace(/\.webp$/, "-900.webp"))} 900w, ${esc(w)} 1200w" sizes="${sizes}" width="1200" height="800"` : `src="${esc(w)}"`;
 };
 document.documentElement.classList.add("js");
 
@@ -99,7 +102,7 @@ const mock = (p, big) => {
 const tint = i => ["#EBE5DA", "#E6DED0", "#EFE9DF"][i % 3];
 const card = (p, i) => `
   <a class="card rv" href="/project?p=${encodeURIComponent(p.slug)}" data-cat="${esc(p.cat)}">
-    <div class="shelf" style="--bgc:${tint(i)}">${(p.thumb || p.cover) ? `<img ${imgAttrs(p, "(max-width: 700px) 92vw, 400px")} alt="${esc(p.title)}" loading="lazy" decoding="async">` : mock(p)}</div>
+    <div class="shelf" style="--bgc:${tint(i)}">${(p.thumb || p.cover) ? `<img ${imgAttrs(p, "(max-width: 700px) 92vw, 400px")} alt="" loading="${i < 3 ? "eager" : "lazy"}" decoding="async">` : mock(p)}</div>
     <div class="card-body">
       <div class="card-top"><span class="cat">${esc(p.cat)}</span><h3>${esc(p.title)}</h3></div>
       <p>${esc(p.text)}</p>
@@ -109,7 +112,7 @@ const card = (p, i) => `
   </a>`;
 
 /* service pages: projects in that category */
-document.querySelectorAll("div.grid[data-cat]").forEach(g => { g.innerHTML = projects.filter(p => p.cat === g.dataset.cat).slice(0, 3).map(card).join(""); });
+document.querySelectorAll("div.grid[data-cat]").forEach(g => { const h = projects.filter(p => p.cat === g.dataset.cat).slice(0, 3).map(card).join(""); if (!same(g, h)) g.innerHTML = h; });
 
 /* home: featured work */
 fill("#featured", projects.filter(p => p.featured !== false).slice(0, 3).map(card).join(""));
@@ -204,7 +207,7 @@ fill("#campaigns", (S.campaigns || []).map(c => {
 fill("#svcs", (S.services || []).map((v, i) => `<a class="svc rv" href="${esc(v.page || "/work#" + encodeURIComponent(v.cat))}">
   <span class="svc-n">0${i + 1}</span><h3>${esc(v.name)}</h3><p>${esc(v.text)}</p>
   <ul>${(v.items || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul><span class="more">${v.page ? "Learn more" : "See the work"} →</span></a>`).join(""));
-fill("#steps", (S.steps || []).map(s => `<li class="rv"><h4>${esc(s.h)}</h4><p>${esc(s.text)}</p></li>`).join(""));
+fill("#steps", (S.steps || []).map(s => `<li class="rv"><h3>${esc(s.h)}</h3><p>${esc(s.text)}</p></li>`).join(""));
 
 /* ---------- about ---------- */
 fill("#aboutText", (S.about || []).map(p => `<p>${esc(p)}</p>`).join(""));
@@ -260,7 +263,7 @@ if ($("#stackIn")) {
   const list = (pick.length ? pick : projects.filter(p => p.thumb)).slice(0, 5);
   const pos = [["0%", "6%", "-9deg", 30], ["40%", "0%", "7deg", 10], ["20%", "32%", "-3deg", 130], ["42%", "60%", "6deg", 80], ["2%", "64%", "-5deg", 50]];
   fill("#stackIn", list.map((p, i) => { const [x, y, r, z] = pos[i];
-    return `<a class="st" href="/project?p=${encodeURIComponent(p.slug)}" style="--i:${i};--x:${x};--y:${y};--r:${r};--z:${z}px;z-index:${z}"><div class="st-f"><img ${imgAttrs(p, "(max-width: 700px) 60vw, 340px")}${i < 2 ? ' fetchpriority="high"' : ""} alt="${esc(p.title)}"></div><span>${esc(p.title)}</span></a>`; }).join(""));
+    return `<a class="st" href="/project?p=${encodeURIComponent(p.slug)}" style="--i:${i};--x:${x};--y:${y};--r:${r};--z:${z}px;z-index:${z}"><div class="st-f"><img ${imgAttrs(p, "(max-width: 700px) 60vw, 340px")}${i < 2 ? ' fetchpriority="high"' : ""} alt=""></div><span>${esc(p.title)}</span></a>`; }).join(""));
   const hero = $(".hero"), inner = $("#stackIn");
   if (!calm && matchMedia("(hover: hover)").matches) {
     hero.addEventListener("pointermove", e => {
@@ -318,7 +321,7 @@ if ($("#archiveFly")) {
     const d = .7 + rnd(i + 1) * .6;
     return { p, d, l: 8 + ((i * 37) % 84) + (rnd(i + 7) * 6 - 3), r: +(rnd(i + 3) * 14 - 7).toFixed(1), t0: (i / list.length) * .5, dur: .48 - (d - 1) * .12 };
   });
-  fly.innerHTML = items.map(o => `<a class="af" href="/project?p=${encodeURIComponent(o.p.slug)}" style="--l:${o.l.toFixed(1)}%;--w:calc(${o.d.toFixed(2)} * var(--aw));--r:${o.r}deg;z-index:${Math.round(o.d * 40)}"><img ${imgAttrs(o.p, "(max-width: 700px) 45vw, 260px")} alt="${esc(o.p.title)}" decoding="async"><span>${esc(o.p.title)}</span></a>`).join("");
+  fly.innerHTML = items.map(o => `<a class="af" href="/project?p=${encodeURIComponent(o.p.slug)}" style="--l:${o.l.toFixed(1)}%;--w:calc(${o.d.toFixed(2)} * var(--aw));--r:${o.r}deg;z-index:${Math.round(o.d * 40)}"><img ${imgAttrs(o.p, "(max-width: 700px) 45vw, 260px")} alt="" decoding="async"><span>${esc(o.p.title)}</span></a>`).join("");
   sec.style.setProperty("--aw", innerWidth < 700 ? "42vw" : "15vw");
   if (calm) sec.classList.add("calm");
   else {
@@ -360,7 +363,7 @@ if ($("#archiveFly")) {
   const crossDoc = "onpagereveal" in window;
   const wipe = document.createElement("div");
   wipe.className = "wipe"; wipe.setAttribute("aria-hidden", "true");
-  wipe.innerHTML = '<img src="/assets/logo-white.svg" alt="">';
+  wipe.innerHTML = '<img src="/assets/logo-white.svg" alt="" width="190" height="41">';
   document.body.appendChild(wipe);
   if (!calm && sessionStorage.getItem("wipe")) {
     sessionStorage.removeItem("wipe");

@@ -22,23 +22,30 @@
 <link rel="icon" href="favicon-32.png?v=11" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=11">
 <meta name="theme-color" content="#F4F0E8">
-<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=18">
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Sibten Studio", "url": "https://sibtenportfolio.in/", "logo": "https://sibtenportfolio.in/apple-touch-icon.png", "image": "https://sibtenportfolio.in/assets/og.jpg", "description": "Design studio for packaging, brand identity, e-commerce images, ad creative and emailers.", "email": "sibten100@gmail.com", "founder": {"@type": "Person", "name": "Sibten Bhorgamdawala"}, "address": {"@type": "PostalAddress", "addressLocality": "Bangalore", "addressRegion": "Karnataka", "addressCountry": "IN"}, "areaServed": "India", "sameAs": ["https://www.behance.net/sibtenb", "https://www.linkedin.com/in/sibten-bhorgamdawala-2b62772a9/"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Packaging design", "url": "https://sibtenportfolio.in/packaging-design"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Brand identity", "url": "https://sibtenportfolio.in/brand-identity"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "E-commerce images", "url": "https://sibtenportfolio.in/amazon-listing-images"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ad creative", "url": "https://sibtenportfolio.in/ad-creative"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Emailers & interactive", "url": "https://sibtenportfolio.in/email-design"}}]}}</script>
 </head>
 <body data-page="home">
-<header class="nav" id="nav"><a class="logo" href="/"><img src="assets/logo.svg" alt="Sibten Studio" width="190" height="40"></a></header>
+<header class="nav" id="nav">
+    <a class="logo" href="/"><img src="/assets/logo.svg" alt="Sibten Studio, home" width="190" height="40"></a>
+    <nav class="links" aria-label="Pages">
+      <a href="/work">Work</a><a href="/services">Services</a><a href="/notes">Notes</a><a href="/about">About</a>
+      <a href="/contact" class="pill">Contact</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+    <button class="menu" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></header>
 <main>
   <section class="hero band">
     <div class="trail" id="trail" aria-hidden="true"></div>
     <div class="hero-text">
-      <p class="status"><i></i><span data-f="available">Open to freelance and full-time roles</span></p>
+      <p class="status"><i></i><span data-f="available">Taking on new projects</span></p>
       <h1><span class="hi">Design studio by Sibten Bhorgamdawala</span> Sibten <span class="studio">Studio</span></h1>
       <p class="role"><span class="vh" data-f="role">Packaging, brand identity, e-commerce images and ad creative</span><span class="rot" aria-hidden="true">Designs <em id="rotWord">packaging</em><i class="caret"></i></span></p>
-      <p class="intro" data-f="intro">I design packs that win the shelf, then run the ads that get them into carts.</p>
+      <p class="intro" data-f="intro">Sibten Studio is the design practice of Sibten Bhorgamdawala, a designer at WOW Skin Science. Packs that win the shelf, identities that stick, and the listing images and ads that sell them.</p>
       <div class="cta">
         <a class="btn dark" href="/work">See the work</a>
         <a class="btn" href="/contact">Start a project</a>
@@ -46,16 +53,43 @@
     </div>
 
     <div class="stack" id="stack" aria-label="Recent work">
-      <div class="stack-in" id="stackIn"></div>
+      <div class="stack-in" id="stackIn"><a class="st" href="/project?p=sea-buckthorn" style="--i:0;--x:0%;--y:6%;--r:-9deg;--z:30px;z-index:30"><div class="st-f"><img src="/images/thumbs/sea-buckthorn.webp" srcset="/images/thumbs/sea-buckthorn-600.webp 600w, /images/thumbs/sea-buckthorn-900.webp 900w, /images/thumbs/sea-buckthorn.webp 1200w" sizes="(max-width: 700px) 60vw, 340px" width="1200" height="800" fetchpriority="high" alt=""></div><span>Himalayan Sea Buckthorn</span></a><a class="st" href="/project?p=glow-os" style="--i:1;--x:40%;--y:0%;--r:7deg;--z:10px;z-index:10"><div class="st-f"><img src="/images/thumbs/glow-os.webp" srcset="/images/thumbs/glow-os-600.webp 600w, /images/thumbs/glow-os-900.webp 900w, /images/thumbs/glow-os.webp 1200w" sizes="(max-width: 700px) 60vw, 340px" width="1200" height="800" fetchpriority="high" alt=""></div><span>Glow OS: A Skincare Update</span></a><a class="st" href="/project?p=face-serum" style="--i:2;--x:20%;--y:32%;--r:-3deg;--z:130px;z-index:130"><div class="st-f"><img src="/images/thumbs/face-serum.webp" srcset="/images/thumbs/face-serum-600.webp 600w, /images/thumbs/face-serum-900.webp 900w, /images/thumbs/face-serum.webp 1200w" sizes="(max-width: 700px) 60vw, 340px" width="1200" height="800" alt=""></div><span>Face Serum Range</span></a><a class="st" href="/project?p=hair-wrapped" style="--i:3;--x:42%;--y:60%;--r:6deg;--z:80px;z-index:80"><div class="st-f"><img src="/images/thumbs/hair-wrapped.webp" srcset="/images/thumbs/hair-wrapped-600.webp 600w, /images/thumbs/hair-wrapped-900.webp 900w, /images/thumbs/hair-wrapped.webp 1200w" sizes="(max-width: 700px) 60vw, 340px" width="1200" height="800" alt=""></div><span>Hair Wrapped</span></a><a class="st" href="/project?p=face-wash-range" style="--i:4;--x:2%;--y:64%;--r:-5deg;--z:50px;z-index:50"><div class="st-f"><img src="/images/thumbs/face-wash-range.webp" srcset="/images/thumbs/face-wash-range-600.webp 600w, /images/thumbs/face-wash-range-900.webp 900w, /images/thumbs/face-wash-range.webp 1200w" sizes="(max-width: 700px) 60vw, 340px" width="1200" height="800" alt=""></div><span>Nine Face Washes</span></a></div>
       <p class="stack-tag">pick one</p>
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"><span>Packaging</span><span>brand identity</span><span>E-commerce images</span><span>ad creative</span><span>Emailers</span><span>interactive</span><span>Logos</span><span>print</span><span>Packaging</span><span>brand identity</span><span>E-commerce images</span><span>ad creative</span><span>Emailers</span><span>interactive</span><span>Logos</span><span>print</span></div></div>
 
   <section class="band">
     <div class="head"><h2>Selected work</h2><a class="btn" href="/work">All projects →</a></div>
-    <div class="grid" id="featured"></div>
+    <div class="grid" id="featured">
+  <a class="card rv" href="/project?p=face-serum" data-cat="Packaging">
+    <div class="shelf" style="--bgc:#EBE5DA"><img src="/images/thumbs/face-serum.webp" srcset="/images/thumbs/face-serum-600.webp 600w, /images/thumbs/face-serum-900.webp 900w, /images/thumbs/face-serum.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" width="1200" height="800" alt="" loading="eager" decoding="async"></div>
+    <div class="card-body">
+      <div class="card-top"><span class="cat">Packaging</span><h3>Face Serum Range</h3></div>
+      <p>A 10% Niacinamide face serum and the colour-coded range of eight serums it leads.</p>
+      <div class="tags"><span>Bottle label</span><span>Monocarton</span><span>Range system</span><span>Brand identity</span></div>
+      <span class="more">View project →</span>
+    </div>
+  </a>
+  <a class="card rv" href="/project?p=bond-elixir" data-cat="Packaging">
+    <div class="shelf" style="--bgc:#E6DED0"><img src="/images/thumbs/bond-elixir.webp" srcset="/images/thumbs/bond-elixir-600.webp 600w, /images/thumbs/bond-elixir-900.webp 900w, /images/thumbs/bond-elixir.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" width="1200" height="800" alt="" loading="eager" decoding="async"></div>
+    <div class="card-body">
+      <div class="card-top"><span class="cat">Packaging</span><h3>Bond Elixir Oil-in-Serum</h3></div>
+      <p>A premium haircare monocarton and bottle built around repair, shine and lightweight nourishment.</p>
+      <div class="tags"><span>Monocarton</span><span>Bottle label</span><span>Key visuals</span></div>
+      <span class="more">View project →</span>
+    </div>
+  </a>
+  <a class="card rv" href="/project?p=face-wash-range" data-cat="Packaging">
+    <div class="shelf" style="--bgc:#EFE9DF"><img src="/images/thumbs/face-wash-range.webp" srcset="/images/thumbs/face-wash-range-600.webp 600w, /images/thumbs/face-wash-range-900.webp 900w, /images/thumbs/face-wash-range.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" width="1200" height="800" alt="" loading="eager" decoding="async"></div>
+    <div class="card-body">
+      <div class="card-top"><span class="cat">Packaging</span><h3>Nine Face Washes</h3></div>
+      <p>One template, nine shades: a face wash range that reads as one shelf.</p>
+      <div class="tags"><span>Tube design</span><span>Range system</span><span>Colour system</span></div>
+      <span class="more">View project →</span>
+    </div>
+  </a></div>
   </section>
 
   <section class="archive" id="archive" aria-label="Visual archive">
@@ -68,24 +102,34 @@
 
   <section class="band svc-band" id="services">
     <div class="head"><h2>What the studio <em class="s">does</em></h2><p class="lede">Five things, done properly. Pick one or bring the whole launch.</p></div>
-    <div class="svcs" id="svcs"></div>
+    <div class="svcs" id="svcs"><a class="svc rv" href="/packaging-design">
+  <span class="svc-n">01</span><h3>Packaging design</h3><p>Cartons, labels, bottles and tubes that win the shelf and still read as a thumbnail online.</p>
+  <ul><li>Monocartons &amp; labels</li><li>Range systems</li><li>Dielines &amp; print-ready files</li></ul><span class="more">Learn more →</span></a><a class="svc rv" href="/brand-identity">
+  <span class="svc-n">02</span><h3>Brand identity</h3><p>Logos and visual systems for new brands, or a sharper look for existing ones.</p>
+  <ul><li>Logos &amp; marks</li><li>Colour &amp; type systems</li><li>Stationery &amp; print</li></ul><span class="more">Learn more →</span></a><a class="svc rv" href="/amazon-listing-images">
+  <span class="svc-n">03</span><h3>E-commerce images</h3><p>Amazon and marketplace listing images that explain the product in a scroll.</p>
+  <ul><li>Amazon PDP image sets</li><li>Infographics</li><li>Copy for every frame</li></ul><span class="more">Learn more →</span></a><a class="svc rv" href="/ad-creative">
+  <span class="svc-n">04</span><h3>Ad creative</h3><p>Scroll-stopping static ads for Meta, built from an idea and designed to sell.</p>
+  <ul><li>Meta static ads</li><li>Concepts &amp; copy</li><li>Variants for testing</li></ul><span class="more">Learn more →</span></a><a class="svc rv" href="/email-design">
+  <span class="svc-n">05</span><h3>Emailers &amp; interactive</h3><p>Themed CRM emails and playable landing pages, designed and hand-coded in HTML.</p>
+  <ul><li>Campaign &amp; flow emails</li><li>Interactive pages</li><li>HTML build</li></ul><span class="more">Learn more →</span></a></div>
     <div class="steps-wrap">
       <h3>How to start a project</h3>
-      <ol class="steps" id="steps"></ol>
+      <ol class="steps" id="steps"><li class="rv"><h3>Send a brief</h3><p>Email what you're making, who it's for and when you need it.</p></li><li class="rv"><h3>Scope &amp; quote</h3><p>I'll reply with questions, a plan and a quote.</p></li><li class="rv"><h3>Design &amp; deliver</h3><p>Concepts, refinements, then final files ready for print or upload.</p></li></ol>
       <a class="btn dark" href="/contact">Send a brief</a>
     </div>
   </section>
 
   <section class="band tint">
     <div class="about">
-      <div><h2>How the studio works</h2><div id="aboutText" class="prose"></div><a class="btn dark spaced" href="/about">More about the studio</a></div>
-      <div><h3>The RRR method</h3><ol class="rrr" id="process"></ol></div>
+      <div><h2>How the studio works</h2><div id="aboutText" class="prose"><p>Sibten Studio is me, Sibten Bhorgamdawala: a packaging and graphic designer in Bangalore. The studio covers packaging, brand identity, e-commerce images and ad creative. At WOW Skin Science I design packs that have to work on a crowded kirana shelf, in a modern trade aisle and as a thumbnail on Amazon, plus the listing images and Meta ads that sell them.</p><p>Every project goes through the same three steps, which I call the RRR method.</p></div><a class="btn dark spaced" href="/about">More about the studio</a></div>
+      <div><h3>The RRR method</h3><ol class="rrr" id="process"><li><b>Research.</b> The product, the shopper and the shelf it will sit on.</li><li><b>Refer.</b> What the category already does, and where there's room to be different.</li><li><b>Resolution.</b> One clear design, finished down to the dieline and print file.</li></ol></div>
     </div>
   </section>
 <!-- notes:start -->
   <section class="band">
     <div class="head"><h2>From the <em class="s">notes</em></h2><a class="btn" href="/notes">All notes →</a></div>
-    <div class="notes-grid"><a class="note rv" href="/notes/meta-ad-creative-d2c"><div class="note-img"><img src="/notes/covers/meta-ad-creative-d2c.jpg" alt="" loading="lazy" width="1200" height="630"></div><div class="note-body"><span class="cat">Ad creative</span><h3>Static Meta ads for D2C brands: what makes people stop scrolling</h3><p>What makes a static Facebook and Instagram ad work for a D2C brand: one clear idea, a hook that reads in a second, and enough variants to test. A designer&#x27;s guide.</p><span class="note-meta">15 December 2026 · 4 min read</span></div></a><a class="note rv" href="/notes/product-range-packaging-design"><div class="note-img"><img src="/notes/covers/product-range-packaging-design.jpg" alt="" loading="lazy" width="1200" height="630"></div><div class="note-body"><span class="cat">Packaging</span><h3>How to design a product range that looks like one family</h3><p>A practical guide to packaging range systems: how to make every variant clearly part of the same brand, while each one is still easy to find on the shelf and online.</p><span class="note-meta">15 December 2026 · 4 min read</span></div></a><a class="note rv" href="/notes/packaging-design-brief-checklist"><div class="note-img"><img src="/notes/covers/packaging-design-brief-checklist.jpg" alt="" loading="lazy" width="1200" height="630"></div><div class="note-body"><span class="cat">Packaging</span><h3>What to send a packaging designer: a brief checklist</h3><p>A copy-and-paste packaging design brief. Answer these questions before you contact a designer and you will get a better quote, fewer revisions and a pack that fits your shelf.</p><span class="note-meta">12 December 2026 · 3 min read</span></div></a></div>
+    <div class="notes-grid"><a class="note rv" href="/notes/meta-ad-creative-d2c"><div class="note-img"><img src="/notes/covers/meta-ad-creative-d2c.webp" alt="" loading="lazy" decoding="async" width="1200" height="630"></div><div class="note-body"><span class="cat">Ad creative</span><h3>Static Meta ads for D2C brands: what makes people stop scrolling</h3><p>What makes a static Facebook and Instagram ad work for a D2C brand: one clear idea, a hook that reads in a second, and enough variants to test. A designer&#x27;s guide.</p><span class="note-meta">15 December 2026 · 4 min read</span></div></a><a class="note rv" href="/notes/product-range-packaging-design"><div class="note-img"><img src="/notes/covers/product-range-packaging-design.webp" alt="" loading="lazy" decoding="async" width="1200" height="630"></div><div class="note-body"><span class="cat">Packaging</span><h3>How to design a product range that looks like one family</h3><p>A practical guide to packaging range systems: how to make every variant clearly part of the same brand, while each one is still easy to find on the shelf and online.</p><span class="note-meta">15 December 2026 · 4 min read</span></div></a><a class="note rv" href="/notes/packaging-design-brief-checklist"><div class="note-img"><img src="/notes/covers/packaging-design-brief-checklist.webp" alt="" loading="lazy" decoding="async" width="1200" height="630"></div><div class="note-body"><span class="cat">Packaging</span><h3>What to send a packaging designer: a brief checklist</h3><p>A copy-and-paste packaging design brief. Answer these questions before you contact a designer and you will get a better quote, fewer revisions and a pack that fits your shelf.</p><span class="note-meta">12 December 2026 · 3 min read</span></div></a></div>
   </section>
   <!-- notes:end -->
   <section class="band contact">
@@ -94,8 +138,17 @@
     <div class="cta"><a class="btn dark" href="/contact">Get in touch</a><a class="btn" href="/work">See all work</a></div>
   </section>
 </main>
-<footer class="foot band" id="foot"></footer>
-<script src="content.js?v=18"></script>
-<script src="script.js?v=18"></script>
+<footer class="foot band" id="foot">
+    <div class="foot-top">
+      <img src="/assets/logo-white.svg" alt="Sibten Studio" class="foot-logo" width="190" height="41">
+      <div class="foot-links">
+        <a href="/work">Work</a><a href="/services">Services</a><a href="/notes">Notes</a><a href="/about">About</a><a href="/contact">Contact</a>
+      </div>
+      <div class="foot-links foot-svc"><a href="/packaging-design">Packaging design</a><a href="/brand-identity">Brand identity</a><a href="/amazon-listing-images">E-commerce images</a><a href="/ad-creative">Ad creative</a><a href="/email-design">Emailers &amp; interactive</a></div>
+      <div class="foot-links"><a href="https://www.behance.net/sibtenb" target="_blank" rel="noopener">Behance ↗</a><a href="https://www.linkedin.com/in/sibten-bhorgamdawala-2b62772a9/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="/images/Sibten-Resume.pdf" class="foot-cv" download="">Download resume ↓</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Sibten Studio · Sibten Bhorgamdawala · Bangalore, India</span><span>Made with care in Bangalore</span></div></footer>
+<script src="content.js?v=20"></script>
+<script src="script.js?v=20"></script>
 </body>
 </html>

@@ -5,6 +5,12 @@
    TYPE    Syne 800 display, Instrument Serif italic for accents, DM Sans text
    LAYOUT  hero: text left, work stack right; phone: text, then stack. Then calm bands */
 
+/* Fonts: self-hosted (SIL Open Font License), latin subset */
+@font-face{font-family:"Syne";font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/syne.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 1000;font-display:swap;src:url(/assets/fonts/dm-sans.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-italic.woff2) format("woff2")}
+
 :root{
   color-scheme:light;
   --bg:#F4F0E8;
@@ -13,7 +19,7 @@
   --ink:#141414;
   --soft:#5E5A52;
   --line:#D9D2C5;
-  --acc:#FF4D2E;
+  --acc:#EE4323;
   --acc-ink:#C8361C;
   --cream:#F4F0E8;
   --disp:"Syne",system-ui,sans-serif;
@@ -44,7 +50,7 @@ em.s{font:400 italic 1.08em/1 var(--serif);letter-spacing:0}
 .links a:hover{background:var(--bg2)}
 .links a[aria-current=page]:not(.pill){background:var(--bg2)}
 .links a.pill{background:var(--ink);color:var(--cream)}
-.links a.pill:hover,.links a.pill[aria-current=page]{background:var(--acc);color:#fff}
+.links a.pill:hover,.links a.pill[aria-current=page]{background:var(--acc);color:#141414}
 .menu{display:none;width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%;background:transparent;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:6px}
 .menu i{width:18px;height:2px;background:var(--ink);transition:transform .2s}
 .nav.open .menu i:first-child{transform:translateY(4px) rotate(45deg)}
@@ -56,7 +62,7 @@ em.s{font:400 italic 1.08em/1 var(--serif);letter-spacing:0}
 .btn:hover{transform:translateY(-2px);background:var(--ink);color:var(--cream)}
 .btn:active{transform:none}
 .btn.dark{background:var(--ink);color:var(--cream)}
-.btn.dark:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.dark:hover{background:var(--acc);border-color:var(--acc);color:#141414}
 
 /* HERO */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(40px,6vw,88px);min-height:min(calc(100svh - 65px),880px)}
@@ -135,7 +141,7 @@ a.card{text-decoration:none;color:inherit}
 .camps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
 .camp{border:1px solid #333;border-radius:20px;padding:24px;background:#1c1c1c;display:flex;flex-direction:column;gap:18px}
 .camp-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.plat{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--acc);color:#fff}
+.plat{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--acc);color:#141414}
 .goal{font-size:14px;color:#bdb8ae}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .nums div{display:flex;flex-direction:column;gap:2px}
@@ -191,7 +197,7 @@ a.card{text-decoration:none;color:inherit}
 .contact .cta{margin-top:30px}
 .contact .btn{border-color:var(--cream);color:var(--cream)}
 .contact .btn:hover{background:var(--cream);color:var(--ink)}
-.contact .btn.dark{background:var(--acc);border-color:var(--acc);color:#fff}
+.contact .btn.dark{background:var(--acc);border-color:var(--acc);color:#141414}
 .contact .btn.dark:hover{background:var(--cream);border-color:var(--cream);color:var(--ink)}
 .contact.tall{min-height:min(80svh,760px);display:flex;flex-direction:column;justify-content:center}
 .contact.tall>*{width:100%}
@@ -258,6 +264,8 @@ a.card{text-decoration:none;color:inherit}
 /* reveal (only added by script, so content stays visible without it) */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
+.js .rv:not(.in){animation:rv-safe .6s 4s forwards}
+@keyframes rv-safe{to{opacity:1;transform:none}}
 
 /* RESPONSIVE */
 @media(max-width:900px){
@@ -306,7 +314,7 @@ a.card{text-decoration:none;color:inherit}
 .device.wide iframe{border-radius:8px}
 @media(max-width:600px){.vbar .btn{margin-left:0}.device{padding:8px;border-radius:34px}.device iframe{border-radius:26px}}
 .foot-links a.foot-cv{color:var(--cream);border:1px solid #57534c;border-radius:999px;padding:0 14px;min-height:36px}
-.foot-links a.foot-cv:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.foot-links a.foot-cv:hover{background:var(--acc);border-color:var(--acc);color:#141414}
 .nf{min-height:min(70svh,640px);display:flex;align-items:center;border-bottom:0}
 .nf-code{font:400 italic clamp(64px,10vw,140px)/1 var(--serif);color:var(--acc);margin:0 0 6px}
 
@@ -326,8 +334,8 @@ a.card{text-decoration:none;color:inherit}
 .steps-wrap h3{font-size:24px}
 .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:st}
 .steps li{counter-increment:st;position:relative;padding-left:42px}
-.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font:700 14px/30px var(--text);text-align:center}
-.steps h4{margin:3px 0 4px;font:700 17px var(--text)}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#141414;font:700 14px/30px var(--text);text-align:center}
+.steps h3,.steps h4{margin:3px 0 4px;font:700 17px var(--text)}
 .steps p{margin:0;color:var(--soft);font-size:15px;line-height:1.45}
 @media(max-width:1000px){.steps-wrap{grid-template-columns:minmax(0,1fr)}.steps-wrap .btn{justify-self:start}}
 @media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
@@ -469,7 +477,7 @@ html[data-theme=dark] .archive-word{color:rgba(244,240,232,.07)}
 html[data-theme=dark] .archive-word em{color:rgba(255,90,60,.35)}
 html[data-theme=dark] .svc:hover p{color:#5E5A52}
 html[data-theme=dark] .svc:hover ul{border-color:#D9D2C5}
-html[data-theme=dark] .cur span,html[data-theme=dark] .pill:hover{color:#fff}
+html[data-theme=dark] .cur span{color:#fff}
 html[data-theme=dark] .shelf,html[data-theme=dark] .p-pic{--bgc:var(--bg2)}
 html[data-theme=dark] .st-f,html[data-theme=dark] .card,html[data-theme=dark] .note{box-shadow:none}
 .theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s;flex:none}

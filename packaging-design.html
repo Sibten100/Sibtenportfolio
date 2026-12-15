@@ -22,15 +22,22 @@
 <link rel="icon" href="/favicon-32.png?v=11" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=11">
 <meta name="theme-color" content="#F4F0E8">
-<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=18">
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=20">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Service", "name": "Packaging design", "serviceType": "Packaging design", "description": "Packaging design for beauty, personal care and D2C brands: cartons, labels, bottles and tubes that win the shelf and read as a thumbnail online. Sibten Studio, Bangalore.", "url": "https://sibtenportfolio.in/packaging-design", "areaServed": "India", "provider": {"@type": "ProfessionalService", "name": "Sibten Studio", "url": "https://sibtenportfolio.in/", "email": "sibten100@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Bangalore", "addressCountry": "IN"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you work from my printer's dieline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Share the dieline from your printer and the artwork is built on it, ready for print."}}, {"@type": "Question", "name": "Can one design work across a whole range?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Range systems are a speciality: one layout and a colour or illustration system that makes every variant clearly part of the same family."}}, {"@type": "Question", "name": "How do we start?", "acceptedAnswer": {"@type": "Answer", "text": "Email a short brief: the product, who it is for, the pack format and your launch date."}}]}]</script>
 </head>
 <body data-page="services">
-<header class="nav" id="nav"><a class="logo" href="/"><img src="/assets/logo.svg" alt="Sibten Studio" width="190" height="40"></a></header>
+<header class="nav" id="nav">
+    <a class="logo" href="/"><img src="/assets/logo.svg" alt="Sibten Studio, home" width="190" height="40"></a>
+    <nav class="links" aria-label="Pages">
+      <a href="/work">Work</a><a href="/services" aria-current="page">Services</a><a href="/notes">Notes</a><a href="/about">About</a>
+      <a href="/contact" class="pill">Contact</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+    <button class="menu" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></header>
 <main>
   <section class="band phead">
     <div><p class="eyebrow"><a href="/services">Services</a> / Packaging design</p><h1>Packaging design that <em>wins the shelf</em></h1><p class="lede">Cartons, labels, bottles and tubes for beauty, personal care and D2C brands. Designed to stand out on a crowded shelf and still read as a thumbnail online.</p>
@@ -46,12 +53,39 @@
 
   <section class="band tint">
     <div class="head"><h2>Recent <em class="s">work</em></h2><a class="btn" href="/work#Packaging">All of it →</a></div>
-    <div class="grid" data-cat="Packaging"></div>
+    <div class="grid" data-cat="Packaging">
+  <a class="card rv" href="/project?p=face-serum" data-cat="Packaging">
+    <div class="shelf" style="--bgc:#EBE5DA"><img src="/images/thumbs/face-serum.webp" srcset="/images/thumbs/face-serum-600.webp 600w, /images/thumbs/face-serum-900.webp 900w, /images/thumbs/face-serum.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" width="1200" height="800" alt="" loading="eager" decoding="async"></div>
+    <div class="card-body">
+      <div class="card-top"><span class="cat">Packaging</span><h3>Face Serum Range</h3></div>
+      <p>A 10% Niacinamide face serum and the colour-coded range of eight serums it leads.</p>
+      <div class="tags"><span>Bottle label</span><span>Monocarton</span><span>Range system</span><span>Brand identity</span></div>
+      <span class="more">View project →</span>
+    </div>
+  </a>
+  <a class="card rv" href="/project?p=bond-elixir" data-cat="Packaging">
+    <div class="shelf" style="--bgc:#E6DED0"><img src="/images/thumbs/bond-elixir.webp" srcset="/images/thumbs/bond-elixir-600.webp 600w, /images/thumbs/bond-elixir-900.webp 900w, /images/thumbs/bond-elixir.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" width="1200" height="800" alt="" loading="eager" decoding="async"></div>
+    <div class="card-body">
+      <div class="card-top"><span class="cat">Packaging</span><h3>Bond Elixir Oil-in-Serum</h3></div>
+      <p>A premium haircare monocarton and bottle built around repair, shine and lightweight nourishment.</p>
+      <div class="tags"><span>Monocarton</span><span>Bottle label</span><span>Key visuals</span></div>
+      <span class="more">View project →</span>
+    </div>
+  </a>
+  <a class="card rv" href="/project?p=face-wash-range" data-cat="Packaging">
+    <div class="shelf" style="--bgc:#EFE9DF"><img src="/images/thumbs/face-wash-range.webp" srcset="/images/thumbs/face-wash-range-600.webp 600w, /images/thumbs/face-wash-range-900.webp 900w, /images/thumbs/face-wash-range.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" width="1200" height="800" alt="" loading="eager" decoding="async"></div>
+    <div class="card-body">
+      <div class="card-top"><span class="cat">Packaging</span><h3>Nine Face Washes</h3></div>
+      <p>One template, nine shades: a face wash range that reads as one shelf.</p>
+      <div class="tags"><span>Tube design</span><span>Range system</span><span>Colour system</span></div>
+      <span class="more">View project →</span>
+    </div>
+  </a></div>
   </section>
 
   <section class="band">
     <div class="sv-grid">
-      <div><h2>How it <em class="s">works</em></h2><ol class="steps col" id="steps"></ol></div>
+      <div><h2>How it <em class="s">works</em></h2><ol class="steps col" id="steps"><li class="rv"><h3>Send a brief</h3><p>Email what you're making, who it's for and when you need it.</p></li><li class="rv"><h3>Scope &amp; quote</h3><p>I'll reply with questions, a plan and a quote.</p></li><li class="rv"><h3>Design &amp; deliver</h3><p>Concepts, refinements, then final files ready for print or upload.</p></li></ol></div>
       <div><h2>Questions</h2><div class="faq"><details><summary>Can you work from my printer&#x27;s dieline?</summary><p>Yes. Share the dieline from your printer and the artwork is built on it, ready for print.</p></details><details><summary>Can one design work across a whole range?</summary><p>Yes. Range systems are a speciality: one layout and a colour or illustration system that makes every variant clearly part of the same family.</p></details><details><summary>How do we start?</summary><p>Email a short brief: the product, who it is for, the pack format and your launch date.</p></details></div></div>
     </div>
   </section>
@@ -62,8 +96,17 @@
     <div class="cta"><a class="btn dark" href="/contact">Get in touch</a><a class="btn" href="/work">See all work</a></div>
   </section>
 </main>
-<footer class="foot band" id="foot"></footer>
-<script src="/content.js?v=18"></script>
-<script src="/script.js?v=18"></script>
+<footer class="foot band" id="foot">
+    <div class="foot-top">
+      <img src="/assets/logo-white.svg" alt="Sibten Studio" class="foot-logo" width="190" height="41">
+      <div class="foot-links">
+        <a href="/work">Work</a><a href="/services">Services</a><a href="/notes">Notes</a><a href="/about">About</a><a href="/contact">Contact</a>
+      </div>
+      <div class="foot-links foot-svc"><a href="/packaging-design">Packaging design</a><a href="/brand-identity">Brand identity</a><a href="/amazon-listing-images">E-commerce images</a><a href="/ad-creative">Ad creative</a><a href="/email-design">Emailers &amp; interactive</a></div>
+      <div class="foot-links"><a href="https://www.behance.net/sibtenb" target="_blank" rel="noopener">Behance ↗</a><a href="https://www.linkedin.com/in/sibten-bhorgamdawala-2b62772a9/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="/images/Sibten-Resume.pdf" class="foot-cv" download="">Download resume ↓</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Sibten Studio · Sibten Bhorgamdawala · Bangalore, India</span><span>Made with care in Bangalore</span></div></footer>
+<script src="/content.js?v=20"></script>
+<script src="/script.js?v=20"></script>
 </body>
 </html>
