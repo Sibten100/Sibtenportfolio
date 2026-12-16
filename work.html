@@ -27,7 +27,7 @@
 <link rel="preload" href="/assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=26">
+<link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body data-page="work">
 <header class="nav" id="nav">
@@ -47,7 +47,7 @@
     <div class="head"><p class="count" id="count">18 projects</p><div class="chips" id="filters" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Packaging</button><button type="button" aria-pressed="false">E-commerce</button><button type="button" aria-pressed="false">Ad creative</button><button type="button" aria-pressed="false">Motion</button><button type="button" aria-pressed="false">Emailers</button><button type="button" aria-pressed="false">Brand identity</button></div></div>
     <h2 class="vh" id="projHead">Projects</h2>
     <div class="grid" id="projects" aria-labelledby="projHead">
-  <a class="card rv" href="/project?p=face-serum" data-cat="Packaging">
+  <a class="card rv" href="/project?p=face-serum" data-cat="Packaging" data-film="/assets/motion/face-serums.mp4">
     <div class="shelf" style="--bgc:#EBE5DA"><img src="/images/thumbs/face-serum.webp" srcset="/images/thumbs/face-serum-600.webp 600w, /images/thumbs/face-serum-900.webp 900w, /images/thumbs/face-serum.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" width="1200" height="800" alt="" loading="eager" decoding="async"></div>
     <div class="card-body">
       <div class="card-top"><span class="cat">Packaging<span class="b3d">Film</span></span><h3>Face Serum Range</h3></div>
@@ -57,7 +57,7 @@
     </div>
   </a>
   <a class="card rv" href="/project?p=bond-elixir" data-cat="Packaging">
-    <div class="shelf" style="--bgc:#E6DED0"><img src="/images/thumbs/bond-elixir.webp" srcset="/images/thumbs/bond-elixir-600.webp 600w, /images/thumbs/bond-elixir-900.webp 900w, /images/thumbs/bond-elixir.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" width="1200" height="800" alt="" loading="eager" decoding="async"></div>
+    <div class="shelf has-alt" style="--bgc:#E6DED0"><img src="/images/thumbs/bond-elixir.webp" srcset="/images/thumbs/bond-elixir-600.webp 600w, /images/thumbs/bond-elixir-900.webp 900w, /images/thumbs/bond-elixir.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" width="1200" height="800" alt="" loading="eager" decoding="async"><img class="alt" src="/images/thumbs/bond-elixir-dieline.webp" srcset="/images/thumbs/bond-elixir-dieline-600.webp 600w, /images/thumbs/bond-elixir-dieline-900.webp 900w, /images/thumbs/bond-elixir-dieline.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="alt-tag">Flat dieline</span></div>
     <div class="card-body">
       <div class="card-top"><span class="cat">Packaging<span class="b3d">3D</span></span><h3>Bond Elixir Oil-in-Serum</h3></div>
       <p>A premium haircare monocarton and bottle built around repair, shine and lightweight nourishment.</p>
@@ -137,7 +137,7 @@
       <span class="more">View project →</span>
     </div>
   </a>
-  <a class="card rv" href="/project?p=face-serums-film" data-cat="Motion">
+  <a class="card rv" href="/project?p=face-serums-film" data-cat="Motion" data-film="/assets/motion/face-serums.mp4">
     <div class="shelf" style="--bgc:#E6DED0"><img src="/images/thumbs/face-serums-film.webp" srcset="/images/thumbs/face-serums-film-600.webp 600w, /images/thumbs/face-serums-film-900.webp 900w, /images/thumbs/face-serums-film.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" width="1200" height="800" alt="" loading="lazy" decoding="async"></div>
     <div class="card-body">
       <div class="card-top"><span class="cat">Motion<span class="b3d">Film</span></span><h3>Advanced Face Serums: Range Film</h3></div>
@@ -146,7 +146,7 @@
       <span class="more">View project →</span>
     </div>
   </a>
-  <a class="card rv" href="/project?p=moon-petal-film" data-cat="Motion">
+  <a class="card rv" href="/project?p=moon-petal-film" data-cat="Motion" data-film="/assets/motion/moon-petal.mp4">
     <div class="shelf" style="--bgc:#EFE9DF"><img src="/images/thumbs/moon-petal-film.webp" srcset="/images/thumbs/moon-petal-film-600.webp 600w, /images/thumbs/moon-petal-film-900.webp 900w, /images/thumbs/moon-petal-film.webp 1200w" sizes="(max-width: 700px) 92vw, 400px" width="1200" height="800" alt="" loading="lazy" decoding="async"></div>
     <div class="card-body">
       <div class="card-top"><span class="cat">Motion<span class="b3d">Film</span></span><h3>Moon Petal: Launch Film</h3></div>
@@ -226,7 +226,7 @@
       <div class="foot-links"><a href="https://www.behance.net/sibtenb" target="_blank" rel="noopener">Behance ↗</a><a href="https://www.linkedin.com/in/sibten-bhorgamdawala-2b62772a9/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="/images/Sibten-Resume.pdf" class="foot-cv" download="">Download resume ↓</a></div>
     </div>
     <div class="foot-bottom"><span>© 2026 Sibten Studio · Sibten Bhorgamdawala · Bangalore, India</span><span>Made with care in Bangalore</span></div></footer>
-<script src="content.js?v=26"></script>
-<script src="script.js?v=26"></script>
+<script src="content.js?v=27"></script>
+<script src="script.js?v=27"></script>
 </body>
 </html>

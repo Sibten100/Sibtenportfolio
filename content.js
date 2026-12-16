@@ -76,7 +76,7 @@ window.SITE = {
       ]
     },
     {
-      slug: "bond-elixir", thumb: "images/thumbs/bond-elixir.jpg", title: "Bond Elixir Oil-in-Serum", cat: "Packaging", client: "WOW Skin Science", year: "2026",
+      slug: "bond-elixir", thumb: "images/thumbs/bond-elixir.jpg", hoverImg: { src: "images/thumbs/bond-elixir-dieline.jpg", label: "Flat dieline" }, title: "Bond Elixir Oil-in-Serum", cat: "Packaging", client: "WOW Skin Science", year: "2026",
       text: "A premium haircare monocarton and bottle built around repair, shine and lightweight nourishment.",
       subtitle: "Monocarton and bottle for a lightweight hair oil-in-serum with 7 nourishing oils.",
       tags: ["Monocarton", "Bottle label", "Key visuals"],

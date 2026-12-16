@@ -27,7 +27,7 @@
 <link rel="preload" href="/assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=26">
+<link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body data-page="contact">
 <header class="nav" id="nav">
@@ -42,9 +42,33 @@
   <section class="band contact tall">
     <h1>Got something that needs <em>designing?</em></h1>
     <p class="lede">Tell me about the product, the shelf it's going on and when you need it. Sibten Studio takes on packaging, branding, e-commerce and ad creative projects.</p>
-    <div class="mailrow" id="mailrow"><a class="mail" id="mail" href="#"></a><button class="btn dark" id="copy" type="button">Copy email</button></div>
+    <div class="mailrow" id="mailrow"><a class="mail" id="mail" href="#"></a><button class="btn dark" id="copy" type="button">Copy email</button><a class="btn" href="#brief">Fill in a brief ↓</a></div>
     <p class="phone" id="phone" hidden></p>
     <div class="social" id="social"><a href="https://www.behance.net/sibtenb" target="_blank" rel="noopener">Behance ↗</a><a href="https://www.linkedin.com/in/sibten-bhorgamdawala-2b62772a9/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="/images/Sibten-Resume.pdf" target="_blank" rel="noopener">Download resume ↗</a></div>
+  </section>
+  <section class="band brief" id="brief">
+    <div class="head"><h2>Send a <em class="s">brief</em></h2><p class="brief-lede">A few details up front means a faster, more accurate quote. This opens an email to me with everything filled in; nothing is stored on this site.</p></div>
+    <form class="brief-form" id="briefForm" novalidate>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Brand or company<input name="brand" autocomplete="organization" required></label>
+      <fieldset class="full"><legend>What do you need?</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="need" value="Packaging design"><span>Packaging</span></label>
+          <label><input type="checkbox" name="need" value="Labels"><span>Labels</span></label>
+          <label><input type="checkbox" name="need" value="Listing images / A+ content"><span>Listing images / A+</span></label>
+          <label><input type="checkbox" name="need" value="Ad creative"><span>Ad creative</span></label>
+          <label><input type="checkbox" name="need" value="Emailers"><span>Emailers</span></label>
+          <label><input type="checkbox" name="need" value="Launch film"><span>Launch film</span></label>
+          <label><input type="checkbox" name="need" value="Logo / brand identity"><span>Brand identity</span></label>
+          <label><input type="checkbox" name="need" value="3D pack preview"><span>3D pack preview</span></label>
+        </div>
+      </fieldset>
+      <label class="full">The product(s)<input name="product" placeholder="e.g. 3 cold brew flavours, 200 ml cans"></label>
+      <label>When do you need it?<input name="when" placeholder="e.g. launch in March"></label>
+      <label>Rough budget<select name="budget"><option value="">Choose one</option><option>Under ₹25,000</option><option>₹25,000 – ₹50,000</option><option>₹50,000 – ₹1,00,000</option><option>Over ₹1,00,000</option><option>Not sure yet</option></select></label>
+      <label class="full">Anything else?<textarea name="notes" rows="4" placeholder="Links to your current packs, the dieline, references you like..."></textarea></label>
+      <div class="full brief-go"><button class="btn dark" type="submit">Email this brief</button><span class="brief-msg" id="briefMsg" role="status"></span></div>
+    </form>
   </section>
 </main>
 <footer class="foot band" id="foot">
@@ -57,7 +81,7 @@
       <div class="foot-links"><a href="https://www.behance.net/sibtenb" target="_blank" rel="noopener">Behance ↗</a><a href="https://www.linkedin.com/in/sibten-bhorgamdawala-2b62772a9/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="/images/Sibten-Resume.pdf" class="foot-cv" download="">Download resume ↓</a></div>
     </div>
     <div class="foot-bottom"><span>© 2026 Sibten Studio · Sibten Bhorgamdawala · Bangalore, India</span><span>Made with care in Bangalore</span></div></footer>
-<script src="content.js?v=26"></script>
-<script src="script.js?v=26"></script>
+<script src="content.js?v=27"></script>
+<script src="script.js?v=27"></script>
 </body>
 </html>

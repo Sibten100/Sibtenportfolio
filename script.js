@@ -101,8 +101,8 @@ const mock = (p, big) => {
 };
 const tint = i => ["#EBE5DA", "#E6DED0", "#EFE9DF"][i % 3];
 const card = (p, i) => `
-  <a class="card rv" href="/project?p=${encodeURIComponent(p.slug)}" data-cat="${esc(p.cat)}">
-    <div class="shelf" style="--bgc:${tint(i)}">${(p.thumb || p.cover) ? `<img ${imgAttrs(p, "(max-width: 700px) 92vw, 400px")} alt="" loading="${i < 3 ? "eager" : "lazy"}" decoding="async">` : mock(p)}</div>
+  <a class="card rv" href="/project?p=${encodeURIComponent(p.slug)}" data-cat="${esc(p.cat)}"${p.film ? ` data-film="${esc(p.film.src)}"` : ""}>
+    <div class="shelf${p.hoverImg ? " has-alt" : ""}" style="--bgc:${tint(i)}">${(p.thumb || p.cover) ? `<img ${imgAttrs(p, "(max-width: 700px) 92vw, 400px")} alt="" loading="${i < 3 ? "eager" : "lazy"}" decoding="async">` : mock(p)}${p.hoverImg ? `<img class="alt" ${imgAttrs({ thumb: p.hoverImg.src }, "(max-width: 700px) 92vw, 400px")} alt="" loading="lazy" decoding="async"><span class="alt-tag">${esc(p.hoverImg.label || "")}</span>` : ""}</div>
     <div class="card-body">
       <div class="card-top"><span class="cat">${esc(p.cat)}${p.pack3d ? '<span class="b3d">3D</span>' : ""}${p.film ? '<span class="b3d">Film</span>' : ""}</span><h3>${esc(p.title)}</h3></div>
       <p>${esc(p.text)}</p>
@@ -185,7 +185,7 @@ function mountP3() {
     if (!gl || !p) { box.remove(); return; }
     new IntersectionObserver(([e], o) => {
       if (!e.isIntersecting) return; o.disconnect();
-      import("/assets/pack3d.js?v=26").then(m => m.mount(el, p.pack3d)).catch(() => box.remove());
+      import("/assets/pack3d.js?v=27").then(m => m.mount(el, p.pack3d)).catch(() => box.remove());
     }, { rootMargin: "400px" }).observe(el);
   });
 }
@@ -276,6 +276,24 @@ if (page === "project") {
   }
 }
 
+/* film cards: hovering plays the film silently over the middle frame of the card image */
+if (!calm && matchMedia("(hover: hover)").matches) {
+  $$(".card[data-film]").forEach(c => {
+    let v;
+    c.addEventListener("pointerenter", () => {
+      if (!v) {
+        v = document.createElement("video");
+        v.className = "card-film"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
+        v.setAttribute("aria-hidden", "true"); v.src = c.dataset.film;
+        $(".shelf", c).appendChild(v);
+        v.addEventListener("playing", () => v.classList.add("on"));
+      }
+      const r = v.play(); if (r && r.catch) r.catch(() => {});
+    });
+    c.addEventListener("pointerleave", () => { if (v) { v.pause(); v.classList.remove("on"); } });
+  });
+}
+
 /* card tilt */
 if (!calm && matchMedia("(hover: hover)").matches) {
   $$(".card").forEach(c => {
@@ -309,6 +327,29 @@ fill("#steps", (S.steps || []).map(s => `<li class="rv"><h3>${esc(s.h)}</h3><p>$
 fill("#aboutText", (S.about || []).map(p => `<p>${esc(p)}</p>`).join(""));
 fill("#process", (S.process || []).map(p => `<li><b>${esc(p.step)}.</b> ${esc(p.text)}</li>`).join(""));
 fill("#skills", (S.skills || []).map((s, i) => `<div class="sw rv"><i style="--sw:${esc(s.color)}"></i><div><b>SBT ${101 + i * 7} C</b><span>${esc(s.name)}</span></div></div>`).join(""));
+
+/* ---------- brief form (contact page): builds an email, stores nothing ---------- */
+const briefForm = $("#briefForm");
+if (briefForm && S.email) {
+  briefForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const d = new FormData(briefForm), v = k => String(d.get(k) || "").trim(), msg = $("#briefMsg");
+    if (!v("name") || !v("brand")) { msg.textContent = "Please add your name and brand."; (v("name") ? briefForm.brand : briefForm.name).focus(); return; }
+    const needs = d.getAll("need");
+    const lines = [
+      `Name: ${v("name")}`, `Brand: ${v("brand")}`,
+      `Needs: ${needs.length ? needs.join(", ") : "Not sure yet"}`,
+      v("product") && `Product(s): ${v("product")}`,
+      v("when") && `Timeline: ${v("when")}`,
+      v("budget") && `Budget: ${v("budget")}`,
+      v("notes") && `\n${v("notes")}`
+    ].filter(Boolean);
+    const subject = `Project brief: ${v("brand")}${needs.length ? " (" + needs.slice(0, 2).join(", ") + ")" : ""}`;
+    track("brief_submit", { needs: needs.join("|") });
+    location.href = `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n") + "\n")}`;
+    msg.textContent = `Your email app should open with the brief. If it doesn't, write to ${S.email}.`;
+  });
+} else if (briefForm) $("#brief").remove();
 
 /* ---------- contact ---------- */
 if ($("#social")) {
