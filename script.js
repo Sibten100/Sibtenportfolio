@@ -104,7 +104,7 @@ const card = (p, i) => `
   <a class="card rv" href="/project?p=${encodeURIComponent(p.slug)}" data-cat="${esc(p.cat)}">
     <div class="shelf" style="--bgc:${tint(i)}">${(p.thumb || p.cover) ? `<img ${imgAttrs(p, "(max-width: 700px) 92vw, 400px")} alt="" loading="${i < 3 ? "eager" : "lazy"}" decoding="async">` : mock(p)}</div>
     <div class="card-body">
-      <div class="card-top"><span class="cat">${esc(p.cat)}${p.pack3d ? '<span class="b3d">3D</span>' : ""}</span><h3>${esc(p.title)}</h3></div>
+      <div class="card-top"><span class="cat">${esc(p.cat)}${p.pack3d ? '<span class="b3d">3D</span>' : ""}${p.film ? '<span class="b3d">Film</span>' : ""}</span><h3>${esc(p.title)}</h3></div>
       <p>${esc(p.text)}</p>
       <div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
       <span class="more">View project →</span>
@@ -185,11 +185,38 @@ function mountP3() {
     if (!gl || !p) { box.remove(); return; }
     new IntersectionObserver(([e], o) => {
       if (!e.isIntersecting) return; o.disconnect();
-      import("/assets/pack3d.js?v=24").then(m => m.mount(el, p.pack3d)).catch(() => box.remove());
+      import("/assets/pack3d.js?v=25").then(m => m.mount(el, p.pack3d)).catch(() => box.remove());
     }, { rootMargin: "400px" }).observe(el);
   });
 }
 mountP3();
+
+/* vertical films (project pages): muted autoplay while on screen, unless reduced motion */
+function mountFilm() {
+  $$(".film-v:not(.on)").forEach(v => {
+    v.classList.add("on");
+    const bar = v.closest(".film"), play = $("[data-film=play]", bar), sound = $("[data-film=sound]", bar);
+    let wanted = !calm, loaded = false;
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute("webkit-playsinline", "");
+    const load = () => { if (!loaded) { loaded = true; v.src = v.dataset.src; v.load(); } };
+    const big = document.createElement("button"); big.type = "button"; big.className = "reel-big"; big.hidden = wanted;
+    big.setAttribute("aria-label", "Play the film"); big.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+    v.parentNode.appendChild(big);
+    const sync = () => { play.textContent = v.paused ? "Play" : "Pause"; play.setAttribute("aria-pressed", !v.paused); big.hidden = !v.paused; };
+    const go = () => { load(); const r = v.play(); if (r && r.then) r.then(sync, sync); else sync(); };
+    big.addEventListener("click", () => { wanted = true; go(); });
+    v.addEventListener("play", sync); v.addEventListener("pause", sync);
+    play.addEventListener("click", () => { if (v.paused) { wanted = true; go(); } else { wanted = false; v.pause(); } });
+    v.addEventListener("click", () => play.click());
+    sound.addEventListener("click", () => {
+      v.muted = !v.muted; sound.textContent = v.muted ? "Sound on" : "Sound off"; sound.setAttribute("aria-pressed", !v.muted);
+      if (!v.muted && v.paused) { wanted = true; go(); }
+    });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && wanted) go(); else if (!e.isIntersecting && !v.paused) v.pause();
+    }, { threshold: .35 }).observe(v);
+  });
+}
 
 /* project page */
 if (page === "project") {
@@ -223,7 +250,16 @@ if (page === "project") {
         <div class="vstage"><div class="device" style="--vw:390px"><iframe src="${esc(p.emailer)}" title="${esc(p.title)}, live preview" sandbox="allow-scripts" loading="lazy" referrerpolicy="no-referrer"></iframe></div></div>
       </div>` : "";
     const pack = p.pack3d ? p3Html(p.slug) : "";
-    fill("#pBody", pack + viewer + secs.map(s => `<section class="p-sec rv"><h2>${esc(s.h)}</h2><div>${String(s.text).split(/\n+/).map(t => `<p>${esc(t)}</p>`).join("")}</div></section>`).join(""));
+    const film = p.film ? `
+      <div class="film rv">
+        <div class="film-box"><video class="film-v" data-src="${esc(p.film.src)}" poster="${esc(p.film.poster)}" width="720" height="1280" preload="none" loop playsinline muted></video></div>
+        <div class="vbar film-bar">
+          <span class="vnote">${esc(p.film.note || "Plays silently while on screen.")}</span>
+          <button type="button" class="btn" data-film="play" aria-pressed="false">Play</button>
+          <button type="button" class="p3-reset" data-film="sound" aria-pressed="false">Sound on</button>
+        </div>
+      </div>` : "";
+    fill("#pBody", pack + film + viewer + secs.map(s => `<section class="p-sec rv"><h2>${esc(s.h)}</h2><div>${String(s.text).split(/\n+/).map(t => `<p>${esc(t)}</p>`).join("")}</div></section>`).join(""));
     const seg = $(".seg");
     if (seg) seg.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;
@@ -234,6 +270,7 @@ if (page === "project") {
     const gal = fill("#pGallery", (p.gallery || []).filter(g => (g.src || g) !== p.cover).map((g, k) => `<figure class="rv"><a href="${esc(g.src || g)}" target="_blank" rel="noopener"><img src="${esc(webp(g.src || g))}" decoding="async" alt="${esc(g.alt || `${p.title}, image ${k + 2}`)}" loading="lazy"></a>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join(""));
     if (gal) gal.classList.add("c" + (p.cols || 2));
     mountP3();
+    mountFilm();
     if (p.behance) fill("#pLink", `<a class="btn" href="${esc(p.behance)}" target="_blank" rel="noopener">See the full project on Behance ↗</a>`);
     fill("#pNext", `<a href="/project?p=${encodeURIComponent(next.slug)}"><span>Next project</span><strong>${esc(next.title)} →</strong></a>`);
   }

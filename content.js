@@ -47,6 +47,7 @@ window.SITE = {
     { name: "Brand identity", cat: "Brand identity", page: "/brand-identity", text: "Logos and visual systems for new brands, or a sharper look for existing ones.", items: ["Logos & marks", "Colour & type systems", "Stationery & print"] },
     { name: "E-commerce images", cat: "E-commerce", page: "/amazon-listing-images", text: "Amazon and marketplace listing images that explain the product in a scroll.", items: ["Amazon PDP image sets", "Infographics", "Copy for every frame"] },
     { name: "Ad creative", cat: "Ad creative", page: "/ad-creative", text: "Scroll-stopping static ads for Meta, built from an idea and designed to sell.", items: ["Meta static ads", "Concepts & copy", "Variants for testing"] },
+    { name: "Launch films", cat: "Motion", text: "Short vertical films that bring a new pack to life for Reels, stories and ads.", items: ["Product launch films", "Product animation", "Cut-downs for ads"] },
     { name: "Emailers & interactive", cat: "Emailers", page: "/email-design", text: "Themed CRM emails and playable landing pages, designed and hand-coded in HTML.", items: ["Campaign & flow emails", "Interactive pages", "HTML build"] }
   ],
   steps: [
@@ -67,6 +68,7 @@ window.SITE = {
       tags: ["Bottle label", "Monocarton", "Range system", "Brand identity"],
       cover: "images/face-serum/01.jpg", gallery: g("face-serum", [1, 2, 4, 5, 8, 6, 7, 3]), cols: 2,
       behance: "https://www.behance.net/gallery/252195875/Face-Serum-Packaging-Design",
+      film: { src: "/assets/motion/face-serums.mp4", poster: "/assets/motion/face-serums.webp", note: "The range in motion: a 21-second film I made for the launch." },
       sections: [
         { h: "The pack", text: "A frosted-violet dropper bottle and a matching carton. The active and its strength lead the front, with the supporting ingredients (zinc PCA, mulberry) and the skin benefit listed underneath." },
         { h: "One system, eight serums", text: "The same layout carries across the whole range: 20% Vitamin C, retinol, salicylic acid, alpha arbutin, copper peptide, hyaluronic acid, caffeine and niacinamide. Only the colour changes, so the shelf reads as one family and each serum is easy to find." },
@@ -195,6 +197,29 @@ window.SITE = {
       behance: "https://www.behance.net/gallery/259453803/Meta-Ads-for-Hair-Care",
       sections: [
         { h: "Real-life moments", text: "A family WhatsApp chat sells the onion shampoo (\"Mummy-approved. Nose-approved.\"), a search bar full of \"why is my scalp snowing\" sells the ACV shampoo, and a tear-off poster offers a ₹125 trial of the rosemary shampoo to sceptics." }
+      ]
+    },
+    {
+      slug: "face-serums-film", thumb: "images/thumbs/face-serums-film.jpg", title: "Advanced Face Serums: Range Film", cat: "Motion", client: "WOW Skin Science", year: "2026",
+      film: { src: "/assets/motion/face-serums.mp4", poster: "/assets/motion/face-serums.webp" },
+      text: "A 21-second vertical film that brings the seven-serum range to life, one bottle at a time.",
+      subtitle: "A 21-second vertical launch film for WOW's Advanced Face Serums, built from the range's own bottle designs.",
+      tags: ["Motion design", "Product animation", "Reels & stories"],
+      sections: [
+        { h: "The idea", text: "Seven serums, one family. Bottles float in pairs, a whole field of them fills the frame, a ring of retinol bottles turns, and it ends on the full range lined up with its formulas." },
+        { h: "Built for the feed", text: "Made at 9:16 for Reels and stories. Each serum gets its own colour world, so the film works as one piece or cut into short clips for each product." }
+      ]
+    },
+    {
+      slug: "moon-petal-film", thumb: "images/thumbs/moon-petal-film.jpg", title: "Moon Petal: Launch Film", cat: "Motion", client: "WOW Skin Science", year: "2026",
+      role: "Motion design (the film only, not the pack)",
+      film: { src: "/assets/motion/moon-petal.mp4", poster: "/assets/motion/moon-petal.webp" },
+      text: "A 20-second moonlit launch film for a ceramide body wash: blossom, water, foam, then the bottle.",
+      subtitle: "A 20-second vertical launch film for WOW's Moon Petal Ceramide Body Wash.",
+      tags: ["Motion design", "Launch film", "Reels & stories"],
+      sections: [
+        { h: "The idea", text: "The name sets the mood: a full moon, cherry blossom and petals drifting onto still water. The film builds that world first, turns it into foam, and only then brings in the bottle." },
+        { h: "The end card", text: "It closes on the pack among the blossoms with one line, \"A shower in full bloom\", and a Shop Now button, ready to run as a Reel or a story ad." }
       ]
     },
     {
