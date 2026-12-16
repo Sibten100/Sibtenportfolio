@@ -185,7 +185,7 @@ function mountP3() {
     if (!gl || !p) { box.remove(); return; }
     new IntersectionObserver(([e], o) => {
       if (!e.isIntersecting) return; o.disconnect();
-      import("/assets/pack3d.js?v=25").then(m => m.mount(el, p.pack3d)).catch(() => box.remove());
+      import("/assets/pack3d.js?v=26").then(m => m.mount(el, p.pack3d)).catch(() => box.remove());
     }, { rootMargin: "400px" }).observe(el);
   });
 }

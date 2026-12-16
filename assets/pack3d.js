@@ -109,10 +109,12 @@ export function mount(root, cfg) {
     cShadow.material.opacity = f;
   };
   let view = 1, target = 1, dirty = true;
-  const frame = (v) => {
-    const narrow = stage.clientWidth / stage.clientHeight < 1;
-    return v === 1 ? { y: H * 0.48, dist: narrow ? 31 : 23 } : { y: H / 2 + 0.4, dist: narrow ? 72 : 40 };
+  // fit the scene's width to the stage, so narrow (phone) stages don't crop the carton
+  const fit = (half, min) => {
+    const aspect = Math.max(0.3, stage.clientWidth / Math.max(1, stage.clientHeight));
+    return Math.max(min, half / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * aspect) + 3);
   };
+  const frame = (v) => v === 1 ? { y: H * 0.48, dist: fit(7.6, 23) } : { y: H / 2 + 0.4, dist: fit(11.6, 40) };
 
   /* ----- hotspots ----- */
   const dots = cfg.hotspots.map((h, i) => {
