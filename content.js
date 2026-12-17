@@ -200,6 +200,19 @@ window.SITE = {
       ]
     },
     {
+      slug: "rice-water-campaign", thumb: "images/thumbs/rice-water-campaign.jpg", title: "Rice Water Face Wash: Social Campaign", cat: "Ad creative", client: "Self-initiated concept", year: "2026",
+      role: "Pack design, art direction and AI-assisted visuals",
+      text: "A tube and a social series built around one idea: hydration, shot as sky, water and light.",
+      subtitle: "A self-initiated concept: a hydrating face wash tube and the social posts that launch it. Not a live product or campaign.",
+      tags: ["Packaging", "Social campaign", "AI-assisted visuals"],
+      cover: "images/rice-water/01.jpg", gallery: g("rice-water", [1, 2, 3, 4, 5, 6]), cols: 2,
+      sections: [
+        { h: "One world for the whole series", text: "Every post lives in the same place: open sky, calm sea and soft morning light. Big condensed one-word headlines (Hydrate, Lather) carry the message, so the series reads as one campaign in a grid and each post still works alone." },
+        { h: "Explain, don't just show", text: "\"What's inside\" breaks the formula into layers that pour out of the tube, and \"AM to PM\" turns the routine into three short steps. Together they answer what's in it and how to use it before anyone opens the listing." },
+        { h: "How it was made", text: "I designed the tube label, then used AI image tools to build the scenes around it and art-directed each post, keeping the same pack, palette and type across the series." }
+      ]
+    },
+    {
       slug: "face-serums-film", thumb: "images/thumbs/face-serums-film.jpg", title: "Advanced Face Serums: Range Film", cat: "Motion", client: "WOW Skin Science", year: "2026",
       film: { src: "/assets/motion/face-serums.mp4", poster: "/assets/motion/face-serums.webp" },
       text: "A 21-second vertical film that brings the seven-serum range to life, one bottle at a time.",
