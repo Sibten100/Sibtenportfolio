@@ -200,10 +200,10 @@ window.SITE = {
       ]
     },
     {
-      slug: "rice-water-campaign", thumb: "images/thumbs/rice-water-campaign.jpg", title: "Rice Water Face Wash: Social Campaign", cat: "Ad creative", client: "Self-initiated concept", year: "2026",
+      slug: "rice-water-campaign", thumb: "images/thumbs/rice-water-campaign.jpg", title: "Rice Water Face Wash: Social Campaign", cat: "Ad creative", client: "WOW Skin Science (self-initiated)", year: "2026",
       role: "Pack design, art direction and AI-assisted visuals",
       text: "A tube and a social series built around one idea: hydration, shot as sky, water and light.",
-      subtitle: "A self-initiated concept: a hydrating face wash tube and the social posts that launch it. Not a live product or campaign.",
+      subtitle: "A self-initiated social campaign for WOW's Rice Water + Ceramide face wash. The product and its tube are live; this campaign hasn't run.",
       tags: ["Packaging", "Social campaign", "AI-assisted visuals"],
       cover: "images/rice-water/01.jpg", gallery: g("rice-water", [1, 2, 3, 4, 5, 6]), cols: 2,
       sections: [
