@@ -185,7 +185,7 @@ function mountP3() {
     if (!gl || !p) { box.remove(); return; }
     new IntersectionObserver(([e], o) => {
       if (!e.isIntersecting) return; o.disconnect();
-      import("/assets/pack3d.js?v=30").then(m => m.mount(el, p.pack3d)).catch(() => box.remove());
+      import("/assets/pack3d.js?v=31").then(m => m.mount(el, p.pack3d)).catch(() => box.remove());
     }, { rootMargin: "400px" }).observe(el);
   });
 }
@@ -259,7 +259,7 @@ if (page === "project") {
           <button type="button" class="p3-reset" data-film="sound" aria-pressed="false">Sound on</button>
         </div>
       </div>` : "";
-    fill("#pBody", pack + film + viewer + secs.map(s => `<section class="p-sec rv"><h2>${esc(s.h)}</h2><div>${String(s.text).split(/\n+/).map(t => `<p>${esc(t)}</p>`).join("")}</div></section>`).join(""));
+    fill("#pBody", pack + film + viewer + secs.map(s => `<section class="p-sec rv"><h2>${esc(s.h)}</h2><div>${String(s.text).split(/\n+/).map(t => `<p>${esc(t)}</p>`).join("")}${s.link ? `<p><a class="tlink" href="${esc(s.link.href)}">${esc(s.link.label)} →</a></p>` : ""}</div></section>`).join(""));
     const seg = $(".seg");
     if (seg) seg.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;

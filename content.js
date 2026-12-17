@@ -112,7 +112,8 @@ window.SITE = {
       behance: "https://www.behance.net/gallery/259226553/Facewash-Packaging-Design",
       sections: [
         { h: "One template. Nine shades.", text: "A tall condensed name, a \"+ active\" line, an ingredient vignette and a gold cap repeat on every tube. Only the colour changes, so the range reads as one shelf." },
-        { h: "Grouped by colour", text: "Warm shades for Vitamin C, Ubtan, Papaya and Multani: sun, spice and clay. Cool shades for Rice Water, Aloe Vera and Neem: water, leaf and rice. Charcoal and ACV are the statement pair in grey and red, the boldest colours in the range." }
+        { h: "Grouped by colour", text: "Warm shades for Vitamin C, Ubtan, Papaya and Multani: sun, spice and clay. Cool shades for Rice Water, Aloe Vera and Neem: water, leaf and rice. Charcoal and ACV are the statement pair in grey and red, the boldest colours in the range." },
+        { h: "Taken further", text: "The Rice Water tube from this range became the hero of a self-initiated social campaign.", link: { href: "/project?p=rice-water-campaign", label: "See the Rice Water campaign" } }
       ]
     },
     {
@@ -209,7 +210,7 @@ window.SITE = {
       sections: [
         { h: "One world for the whole series", text: "Every post lives in the same place: open sky, calm sea and soft morning light. Big condensed one-word headlines (Hydrate, Lather) carry the message, so the series reads as one campaign in a grid and each post still works alone." },
         { h: "Explain, don't just show", text: "\"What's inside\" breaks the formula into layers that pour out of the tube, and \"AM to PM\" turns the routine into three short steps. Together they answer what's in it and how to use it before anyone opens the listing." },
-        { h: "How it was made", text: "I designed the tube label, then used AI image tools to build the scenes around it and art-directed each post, keeping the same pack, palette and type across the series." }
+        { h: "How it was made", text: "I designed the tube label, then used AI image tools to build the scenes around it and art-directed each post, keeping the same pack, palette and type across the series.", link: { href: "/project?p=face-wash-range", label: "See the tube in the Nine Face Washes range" } }
       ]
     },
     {

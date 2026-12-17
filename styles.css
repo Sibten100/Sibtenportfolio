@@ -577,3 +577,5 @@ html[data-theme=dark] .mail,html[data-theme=dark] .contact h1,html[data-theme=da
 .card-film{position:absolute;left:35%;top:10%;width:30%;height:80%;object-fit:cover;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;box-shadow:0 18px 40px -12px rgba(0,0,0,.45)}
 .card-film.on{opacity:1}
 .card:hover .shelf:has(.card-film.on) img{transform:none}
+.p-sec .tlink{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px;text-decoration-thickness:2px}
+.p-sec .tlink:hover{color:var(--acc)}
